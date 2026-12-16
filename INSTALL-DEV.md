@@ -1566,8 +1566,9 @@ Below is an overview of the file layout with various examples. For the command t
         special situations so it's normally recommended to keep this tag unique. -->
         <name>snes</name>
 
-        <!-- The full system name, used for sorting the systems, for selecting the systems to multi-scrape etc. -->
-        <fullname>Nintendo SNES (Super Nintendo)</fullname>
+        <!-- Optional locale attributes change the displayed name, not the default sort key or system ID.
+        If the current locale has no matching attribute, the element text is used. -->
+        <fullname zh_CN="超级任天堂（SNES）">Nintendo SNES (Super Nintendo)</fullname>
 
         <!-- By default the systems are sorted by their full names, but this can be overridden by setting the optional
         <systemsortname> tag to an arbitrary value. As far as sorting is concerned, the effect will be identical to

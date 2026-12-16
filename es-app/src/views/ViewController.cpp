@@ -29,6 +29,10 @@
 #include "animations/LambdaAnimation.h"
 #include "animations/MoveCameraAnimation.h"
 #include "guis/GuiApplicationUpdater.h"
+#if defined(RETRODECK)
+#include "guis/GuiFirmware.h"
+#include "guis/GuiConfigOverview.h"
+#endif
 #include "guis/GuiGameImporter.h"
 #include "guis/GuiMenu.h"
 #include "guis/GuiTextEditKeyboardPopup.h"
@@ -181,6 +185,22 @@ void ViewController::setMenuColors()
         mMenuColorDateTimeEditMarker = 0xFFFFFF22;
         mMenuColorDetectDeviceHeld = 0x99999900;
     }
+#if defined(RETRODECK)
+    if (Settings::getInstance()->getString("MenuColorScheme") == "dark" &&
+        Settings::getInstance()->getString("Theme") == "aerocore-es-de") {
+        mMenuColorFrame = 0x0B202CFF;
+        mMenuColorTitle = 0x62F5DDFF;
+        mMenuColorPrimary = 0xF3FDFFFF;
+        mMenuColorSecondary = 0xBED8DFFF;
+        mMenuColorTertiary = 0x9FBDBEFF;
+        mMenuColorSelector = 0x0C6D81FF;
+        mMenuColorSeparators = 0x20404BFF;
+        mMenuColorScrollIndicators = 0x62F5DDFF;
+        mMenuColorButtonFocused = 0x0C6D81FF;
+        mMenuColorButtonTextFocused = 0xF3FDFFFF;
+        mMenuColorButtonTextUnfocused = 0xBED8DFFF;
+    }
+#endif
 }
 
 void ViewController::migratedAppDataFilesDialog()
@@ -243,6 +263,33 @@ void ViewController::invalidSystemsFileDialog()
 
 void ViewController::noGamesDialog()
 {
+#if defined(RETRODECK)
+    if (const char* library = std::getenv("AEROCORE_LIBRARY_HOST")) {
+        const bool full {UIModeController::getInstance()->isUIModeFull() &&
+                         Utils::FileSystem::isRegularFile("/app/bin/aerocore-config")};
+        const auto quit = [] {
+            SDL_Event event {};
+            event.type = SDL_QUIT;
+            SDL_PushEvent(&event);
+        };
+        mNoGamesMessageBox = new GuiMsgBox(
+            _("Your game library is empty.\nCopy games into the matching platform folders, then rescan:\n") +
+                library,
+            _("RESCAN ROM DIRECTORY"), [this] { rescanROMDirectory(); }, _("BIOS AND FIRMWARE"),
+            [this] {
+                noGamesDialog();
+                openFirmwareSettings();
+            }, full ? _("EMULATOR SETTINGS") : _("CONFIGURATION OVERVIEW"), [this, full] {
+                noGamesDialog();
+                if (full)
+                    openConfigCenter();
+                else
+                    openConfigOverview();
+            }, _("QUIT"), quit, quit, false, true, 0.9f);
+        mWindow->pushGui(mNoGamesMessageBox);
+        return;
+    }
+#endif
 #if defined(__ANDROID__) || defined(__IOS__)
     mNoGamesErrorMessage = _("NO GAME FILES WERE FOUND. EITHER IMPORT SOME GAMES OR "
                              "PLACE THEM MANUALLY IN THE CONFIGURED ROM DIRECTORY. "
@@ -1078,8 +1125,8 @@ void ViewController::launch(FileData* game)
     // This is just a dummy animation in order for the launch screen or notification popup
     // to be displayed briefly, and for the navigation sound playing to be able to complete.
     // During this time period, all user input is blocked.
-    setAnimation(new LambdaAnimation([](float t) {}, duration), 0, [this, game] {
-        game->launchGame();
+    setAnimation(new LambdaAnimation([](float t) {}, duration), 0, [this, game, emulator = mEmulatorOnce] {
+        game->launchGame(emulator);
 #if defined(__ANDROID__)
         AudioManager::getInstance().stop();
 #else
@@ -1089,6 +1136,11 @@ void ViewController::launch(FileData* game)
         // If the launch screen is disabled then this will do nothing.
         mWindow->closeLaunchScreen();
         onFileChanged(game, true);
+        // Only the top GUI updates; a failure dialog would suspend the unlock animation.
+        if (mWindow->peekGui() != this) {
+            mWindow->setBlockInput(false);
+            return;
+        }
         // This is a workaround so that any keys or button presses used for exiting the emulator
         // are not captured upon returning.
         setAnimation(new LambdaAnimation([](float t) {}, 1), 0,
@@ -1339,6 +1391,7 @@ void ViewController::update(int deltaTime)
         launch(mGameToLaunch);
         mWindow->setGameLaunched(mGameToLaunch);
         mGameToLaunch = nullptr;
+        mEmulatorOnce.clear();
     }
 }
 

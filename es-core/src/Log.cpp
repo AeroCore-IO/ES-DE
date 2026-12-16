@@ -32,6 +32,10 @@ void Log::setReportingLevel(LogLevel level)
 void Log::init()
 {
 #if defined(RETRODECK)
+    if (const char* setupLog = std::getenv("AEROCORE_SETUP_LOG")) {
+        sLogPath = setupLog;
+        return;
+    }
     // Check for the rd_logs_folder environment variable
     //const char* logFolder = std::getenv("rd_logs_folder");
     const char* logFolder = "/var/config/retrodeck/logs";
@@ -194,14 +198,16 @@ void Log::setReportingLevelFromRetroDeckConfig()
 {
     // Try to read the logging level from RetroDECK config file
     const char* rdHomePath = std::getenv("RETRODECK_CONFIG_HOME");
-    if (!rdHomePath) {
+    const char* xdgConfigHome = std::getenv("XDG_CONFIG_HOME");
+    if (!rdHomePath && !xdgConfigHome) {
         LOG(LogError) << "setReportingLevelFromRetroDeckConfig: Failed to read rd_logging_level "
-                      << "- RETRODECK_CONFIG_HOME environment variable not set. Falling back to DEBUG.";
+                      << "- configuration directory not set. Falling back to DEBUG.";
         sReportingLevel = LogDebug;
         return;
     }
 
-    std::string configPath = std::string(rdHomePath) + "/retrodeck.cfg";
+    const std::string configPath = rdHomePath ? std::string(rdHomePath) + "/retrodeck.cfg" :
+                                                std::string(xdgConfigHome) + "/retrodeck/retrodeck.json";
     std::ifstream configFile(configPath);
     if (!configFile.is_open()) {
         LOG(LogError) << "setReportingLevelFromRetroDeckConfig: Failed to read rd_logging_level "

@@ -33,7 +33,7 @@ public:
     static ViewController* getInstance();
 
     // These functions are called from main().
-    void setMenuColors();
+    static void setMenuColors();
     void migratedAppDataFilesDialog();
     void unsafeUpgradeDialog();
     void invalidSystemsFileDialog();
@@ -95,9 +95,10 @@ public:
     }
 
     void onFileChanged(FileData* file, bool reloadGamelist);
-    void triggerGameLaunch(FileData* game)
+    void triggerGameLaunch(FileData* game, const std::string& emulatorOnce = "")
     {
         mGameToLaunch = game;
+        mEmulatorOnce = emulatorOnce;
         mWindow->setBlockInput(true);
     };
     const bool getGameLaunchTriggered() { return (mGameToLaunch != nullptr); }
@@ -196,6 +197,7 @@ private:
     ViewTransitionAnimation mLastTransitionAnim;
 
     FileData* mGameToLaunch;
+    std::string mEmulatorOnce;
     State mState;
 
     glm::mat4 mCamera;

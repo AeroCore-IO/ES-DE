@@ -31,6 +31,9 @@ sed -i "2s/.*/# Copyright (c) 2024-2026 Northwestern Software AB/" ../locale/es-
 sed -i "4s/.*/# Northwestern Software <info@es-de.org>, 2024-2026./" ../locale/es-de.pot
 sed -i "s/Language-Team: LANGUAGE <LL@li.org>/Language-Team: LANGUAGE <info@es-de.org>/" ../locale/es-de.pot
 
+# Upstream Configurator labels arrive at runtime rather than as C++ literals.
+msgcat --use-first ../locale/es-de.pot ../locale/configurator.pot -o ../locale/es-de.pot || exit 1
+
 for language in $(cat ../locale/languages); do
   echo Merging strings for locale $language
   msgmerge -N ../locale/po/${language}.po ../locale/es-de.pot -o ../locale/po/${language}.po

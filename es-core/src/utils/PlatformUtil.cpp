@@ -25,6 +25,7 @@
 #include <SDL2/SDL_events.h>
 
 #if !defined(_WIN64)
+#include <sys/wait.h>
 #include <unistd.h>
 #endif
 
@@ -225,10 +226,12 @@ namespace Utils
 
         int launchGameUnix(const std::string& cmdUtf8,
                            const std::string& startDirectory,
-                           bool runInBackground)
+                           bool runInBackground,
+                           std::string* failureOutput)
         {
 #if defined(__unix__) || defined(__APPLE__) || defined(__HAIKU__)
-            std::string command {std::string(cmdUtf8) + " 2>&1 &"};
+            // A trailing '&' makes pclose report the shell's success, not the emulator's status.
+            std::string command {cmdUtf8 + (runInBackground ? " 2>&1 &" : " 2>&1")};
 
             // Launching games while keeping ES-DE running in the background is very crude as for
             // instance no output from the command is captured and no real error handling is
@@ -293,10 +296,13 @@ namespace Utils
                 }
             }
 
-            returnValue = pclose(commandPipe);
-
-            // We need to shift the return value as it contains some flags (which we don't need).
-            returnValue >>= 8;
+            const int status {pclose(commandPipe)};
+            if (status == -1)
+                returnValue = -1;
+            else if (WIFSIGNALED(status))
+                returnValue = 128 + WTERMSIG(status);
+            else
+                returnValue = WEXITSTATUS(status);
 
             const size_t commandOutputSize {commandOutput.size()};
 
@@ -313,6 +319,8 @@ namespace Utils
                     LOG(LogError) << commandOutput;
                 else
                     LOG(LogError) << "No error output provided by game or emulator";
+                if (failureOutput)
+                    *failureOutput = std::move(commandOutput);
             }
             else if (commandOutput.size()) {
                 LOG(LogDebug) << "Platform::launchGameUnix():";

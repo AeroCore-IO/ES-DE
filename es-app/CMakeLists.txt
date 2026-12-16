@@ -69,6 +69,10 @@ set(ES_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/FileSorts.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/GamelistFileParser.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp
+    $<$<BOOL:${RETRODECK}>:${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiAeroCoreSetup.cpp>
+    $<$<BOOL:${RETRODECK}>:${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiFirmware.cpp>
+    $<$<BOOL:${RETRODECK}>:${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiConfigOverview.cpp>
+    $<$<BOOL:${RETRODECK}>:${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiConfigDialog.cpp>
     ${CMAKE_CURRENT_SOURCE_DIR}/src/MediaViewer.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/MetaData.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/MiximageGenerator.cpp
@@ -317,6 +321,8 @@ elseif(NOT ANDROID AND NOT IOS)
         DESTINATION ${CMAKE_INSTALL_PREFIX}/share/metainfo)
     install(DIRECTORY ${CMAKE_SOURCE_DIR}/licenses
         DESTINATION ${CMAKE_INSTALL_PREFIX}/share/es-de)
+    install(DIRECTORY ${CMAKE_SOURCE_DIR}/themes/aerocore-es-de
+        DESTINATION ${CMAKE_INSTALL_PREFIX}/share/es-de/themes)
     install(DIRECTORY ${CMAKE_SOURCE_DIR}/themes/linear-es-de
         DESTINATION ${CMAKE_INSTALL_PREFIX}/share/es-de/themes)
     install(DIRECTORY ${CMAKE_SOURCE_DIR}/themes/modern-es-de

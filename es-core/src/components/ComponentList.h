@@ -91,6 +91,7 @@ public:
 
     const float getRowHeight() const { return mRowHeight; }
     void setRowHeight(float height) { mRowHeight = height; }
+    void setHorizontalPadding(float padding) { mHorizontalPadding = padding; }
     const float getTotalRowHeight() const { return mRowHeight * mEntries.size(); }
 
     void resetSelectedRow()

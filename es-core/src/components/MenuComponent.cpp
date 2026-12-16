@@ -37,6 +37,12 @@ MenuComponent::MenuComponent(std::string title, const std::shared_ptr<Font>& tit
 
     // Set up list which will never change (externally, anyway).
     mList = std::make_shared<ComponentList>();
+#if defined(RETRODECK)
+    if (Settings::getInstance()->getString("Theme") == "aerocore-es-de") {
+        mList->setRowHeight(std::round(mList->getRowHeight() * 1.24f));
+        mList->setHorizontalPadding(std::round(mRenderer->getScreenHeight() * 0.065f));
+    }
+#endif
     mGrid.setEntry(mList, glm::ivec2 {0, 2}, true, true, glm::ivec2 {2, 1});
 
     // Set up scroll indicators.

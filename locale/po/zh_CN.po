@@ -34,10 +34,10 @@ msgid "all games"
 msgstr "所有游戏"
 
 msgid "last played"
-msgstr "最后游玩的游戏"
+msgstr "最近游玩"
 
 msgid "favorites"
-msgstr "喜爱"
+msgstr "收藏"
 
 msgid "collections"
 msgstr "收藏"
@@ -171,7 +171,7 @@ msgstr "错误：无法找到模拟器'%s'，它是否已正确安装？"
 
 #, c-format
 msgid "ERROR: COULDN'T FIND EMULATOR CORE FILE '%s'"
-msgstr "错误：无法找到模拟器核心文件'%s'"
+msgstr "无法找到或读取模拟器核心文件“%s”"
 
 msgid "ERROR: INVALID ENTRY IN SYSTEMS CONFIGURATION FILE"
 msgstr "错误：系统配置文件中的条目无效"
@@ -201,6 +201,218 @@ msgstr "错误：桌面文件不存在或无法读取"
 #, c-format
 msgid "ERROR LAUNCHING GAME '%s' (ERROR CODE %i)"
 msgstr "启动游戏'%s'时出错（错误代码 %i）"
+
+msgid "THE EMULATOR CRASHED."
+msgstr "模拟器异常崩溃。"
+
+msgid "COULD NOT START THE EMULATOR. CHECK ITS INSTALLATION."
+msgstr "无法启动模拟器，请检查安装是否完整。"
+
+msgid "COULD NOT LOAD THE EMULATOR CORE."
+msgstr "无法加载模拟器核心，请检查核心文件。"
+
+msgid "REQUIRED BIOS OR FIRMWARE IS MISSING."
+msgstr "缺少必需的 BIOS 或固件，请检查固件目录。"
+
+msgid "THE ROM SET DOES NOT MATCH THIS CORE."
+msgstr "游戏文件与当前核心要求的版本不匹配。"
+
+msgid "THIS CORE DOES NOT RECOGNIZE THE GAME. CHECK THE ARCHIVE NAME."
+msgstr "当前核心无法识别此游戏，请检查压缩包文件名。"
+
+#, c-format
+msgid "MISSING FILE: %s"
+msgstr "缺少文件：%s"
+
+msgid "REQUIRED FILES ARE MISSING. CHECK THE ROM SET AND ITS PARENT SET."
+msgstr "缺少必需文件，请检查游戏文件和依赖的父集。"
+
+msgid "THE CORE COULD NOT LOAD THIS GAME."
+msgstr "当前核心无法加载此游戏。"
+
+msgid "THE EMULATOR EXITED UNEXPECTEDLY."
+msgstr "模拟器异常退出，具体原因请查看日志。"
+
+#, c-format
+msgid "EXIT CODE: %i"
+msgstr "退出码：%i"
+
+msgid "SEE THE FRONTEND LOG FOR EMULATOR OUTPUT."
+msgstr "日志：config/retrodeck/logs/retrodeck.log"
+
+msgid "TRY FBNEO ONCE"
+msgstr "仅本次用 FBNeo 重试"
+
+msgid "DETAILS"
+msgstr "查看详情"
+
+msgid "FIRMWARE REQUIRED"
+msgstr "尚未检测到所需固件"
+
+msgid "DOWNLOAD ONLINE OR IMPORT YOUR UPDATE FILES FROM:"
+msgstr "可联网下载，或从以下目录导入自有文件："
+
+msgid "NOT NOW"
+msgstr "暂不安装"
+
+msgid "COMPLETE THE INSTALLATION IN THE EMULATOR, THEN CLOSE IT."
+msgstr "请在模拟器中完成安装并关闭窗口。\n检测通过后将继续启动游戏。"
+
+msgid "INSTALLING FIRMWARE"
+msgstr "正在安装固件"
+
+msgid "COULD NOT VERIFY FIRMWARE. CHECK THE EMULATOR SETTINGS."
+msgstr "无法检测固件，请检查模拟器的存储路径设置。"
+
+msgid "MISSING OR INVALID UPDATE FILE. CHECK THE FILE NAME AND CONTENTS."
+msgstr "未找到有效更新文件。\n请检查文件名和文件内容。"
+
+msgid "FIRMWARE INSTALLATION WAS NOT COMPLETED."
+msgstr "固件安装未完成或未通过检测。"
+
+msgid "COMPLETE THE INSTALLATION AND CLOSE THE EMULATOR TO REFRESH."
+msgstr "请在模拟器中完成安装并关闭窗口。\n返回后将重新检测固件。"
+
+msgid "OPTIONAL FIRMWARE"
+msgstr "固件安装（可选）"
+
+msgid "BIOS AND FIRMWARE"
+msgstr "BIOS 与固件管理"
+
+msgid "CONFIGURATION OVERVIEW"
+msgstr "配置概览"
+
+msgid "OPEN COMPONENT"
+msgstr "打开模拟器或工具"
+
+msgid "ACTION FAILED. CHECK THE RETRODECK LOG."
+msgstr "操作失败，请查看 RetroDECK 日志。"
+
+msgid "Manual changes can break a component or be overwritten by updates and presets. Continue?"
+msgstr "手动修改可能导致组件无法正常运行，更新或应用预设时也可能覆盖这些修改。是否继续？"
+
+msgid "CONTINUE"
+msgstr "继续"
+
+msgid "NEVER SHOW AGAIN"
+msgstr "继续且不再提示"
+
+msgid "LOGGING LEVEL"
+msgstr "日志级别"
+
+msgid "INFORMATION"
+msgstr "信息"
+
+msgid "WARNINGS"
+msgstr "警告"
+
+msgid "ERRORS"
+msgstr "错误"
+
+msgid "UPDATE NOTIFICATIONS"
+msgstr "RetroDECK 更新通知"
+
+msgid "ENABLED"
+msgstr "启用"
+
+msgid "PRESETS AND TOOLS"
+msgstr "预设与工具"
+
+msgid "PRESETS AND SETTINGS"
+msgstr "预设与设置"
+
+msgid "DATA MANAGEMENT"
+msgstr "数据管理"
+
+msgid "RESET COMPONENTS"
+msgstr "重置组件"
+
+msgid "STEAM TOOLS"
+msgstr "Steam 工具"
+
+msgid "MORE TOOLS"
+msgstr "更多工具"
+
+msgid "ABOUT RETRODECK"
+msgstr "关于 RetroDECK"
+
+msgid "DEVELOPER OPTIONS"
+msgstr "开发者选项"
+
+msgid "STORAGE LOCATIONS"
+msgstr "存储位置"
+
+msgid "INSTALLED COMPONENTS"
+msgstr "已安装组件"
+
+msgid "PLATFORM EMULATORS"
+msgstr "平台模拟器与核心"
+
+msgid "FIRMWARE STATUS"
+msgstr "固件状态"
+
+msgid "DATA DIRECTORY"
+msgstr "数据根目录"
+
+msgid "GAME FILES"
+msgstr "游戏文件"
+
+msgid "GAME SAVES"
+msgstr "游戏存档"
+
+msgid "SAVE STATES"
+msgstr "即时存档"
+
+msgid "EMULATOR DATA"
+msgstr "模拟器数据"
+
+msgid "BACKUPS"
+msgstr "备份"
+
+msgid "RECIPE VERSION"
+msgstr "配方版本"
+
+msgid "BUILD ID"
+msgstr "构建标识"
+
+msgid "BY FILE TYPE"
+msgstr "按文件类型"
+
+msgid "SELECTED GAME"
+msgstr "当前选中的游戏"
+
+msgid "INVALID EMULATOR SELECTION. USING THE DEFAULT."
+msgstr "原模拟器选项无效，启动时使用默认选项。"
+
+msgid "COULD NOT READ CONFIGURATION DATA."
+msgstr "无法读取配置，请检查配置文件和组件清单。"
+
+msgid "CONTINUE TO GAME LIBRARY"
+msgstr "进入游戏库（可稍后设置）"
+
+msgid "DETECTED"
+msgstr "已检测到"
+
+msgid "NOT DETECTED"
+msgstr "未检测到"
+
+msgid "LOCAL IMPORT"
+msgstr "本地导入"
+
+msgid "DOWNLOAD AND INSTALL"
+msgstr "下载并安装"
+
+msgid "DOWNLOADING AND INSTALLING"
+msgstr "正在下载并安装"
+
+msgid "FIRMWARE DOWNLOAD FAILED. CHECK YOUR CONNECTION OR IMPORT A LOCAL FILE."
+msgstr "固件下载失败，请检查网络或选择本地导入。"
+
+msgid "FIRMWARE VERIFICATION FAILED. NOTHING WAS INSTALLED."
+msgstr "固件校验失败，已停止安装。"
+
+msgid "ANOTHER FIRMWARE IMPORT IS RUNNING."
+msgstr "另一个固件导入任务正在运行。"
 
 msgid "RATING"
 msgstr "评分"
@@ -726,8 +938,14 @@ msgstr "渲染屏幕截图和标题的扫描线"
 msgid "MAIN MENU"
 msgstr "主菜单"
 
+msgid "FRONTEND SETTINGS"
+msgstr "界面与操作设置"
+
+msgid "EMULATOR SETTINGS"
+msgstr "模拟器配置中心"
+
 msgid "SCRAPER"
-msgstr "刮削/抓取"
+msgstr "获取游戏资料"
 
 msgid "UI SETTINGS"
 msgstr "界面设置"
@@ -736,7 +954,7 @@ msgid "SOUND SETTINGS"
 msgstr "声音设置"
 
 msgid "INPUT DEVICE SETTINGS"
-msgstr "输入设备设置"
+msgstr "手柄与输入设置"
 
 msgid "GAME COLLECTION SETTINGS"
 msgstr "游戏收藏设置"
@@ -748,7 +966,7 @@ msgid "UTILITIES"
 msgstr "工具"
 
 msgid "QUIT ES-DE"
-msgstr "退出RETRODECK"
+msgstr "退出应用"
 
 msgid "THEME"
 msgstr "主题"
@@ -2562,15 +2780,15 @@ msgstr "所有游戏"
 
 msgctxt "theme"
 msgid "recent"
-msgstr "最近"
+msgstr "最近游玩"
 
 msgctxt "theme"
 msgid "last played"
-msgstr "最后游玩的游戏"
+msgstr "最近游玩"
 
 msgctxt "theme"
 msgid "favorites"
-msgstr "喜爱"
+msgstr "收藏"
 
 msgctxt "theme"
 msgid "collections"
@@ -3083,3 +3301,517 @@ msgstr "正在创建平台目录……"
 
 msgid "ERROR: COULDN'T RENDER PDF FILE"
 msgstr "错误：无法渲染PDF文件"
+
+msgid "Welcome to AeroCore Emu"
+msgstr "欢迎使用汽核模拟器"
+
+msgid "Setup will create game and save folders and apply emulator and controller defaults.\nStorage: Internal"
+msgstr "将创建游戏库和存档目录，并应用模拟器与手柄默认设置。\n数据存储位置：内部存储"
+
+msgid "Start setup"
+msgstr "开始初始化"
+
+msgid "A  Confirm      B  Exit"
+msgstr "A  确认      B  退出"
+
+msgid "Setting up AeroCore Emu"
+msgstr "正在初始化汽核模拟器"
+
+msgid "Keep the application open until setup is complete."
+msgstr "初始化完成前请勿关闭应用"
+
+msgid "Checking storage"
+msgstr "正在检查内部存储"
+
+msgid "Creating directories"
+msgstr "正在创建游戏库与存档目录"
+
+msgid "Preparing components"
+msgstr "正在准备组件"
+
+msgid "Applying presets"
+msgstr "正在应用预设"
+
+msgid "Checking the installation"
+msgstr "正在检查运行环境"
+
+msgid "Opening your game library"
+msgstr "正在打开游戏库"
+
+msgid "Setup failed"
+msgstr "初始化未完成"
+
+msgid "Free at least 1 GiB of internal storage and retry."
+msgstr "内部存储空间不足，请确保至少有 1 GiB 可用空间后重试。"
+
+msgid "Check that internal storage is writable and retry."
+msgstr "无法写入内部存储，请检查目录权限后重试。"
+
+msgid "Another setup is running. Wait for it to finish and retry."
+msgstr "已有初始化任务正在运行，请稍后重试。"
+
+msgid "Existing data found. Check the library path and configuration before retrying."
+msgstr "检测到已有数据，已停止初始化。请核对游戏库路径和配置后重试。"
+
+msgid "Check the setup log and retry. If the issue persists, check the installation."
+msgstr "请检查初始化日志后重试。若仍然失败，请检查安装文件是否完整。"
+
+msgid "Your game library is empty.\nCopy games into the matching platform folders, then rescan:\n"
+msgstr "游戏库中还没有游戏\n请将游戏放入对应平台的文件夹，然后重新扫描：\n"
+
+msgid "Component setup failed. Check the installation files and retry."
+msgstr "组件准备失败，请检查安装文件是否完整后重试。"
+
+msgid "The setup process stopped unexpectedly. Retry to continue."
+msgstr "初始化进程异常中断，请重试以继续。"
+
+# Configurator dialog labels
+msgid "NO ITEMS AVAILABLE"
+msgstr "没有可用项目"
+
+msgid "CHECK THE INPUT FIELDS."
+msgstr "请填写所有字段，不能包含换行或 ^。"
+
+msgid "SELECT AT LEAST ONE ITEM."
+msgstr "请至少选择一项。"
+
+msgid "USE THIS DIRECTORY"
+msgstr "使用当前目录"
+
+msgid "SELECT DIRECTORY"
+msgstr "选择目录"
+
+msgid "SELECT FILE"
+msgstr "选择文件"
+
+msgid "Username"
+msgstr "用户名"
+
+msgid "Password"
+msgstr "密码"
+
+msgid "Global: Presets and Settings"
+msgstr "预设与设置"
+
+msgid "Data Management"
+msgstr "数据管理"
+
+msgid "Steam Tools"
+msgstr "Steam 工具"
+
+msgid "Tools"
+msgstr "更多工具"
+
+msgid "About RetroDECK"
+msgstr "关于 RetroDECK"
+
+msgid "Reset Components"
+msgstr "重置组件"
+
+msgid "Enabled"
+msgstr "启用"
+
+msgid "Disabled"
+msgstr "禁用"
+
+msgid "Enable All"
+msgstr "全部启用"
+
+msgid "Disable All"
+msgstr "全部禁用"
+
+msgid "Ask-To-Exit"
+msgstr "退出前确认"
+
+msgid "Borders"
+msgstr "游戏边框"
+
+msgid "Quick Resume"
+msgstr "快速恢复"
+
+msgid "Rewind"
+msgstr "倒带"
+
+msgid "Savestate Auto Load"
+msgstr "自动读取即时存档"
+
+msgid "Savestate on Exit"
+msgstr "退出时保存即时存档"
+
+msgid "Swap A/B and X/Y Buttons"
+msgstr "交换 A/B 和 X/Y 按键"
+
+msgid "Universal Dynamic Input Textures"
+msgstr "动态按键贴图"
+
+msgid "Widescreen"
+msgstr "宽屏"
+
+msgid "RetroAchievements"
+msgstr "RetroAchievements 成就"
+
+msgid "RetroAchievements: Hardcore Mode"
+msgstr "RetroAchievements 硬核模式"
+
+msgid "RetroDECK Folder Iconset"
+msgstr "文件夹图标"
+
+msgid "Folder Iconsets"
+msgstr "文件夹图标"
+
+msgid "RetroDECK folder icons are currently Disabled. Do you want to enable them?"
+msgstr "文件夹图标已禁用。是否启用？"
+
+msgid "RetroDECK folder icons are currently Enabled. Do you want to remove them?"
+msgstr "文件夹图标已启用。是否移除？"
+
+msgid "RetroDECK folder icons are now Enabled."
+msgstr "已启用文件夹图标。"
+
+msgid "RetroDECK folder icons are now Disabled."
+msgstr "已禁用文件夹图标。"
+
+msgid "Backup RetroDECK"
+msgstr "备份用户数据"
+
+msgid "Backup Userdata"
+msgstr "备份用户数据"
+
+msgid "Core Backup"
+msgstr "备份核心数据"
+
+msgid "Complete Backup"
+msgstr "完整备份"
+
+msgid "Custom Backup"
+msgstr "自定义备份"
+
+msgid "ROMs Folder: Clean Empty Systems"
+msgstr "清理空游戏平台目录"
+
+msgid "Clean Empty System Folders"
+msgstr "清理空平台目录"
+
+msgid "ROMs Folder: Rebuild Systems"
+msgstr "重建游戏平台目录"
+
+msgid "Move: All of RetroDECK"
+msgstr "移动全部数据"
+
+msgid "Move: BIOS folder"
+msgstr "移动 BIOS"
+
+msgid "Move: Cheats folder"
+msgstr "移动金手指"
+
+msgid "Move: Downloaded Media folder"
+msgstr "移动已下载媒体"
+
+msgid "Move: Mods folder"
+msgstr "移动模组"
+
+msgid "Move: ROMs folder"
+msgstr "移动游戏文件"
+
+msgid "Move: Saves folder"
+msgstr "移动游戏存档"
+
+msgid "Move: Screenshots folder"
+msgstr "移动截图"
+
+msgid "Move: Shaders folder"
+msgstr "移动着色器"
+
+msgid "Move: States folder"
+msgstr "移动即时存档"
+
+msgid "Move: Themes folder"
+msgstr "移动主题"
+
+msgid "Move: Texture Packs folder"
+msgstr "移动材质包"
+
+msgid "Move: Videos folder"
+msgstr "移动视频"
+
+msgid "Moving RetroDECK Data directory"
+msgstr "选择移动目标"
+
+msgid "Home Directory"
+msgstr "主目录"
+
+msgid "Internal Storage"
+msgstr "内部存储"
+
+msgid "SD Card"
+msgstr "SD 卡"
+
+msgid "Custom Location"
+msgstr "自定义位置"
+
+msgid "Remove All"
+msgstr "全部移除"
+
+msgid "Remove Selected"
+msgstr "移除选中项"
+
+msgid "Reset Selected"
+msgstr "重置选中的组件"
+
+msgid "Reset All"
+msgstr "重置全部组件"
+
+msgid "Factory Reset"
+msgstr "恢复出厂设置"
+
+msgid "Operation complete. Restart RetroDECK to apply changes."
+msgstr "操作完成。请重新启动汽核模拟器以应用更改。"
+
+msgid "Add RetroDECK to Steam"
+msgstr "添加到 Steam"
+
+msgid "Automatic Steam Synchronization"
+msgstr "自动同步 Steam 收藏"
+
+msgid "Manual Steam Synchronization"
+msgstr "手动同步 Steam 收藏"
+
+msgid "Remove Synchronized Favorites"
+msgstr "清除已同步的 Steam 快捷方式"
+
+msgid "BIOS Checker"
+msgstr "BIOS 检查"
+
+msgid "BIOS File Name"
+msgstr "文件名"
+
+msgid "Systems"
+msgstr "平台"
+
+msgid "Found"
+msgstr "已找到"
+
+msgid "Required"
+msgstr "必需"
+
+msgid "Hash Matches"
+msgstr "校验匹配"
+
+msgid "Expected Path"
+msgstr "预期路径"
+
+msgid "Description"
+msgstr "说明"
+
+msgid "Install: Steam Controller Templates"
+msgstr "安装 Steam 手柄模板"
+
+msgid "M3U Multi-File Validator"
+msgstr "检查 M3U 多文件游戏"
+
+msgid "Repair RetroDECK Paths"
+msgstr "修复数据路径"
+
+msgid "Games Compressor"
+msgstr "游戏压缩"
+
+msgid "Compression Tool"
+msgstr "游戏压缩"
+
+msgid "Compress Single Game"
+msgstr "压缩单个游戏"
+
+msgid "Compress Multiple Games: CHD"
+msgstr "批量压缩为 CHD"
+
+msgid "Compress Multiple Games: ZIP"
+msgstr "批量压缩为 ZIP"
+
+msgid "Compress Multiple Games: RVZ"
+msgstr "批量压缩为 RVZ"
+
+msgid "Compress Multiple Games: All Formats"
+msgstr "批量压缩（所有格式）"
+
+msgid "Compress All Games"
+msgstr "压缩所有游戏"
+
+msgid "Compress Selected"
+msgstr "压缩选中的游戏"
+
+msgid "Compress All"
+msgstr "全部压缩"
+
+msgid "RetroDECK: Team Credits"
+msgstr "开发与贡献人员"
+
+msgid "RetroDECK Team Credits"
+msgstr "开发与贡献人员"
+
+msgid "RetroDECK: Version History"
+msgstr "版本历史"
+
+msgid "Version History"
+msgstr "版本历史"
+
+msgid "Full RetroDECK Changelog"
+msgstr "全部更新记录"
+
+msgid "NEXT PAGE"
+msgstr "下一页"
+
+msgid "Enable Steam sync? Favorites will be added to Steam now and updated on exit. Restart Steam to see changes. Some special characters in titles can prevent syncing."
+msgstr "启用 Steam 同步？收藏的游戏会立即添加到 Steam，之后在退出时更新。重启 Steam 后生效。游戏名中的特殊字符可能导致同步失败。"
+
+msgid "Disable Steam sync and remove synced favorites on the next Steam restart?"
+msgstr "关闭 Steam 同步？下次重启 Steam 时将移除已同步的收藏快捷方式。"
+
+msgid "Remove all RetroDECK shortcuts and synced favorites from Steam?"
+msgstr "从 Steam 移除所有 RetroDECK 快捷方式和已同步的收藏？"
+
+msgid "Steam synchronization could not be enabled, because your Steam install type could not be determined."
+msgstr "未能识别 Steam 安装位置，无法开启同步。"
+
+msgid "Steam synchronization is Enabled."
+msgstr "已启用 Steam 同步。"
+
+msgid "Creating a backup may take several minutes. Destination:"
+msgstr "备份可能需要几分钟。备份文件将保存在："
+
+msgid "Core includes saves, states and game lists. Custom lets you choose folders. Complete includes games and media and may require a lot of space."
+msgstr "核心备份包含存档、即时存档和游戏列表。自定义备份可选择目录。完整备份还包括游戏和媒体，可能占用大量空间。"
+
+msgid "Back up your game library before removing empty folders."
+msgstr "移除空目录前请先备份游戏库，以免丢失数据。"
+
+msgid "Delete originals after compression? Back up your games first. Keeping both copies may cause duplicate entries."
+msgstr "压缩完成后删除原文件？请先备份游戏。保留原文件可能导致游戏重复显示。"
+
+msgid "Select the parent directory for the new location."
+msgstr "请选择新位置的上级目录。"
+
+msgid "Reset selected components?"
+msgstr "重置以下组件？自定义设置将被覆盖。"
+
+msgid "Exit without selecting a location?"
+msgstr "未选择位置。要退出选择吗？"
+
+msgid "Use this location?"
+msgstr "确认使用以下位置？"
+
+msgid "Reset the framework and all components? Custom settings will be overwritten. Data locations will be kept."
+msgstr "重置框架和全部组件？将覆盖自定义设置，保留现有数据路径。请先备份。"
+
+msgid "Storage unavailable"
+msgstr "存储设备不可用"
+
+msgid "Reconnect the drive and restart. Check write access to:"
+msgstr "请重新接入存储设备，确认以下目录可写，再启动汽核模拟器："
+
+msgid "No writable drive found. Connect the drive and restart."
+msgstr "未找到可写的存储设备。请接入 SD 卡并重新启动汽核模拟器。"
+
+msgid "Choose a persistent data directory or a mounted drive."
+msgstr "请选择可长期保存数据的应用目录或已挂载的外部存储设备。"
+
+msgid "Move destination conflicts with the source or has insufficient space."
+msgstr "目标目录已存在、与原目录冲突或可用空间不足。请另选位置。"
+
+msgid "Copy or verification failed. The original folder is unchanged. Retry the move."
+msgstr "复制或校验失败，原目录未改动。请检查存储设备后重试。"
+
+msgid "The new path is active, but the original folder changed and was retained."
+msgstr "已使用新路径，但检测到数据变化，已保留原目录。请核对两处文件。"
+
+msgid "Factory reset cannot safely restart setup on an existing library. Use Reset All instead."
+msgstr "已有游戏库无法安全地重新执行首次初始化。为保护数据，未执行恢复出厂设置。如需恢复组件默认值，请选择「重置全部组件」。"
+
+msgid "Steam data is not writable. No changes were made."
+msgstr "无法写入 Steam 数据。请检查 Steam 安装位置和应用权限，未执行更改。"
+
+msgid "BACKUP COMPLETE"
+msgstr "备份完成"
+
+msgid "No destination was chosen, so no files have been moved."
+msgstr "未选择目标位置，没有移动文件。"
+
+msgid "The chosen destination is not writable."
+msgstr "无法写入所选位置。"
+
+msgid "Cheevos"
+msgstr "RetroAchievements 登录"
+
+msgid "roms_path"
+msgstr "游戏文件"
+
+msgid "saves_path"
+msgstr "游戏存档"
+
+msgid "states_path"
+msgstr "即时存档"
+
+msgid "shaders_path"
+msgstr "着色器"
+
+msgid "bios_path"
+msgstr "BIOS"
+
+msgid "borders_path"
+msgstr "游戏边框"
+
+msgid "cheats_path"
+msgstr "金手指"
+
+msgid "downloaded_media_path"
+msgstr "已下载媒体"
+
+msgid "mods_path"
+msgstr "模组"
+
+msgid "screenshots_path"
+msgstr "截图"
+
+msgid "storage_path"
+msgstr "模拟器数据"
+
+msgid "texture_packs_path"
+msgstr "材质包"
+
+msgid "themes_path"
+msgstr "主题"
+
+msgid "videos_path"
+msgstr "视频"
+
+msgid "portmaster_path"
+msgstr "移植游戏数据"
+
+msgid "ES-DE collections"
+msgstr "游戏收藏"
+
+msgid "ES-DE gamelists"
+msgstr "游戏列表"
+
+msgid "ES-DE custom_systems"
+msgstr "自定义平台"
+
+msgid "Developer Options"
+msgstr "开发者选项"
+
+msgid "Browse the RetroDECK Wiki"
+msgstr "浏览 RetroDECK 维基"
+
+msgid "Open Godot Configurator"
+msgstr "打开 Godot 配置器"
+
+msgid "Install: RetroDECK Starter Pack"
+msgstr "安装入门包"
+
+msgid "RetroDECK: Install Specific Release"
+msgstr "安装指定版本"
+
+msgid "Change Multi-User Mode"
+msgstr "切换多用户模式"
+
+msgid "Tool: USB Import"
+msgstr "从 USB 导入"

@@ -29,6 +29,10 @@
 #include "guis/GuiAlternativeEmulators.h"
 #include "guis/GuiCollectionSystemsOptions.h"
 #include "guis/GuiDetectDevice.h"
+#if defined(RETRODECK)
+#include "guis/GuiFirmware.h"
+#include "guis/GuiConfigOverview.h"
+#endif
 #include "guis/GuiGameImporter.h"
 #include "guis/GuiMediaViewerOptions.h"
 #include "guis/GuiMsgBox.h"
@@ -61,18 +65,29 @@ GuiMenu::GuiMenu()
 {
     const bool isFullUI {UIModeController::getInstance()->isUIModeFull()};
 
+#if defined(RETRODECK)
+    if (isFullUI)
+        addEntry(_("FRONTEND SETTINGS"), mMenuColorPrimary, true,
+                 [this] { openESDEConfiguration(); });
+
+    if (isFullUI && Utils::FileSystem::isRegularFile("/app/bin/aerocore-config"))
+        addEntry(_("EMULATOR SETTINGS"), mMenuColorPrimary, true, openConfigCenter);
+    else if (isFullUI && Utils::FileSystem::isRegularFile("/app/bin/aerocore-overview"))
+        addEntry(_("CONFIGURATION OVERVIEW"), mMenuColorPrimary, true, openConfigOverview);
+
+    if (isFullUI && Utils::FileSystem::isRegularFile("/app/bin/aerocore-firmware"))
+        addEntry(_("BIOS AND FIRMWARE"), mMenuColorPrimary, true, [] { openFirmwareSettings(); });
+
+    if (isFullUI && !Utils::FileSystem::isRegularFile("/app/bin/aerocore-config") &&
+        Utils::FileSystem::exists("/app/bin/configurator"))
+        addEntry(_("EMULATOR SETTINGS"), mMenuColorPrimary, false,
+                 [this] { openRetroDeckClassicConfigurator(); });
+#endif
+
     if (isFullUI)
         addEntry(_("SCRAPER"), mMenuColorPrimary, true, [this] { openScraperOptions(); });
 
-#if defined(RETRODECK)
-
-    if (isFullUI)
-        addEntry(_("RETRODECK CONFIGURATOR"), mMenuColorPrimary, false, [this] { openRetroDeckClassicConfigurator(); });
-
-    if (isFullUI)
-        addEntry(_("ES-DE CONFIGURATIONS"), mMenuColorPrimary, true, [this] { openESDEConfiguration(); });
-#else // not RetroDECK
-
+#if !defined(RETRODECK)
     if (isFullUI)
         addEntry(_("UI SETTINGS"), mMenuColorPrimary, true, [this] { openUIOptions(); });
 
@@ -89,7 +104,7 @@ GuiMenu::GuiMenu()
     if (isFullUI)
         addEntry(_("OTHER SETTINGS"), mMenuColorPrimary, true, [this] { openOtherOptions(); });
 
-#endif // RetroDECK        
+#endif
 
     if (isFullUI)
         addEntry(_("UTILITIES"), mMenuColorPrimary, true, [this] { openUtilities(); });
@@ -201,6 +216,7 @@ void GuiMenu::openUIOptions()
                 else {
                     Settings::getInstance()->setString("Theme", theme->getSelected());
                 }
+                ViewController::getInstance()->setMenuColors();
                 mWindow->setChangedTheme();
                 // This is required so that the custom collection system does not disappear
                 // if the user is editing a custom collection when switching themes.
@@ -2583,7 +2599,11 @@ void GuiMenu::addVersionInfo()
     mVersion.setAutoCalcExtent(glm::ivec2 {0, 0});
     mVersion.setColor(mMenuColorTertiary);
 
+#if defined(RETRODECK)
+    const std::string applicationName {"AeroCore Emu"};
+#else
     const std::string applicationName {"ES-DE"};
+#endif
 
 #if defined(IS_PRERELEASE)
 #if defined(__ANDROID__)
@@ -2600,22 +2620,6 @@ void GuiMenu::addVersionInfo()
 #else
     mVersion.setText(applicationName + "  " + Utils::String::toUpper(PROGRAM_VERSION_STRING));
 #endif
-#endif
-
-#if defined(RETRODECK)
-    LOG(LogInfo) << "Reading /app/retrodeck/version...";
-    std::ifstream versionFile("/app/retrodeck/version");
-    std::string retroDeckVersion;
-
-    // Attempt to open the version file and read a line into retroDeckVersion;
-    // also check that the line is not empty to ensure valid version information
-    if (versionFile && std::getline(versionFile, retroDeckVersion) && !retroDeckVersion.empty()) {
-        LOG(LogInfo) << "RetroDECK version read OK. Version: " + retroDeckVersion;
-    } else {
-        LOG(LogInfo) << "Error: Cannot read version from file or file is empty!";
-        retroDeckVersion = "UNKNOWN";
-    }
-    mVersion.setText("RetroDECK " + retroDeckVersion + " | ES-DE " + Utils::String::toUpper(PROGRAM_VERSION_STRING));
 #endif
 
     mVersion.setHorizontalAlignment(ALIGN_CENTER);
@@ -2842,7 +2846,7 @@ void GuiMenu::openRetroDeckGodotConfigurator()
 
 void GuiMenu::openESDEConfiguration()
 {
-    auto s = new GuiSettings(_("ES-DE CONFIGURATIONS"));
+    auto s = new GuiSettings(_("FRONTEND SETTINGS"));
 
     // UI Settings submenu
     ComponentListRow uiSettingsRow;

@@ -1,5 +1,7 @@
 *
 !.gitignore
+!aerocore-es-de
+!aerocore-es-de/**
 !linear-es-de
 !linear-es-de/**
 !modern-es-de

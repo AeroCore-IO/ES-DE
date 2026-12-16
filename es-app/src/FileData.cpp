@@ -21,6 +21,10 @@
 #include "SystemStatus.h"
 #include "UIModeController.h"
 #include "Window.h"
+#include "guis/GuiMsgBox.h"
+#if defined(RETRODECK)
+#include "guis/GuiFirmware.h"
+#endif
 #include "utils/FileSystemUtil.h"
 #include "utils/PlatformUtil.h"
 #include "utils/TimeUtil.h"
@@ -952,7 +956,49 @@ const FileData::SortType& FileData::getSortTypeFromString(const std::string& des
     return FileSorts::SortTypes.at(0);
 }
 
-void FileData::launchGame()
+#if defined(RETRODECK)
+static std::string launchFailureReason(int code, const std::string& output)
+{
+    const std::string text {Utils::String::toLower(output)};
+    const auto has = [&text](const char* pattern) { return text.find(pattern) != std::string::npos; };
+    if (code == 139 || code == 134)
+        return _("THE EMULATOR CRASHED.");
+    if (code == 126 || code == 127 || code == -1)
+        return _("COULD NOT START THE EMULATOR. CHECK ITS INSTALLATION.");
+    if (has("failed to open libretro core") || has("failed to load core"))
+        return _("COULD NOT LOAD THE EMULATOR CORE.");
+    if (has("missing required firmware") || has("missing bios") || has("bios not found"))
+        return _("REQUIRED BIOS OR FIRMWARE IS MISSING.");
+    if (has("required files are missing") || has("required rom/disk images"))
+        return _("REQUIRED FILES ARE MISSING. CHECK THE ROM SET AND ITS PARENT SET.");
+    if (has("unknown system '"))
+        return _("THIS CORE DOES NOT RECOGNIZE THE GAME. CHECK THE ARCHIVE NAME.");
+    if (has("wrong checksum") || has("wrong crc") || has("incorrect romset"))
+        return _("THE ROM SET DOES NOT MATCH THIS CORE.");
+    if (has("failed to load content") || has("failed to load game"))
+        return _("THE CORE COULD NOT LOAD THIS GAME.");
+    return _("THE EMULATOR EXITED UNEXPECTEDLY.");
+}
+#endif
+
+std::string FileData::getGameEmulator() const
+{
+    return Settings::getInstance()->getBool("AlternativeEmulatorPerGame") ?
+               metadata.get("altemulator") : "";
+}
+
+#if defined(RETRODECK)
+std::string FileData::getPS3Launcher() const
+{
+    const std::string extension {Utils::String::toLower(Utils::FileSystem::getExtension(mPath))};
+    if (extension == ".desktop")
+        return "";
+    return extension == ".ps3" ? "RPCS3 Game Serial (Standalone)" :
+           extension == ".iso" ? "RPCS3 ISO (Standalone)" : "RPCS3 Directory (Standalone)";
+}
+#endif
+
+void FileData::launchGame(const std::string& emulatorOnce)
 {
     Window* window {Window::getInstance()};
 
@@ -980,9 +1026,12 @@ void FileData::launchGame()
 
     // Check if there is a game-specific alternative emulator configured.
     // This takes precedence over any system-wide alternative emulator configuration.
-    if (Settings::getInstance()->getBool("AlternativeEmulatorPerGame") &&
-        !metadata.get("altemulator").empty()) {
-        command = gameSystem->getLaunchCommandFromLabel(metadata.get("altemulator"));
+    if (!emulatorOnce.empty()) {
+        command = gameSystem->getLaunchCommandFromLabel(emulatorOnce);
+        LOG(LogInfo) << "One-time emulator: " << emulatorOnce;
+    }
+    else if (const std::string label {getGameEmulator()}; !label.empty()) {
+        command = gameSystem->getLaunchCommandFromLabel(label);
         if (command == "") {
             LOG(LogWarning) << "Invalid alternative emulator \"" << metadata.get("altemulator")
                             << "\" configured for game";
@@ -1052,8 +1101,25 @@ void FileData::launchGame()
     }
 #endif
 
-    if (command.empty())
+    if (command.empty()) {
         command = mEnvData->mLaunchCommands.front().first;
+#if defined(RETRODECK)
+        // The first PS3 command is a desktop shortcut handler, not an ISO or serial launcher.
+        if (gameSystem->getName() == "ps3" &&
+            command == "%ENABLESHORTCUTS% %EMULATOR_OS-SHELL% %ROM%") {
+            if (const std::string label {getPS3Launcher()}; !label.empty()) {
+                command = gameSystem->getLaunchCommandFromLabel(label);
+                if (command.empty()) {
+                    LOG(LogError) << "Missing launch command: " << label;
+                    window->queueInfoPopup(_("ERROR: COULDN'T FIND EMULATOR, HAS IT BEEN PROPERLY INSTALLED?"), 6000);
+                    window->setAllowTextScrolling(true);
+                    window->setAllowFileAnimation(true);
+                    return;
+                }
+            }
+        }
+#endif
+    }
 
     std::string commandRaw {command};
     std::string romPath {Utils::FileSystem::getEscapedPath(mPath)};
@@ -1568,6 +1634,12 @@ void FileData::launchGame()
 
             if (Utils::FileSystem::isRegularFile(coreFile) ||
                 Utils::FileSystem::isSymlink(coreFile)) {
+#if defined(RETRODECK)
+                if (!std::ifstream(coreFile).good()) {
+                    LOG(LogError) << "Unreadable emulator core: " << coreFile;
+                    continue;
+                }
+#endif
                 foundCoreFile = true;
                 // Escape any blankspaces.
                 if (coreFile.find(" ") != std::string::npos)
@@ -2161,6 +2233,16 @@ void FileData::launchGame()
     // Trim any leading and trailing whitespace characters as they could cause launch issues.
     command = Utils::String::trim(command);
 
+#if defined(RETRODECK)
+    if (promptForFirmware(command, this)) {
+        window->stopInfoPopup();
+        window->setGameLaunched(nullptr);
+        window->setAllowTextScrolling(true);
+        window->setAllowFileAnimation(true);
+        return;
+    }
+#endif
+
 #if defined(DEINIT_ON_LAUNCH)
     runInBackground = false;
 #endif
@@ -2175,6 +2257,7 @@ void FileData::launchGame()
                          getSourceFileData()->getSystem()->getName(),
                          getSourceFileData()->getSystem()->getFullName());
     int returnValue {0};
+    std::string failureOutput;
 
     LOG(LogDebug) << "Raw emulator launch command:";
     LOG(LogDebug) << commandRaw;
@@ -2305,11 +2388,12 @@ void FileData::launchGame()
 // Deinit both the AudioManager and the window which allows emulators to launch in KMS mode.
 AudioManager::getInstance().deinit();
 window->deinit();
-returnValue = Utils::Platform::launchGameUnix(command, startDirectory, false);
+returnValue = Utils::Platform::launchGameUnix(command, startDirectory, false, &failureOutput);
 AudioManager::getInstance().init();
 window->init();
 #else
-returnValue = Utils::Platform::launchGameUnix(command, startDirectory, runInBackground);
+    returnValue = Utils::Platform::launchGameUnix(command, startDirectory, runInBackground,
+                                                   &failureOutput);
 #endif
 
 #endif
@@ -2317,11 +2401,44 @@ returnValue = Utils::Platform::launchGameUnix(command, startDirectory, runInBack
     if (returnValue != 0) {
         LOG(LogWarning) << "Launch terminated with nonzero return value " << returnValue;
 
+#if defined(RETRODECK)
+        window->stopInfoPopup();
+        const std::string title {gameSystem->getFullName() + " / " + metadata.get("name")};
+        const std::string backend {coreName.empty() ? Utils::FileSystem::getFileName(emulator.first) :
+                                                     coreName};
+        const std::string message {title + "\n" + backend + "\n\n" +
+                                   launchFailureReason(returnValue, failureOutput)};
+        std::string report {title + "\n" + backend + "\n" +
+                            Utils::String::format(_("EXIT CODE: %i"), returnValue)};
+        const size_t missing {failureOutput.find(" NOT FOUND (tried in ")};
+        if (missing != std::string::npos) {
+            const size_t start {failureOutput.rfind('\n', missing) + 1};
+            if (missing > start && missing - start <= 64)
+                report += "\n" + Utils::String::format(_("MISSING FILE: %s"),
+                    failureOutput.substr(start, missing - start).c_str());
+        }
+        const auto details = [window, report] {
+            window->pushGui(new GuiMsgBox(report + "\n" +
+                _("SEE THE FRONTEND LOG FOR EMULATOR OUTPUT."), _("BACK")));
+        };
+        const bool retry {gameSystem->getName() == "cps1" && emulatorOnce.empty() &&
+                          coreName.find("mame") == 0 &&
+                          !gameSystem->getLaunchCommandFromLabel("FinalBurn Neo").empty()};
+        if (retry) {
+            window->pushGui(new GuiMsgBox(message, _("TRY FBNEO ONCE"), [this] {
+                ViewController::getInstance()->triggerGameLaunch(this, "FinalBurn Neo");
+            }, _("DETAILS"), details, _("BACK")));
+        }
+        else {
+            window->pushGui(new GuiMsgBox(message, _("BACK"), nullptr, _("DETAILS"), details));
+        }
+#else
         window->queueInfoPopup(
             Utils::String::format(_("ERROR LAUNCHING GAME '%s' (ERROR CODE %i)"),
                                   Utils::String::toUpper(metadata.get("name")).c_str(),
                                   returnValue),
             6000);
+#endif
         window->setAllowTextScrolling(true);
         window->setAllowFileAnimation(true);
     }
@@ -2373,6 +2490,12 @@ returnValue = Utils::Platform::launchGameUnix(command, startDirectory, runInBack
         window->setAllowTextScrolling(true);
         window->setAllowFileAnimation(true);
         SystemStatus::getInstance().setPollImmediately(true);
+    }
+
+    if (returnValue != 0) {
+        Settings::getInstance()->setInt("GameLaunchTime", 0);
+        window->setGameLaunched(nullptr);
+        return;
     }
 
     // Update number of times the game has been launched.

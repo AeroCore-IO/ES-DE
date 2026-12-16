@@ -130,7 +130,11 @@ public:
         NO_RULES
     };
 
-    void launchGame();
+    void launchGame(const std::string& emulatorOnce = "");
+    std::string getGameEmulator() const;
+#if defined(RETRODECK)
+    std::string getPS3Launcher() const;
+#endif
     const std::pair<std::string, FileData::findEmulatorResult> findEmulator(std::string& command,
                                                                             const bool preCommand);
 

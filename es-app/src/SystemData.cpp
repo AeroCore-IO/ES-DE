@@ -935,6 +935,12 @@ bool SystemData::loadConfig()
             name = Utils::String::replace(system.child("name").text().get(), "\n", "");
             fullname = Utils::String::replace(system.child("fullname").text().get(), "\n", "");
             sortName = system.child("systemsortname").text().get();
+            if (sortName.empty())
+                sortName = fullname;
+            const auto localizedName = system.child("fullname").attribute(
+                Utils::Localization::sCurrentLocale.c_str());
+            if (localizedName && *localizedName.value())
+                fullname = localizedName.value();
             path = system.child("path").text().get();
 
             for (auto& importRule : sImportRules->mSystems) {
@@ -1118,9 +1124,6 @@ bool SystemData::loadConfig()
                                  "extension, or command tag, skipping entry";
                 continue;
             }
-
-            if (sortName == "")
-                sortName = fullname;
 
             // Convert path to generic directory seperators.
             path = Utils::FileSystem::getGenericPath(path);

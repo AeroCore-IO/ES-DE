@@ -1,0 +1,139 @@
+<theme>
+    <variables>
+        <paper>F3FDFF</paper>
+        <accent>62F5DD</accent>
+        <muted>9FBDBE</muted>
+        <ink>0B202C</ink>
+    </variables>
+    <view name="system, gamelist">
+        <image name="sky">
+            <pos>0 0</pos>
+            <size>1 1</size>
+            <path>./sky.svg</path>
+            <stationary>always</stationary>
+            <zIndex>0</zIndex>
+        </image>
+        <image name="logo">
+            <pos>0.052 0.074</pos>
+            <origin>0 0.5</origin>
+            <size>0 0.068</size>
+            <path>./logo.svg</path>
+            <zIndex>8</zIndex>
+        </image>
+        <text name="brand">
+            <pos>0.108 0.049</pos>
+            <size>0.55 0.05</size>
+            <text>AEROCORE   /   汽核模拟器</text>
+            <fontSize>0.031</fontSize>
+            <color>${paper}</color>
+            <zIndex>8</zIndex>
+        </text>
+        <systemstatus name="status">
+            <pos>0.948 0.055</pos>
+            <height>0.035</height>
+            <color>${paper}</color>
+        </systemstatus>
+        <helpsystem name="controls">
+            <pos>0.5 0.953</pos>
+            <origin>0.5 0.5</origin>
+            <textColor>${paper}</textColor>
+            <iconColor>${accent}</iconColor>
+            <entryRelativeScale>0.92</entryRelativeScale>
+        </helpsystem>
+    </view>
+    <view name="system">
+        <text name="section">
+            <pos>0.052 0.194</pos>
+            <size>0.43 0.078</size>
+            <text>游戏平台</text>
+            <fontSize>0.054</fontSize>
+            <color>${paper}</color>
+        </text>
+        <textlist name="platforms">
+            <pos>0.052 0.31</pos>
+            <size>0.405 0.55</size>
+            <horizontalAlignment>left</horizontalAlignment>
+            <horizontalMargin>0.015</horizontalMargin>
+            <primaryColor>${muted}</primaryColor>
+            <selectedColor>${ink}</selectedColor>
+            <selectorColor>${accent}</selectorColor>
+            <selectorHeight>0.071</selectorHeight>
+            <selectorVerticalOffset>-0.007</selectorVerticalOffset>
+            <fontSize>0.037</fontSize>
+            <lineSpacing>1.8</lineSpacing>
+            <letterCase>none</letterCase>
+        </textlist>
+        <text name="code">
+            <pos>0.947 0.67</pos>
+            <origin>1 0</origin>
+            <size>0.43 0.14</size>
+            <horizontalAlignment>right</horizontalAlignment>
+            <text>${system.name}</text>
+            <letterCase>uppercase</letterCase>
+            <fontSize>0.115</fontSize>
+            <color>${paper}</color>
+        </text>
+        <text name="count">
+            <pos>0.947 0.814</pos>
+            <origin>1 0</origin>
+            <size>0.42 0.05</size>
+            <horizontalAlignment>right</horizontalAlignment>
+            <systemdata>gamecountGames</systemdata>
+            <fontSize>0.032</fontSize>
+            <color>${accent}</color>
+        </text>
+    </view>
+    <view name="gamelist">
+        <text name="platform">
+            <pos>0.052 0.166</pos>
+            <size>0.48 0.072</size>
+            <text>${system.fullName}</text>
+            <fontSize>0.043</fontSize>
+            <color>${paper}</color>
+        </text>
+        <grid name="games">
+            <pos>0.052 0.276</pos>
+            <size>0.48 0.59</size>
+            <itemSize>0.145 0.223</itemSize>
+            <itemSpacing>0.015 0.027</itemSpacing>
+            <itemScale>1.05</itemScale>
+            <imageType>cover</imageType>
+            <imageRelativeScale>0.95</imageRelativeScale>
+            <imageCornerRadius>0.008</imageCornerRadius>
+            <backgroundColor>1D3B48</backgroundColor>
+            <backgroundCornerRadius>0.01</backgroundCornerRadius>
+            <selectorColor>${accent}</selectorColor>
+            <selectorCornerRadius>0.011</selectorCornerRadius>
+            <selectorLayer>middle</selectorLayer>
+            <textColor>${paper}</textColor>
+            <textSelectedColor>${ink}</textSelectedColor>
+            <textRelativeScale>0.89</textRelativeScale>
+            <fontSize>0.031</fontSize>
+            <letterCase>none</letterCase>
+            <textHorizontalScrolling>true</textHorizontalScrolling>
+        </grid>
+        <image name="scene">
+            <pos>0.755 0.355</pos>
+            <origin>0.5 0.5</origin>
+            <maxSize>0.389 0.388</maxSize>
+            <imageType>screenshot, titlescreen, cover</imageType>
+            <cornerRadius>0.012</cornerRadius>
+        </image>
+        <text name="title">
+            <pos>0.558 0.624</pos>
+            <size>0.389 0.077</size>
+            <metadata>name</metadata>
+            <fontSize>0.047</fontSize>
+            <color>${paper}</color>
+        </text>
+        <text name="description">
+            <pos>0.558 0.728</pos>
+            <size>0.389 0.142</size>
+            <metadata>description</metadata>
+            <container>true</container>
+            <fontSize>0.028</fontSize>
+            <lineSpacing>1.22</lineSpacing>
+            <color>${muted}</color>
+        </text>
+    </view>
+</theme>

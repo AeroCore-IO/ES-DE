@@ -1,0 +1,444 @@
+# Configurator dialog labels
+msgid "NO ITEMS AVAILABLE"
+msgstr ""
+
+msgid "CHECK THE INPUT FIELDS."
+msgstr ""
+
+msgid "SELECT AT LEAST ONE ITEM."
+msgstr ""
+
+msgid "USE THIS DIRECTORY"
+msgstr ""
+
+msgid "SELECT DIRECTORY"
+msgstr ""
+
+msgid "SELECT FILE"
+msgstr ""
+
+msgid "Username"
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+msgid "Global: Presets and Settings"
+msgstr ""
+
+msgid "Data Management"
+msgstr ""
+
+msgid "Steam Tools"
+msgstr ""
+
+msgid "Tools"
+msgstr ""
+
+msgid "About RetroDECK"
+msgstr ""
+
+msgid "Reset Components"
+msgstr ""
+
+msgid "Enabled"
+msgstr ""
+
+msgid "Disabled"
+msgstr ""
+
+msgid "Enable All"
+msgstr ""
+
+msgid "Disable All"
+msgstr ""
+
+msgid "Ask-To-Exit"
+msgstr ""
+
+msgid "Borders"
+msgstr ""
+
+msgid "Quick Resume"
+msgstr ""
+
+msgid "Rewind"
+msgstr ""
+
+msgid "Savestate Auto Load"
+msgstr ""
+
+msgid "Savestate on Exit"
+msgstr ""
+
+msgid "Swap A/B and X/Y Buttons"
+msgstr ""
+
+msgid "Universal Dynamic Input Textures"
+msgstr ""
+
+msgid "Widescreen"
+msgstr ""
+
+msgid "RetroAchievements"
+msgstr ""
+
+msgid "RetroAchievements: Hardcore Mode"
+msgstr ""
+
+msgid "RetroDECK Folder Iconset"
+msgstr ""
+
+msgid "Folder Iconsets"
+msgstr ""
+
+msgid "RetroDECK folder icons are currently Disabled. Do you want to enable them?"
+msgstr ""
+
+msgid "RetroDECK folder icons are currently Enabled. Do you want to remove them?"
+msgstr ""
+
+msgid "RetroDECK folder icons are now Enabled."
+msgstr ""
+
+msgid "RetroDECK folder icons are now Disabled."
+msgstr ""
+
+msgid "Backup RetroDECK"
+msgstr ""
+
+msgid "Backup Userdata"
+msgstr ""
+
+msgid "Core Backup"
+msgstr ""
+
+msgid "Complete Backup"
+msgstr ""
+
+msgid "Custom Backup"
+msgstr ""
+
+msgid "ROMs Folder: Clean Empty Systems"
+msgstr ""
+
+msgid "Clean Empty System Folders"
+msgstr ""
+
+msgid "ROMs Folder: Rebuild Systems"
+msgstr ""
+
+msgid "Move: All of RetroDECK"
+msgstr ""
+
+msgid "Move: BIOS folder"
+msgstr ""
+
+msgid "Move: Cheats folder"
+msgstr ""
+
+msgid "Move: Downloaded Media folder"
+msgstr ""
+
+msgid "Move: Mods folder"
+msgstr ""
+
+msgid "Move: ROMs folder"
+msgstr ""
+
+msgid "Move: Saves folder"
+msgstr ""
+
+msgid "Move: Screenshots folder"
+msgstr ""
+
+msgid "Move: Shaders folder"
+msgstr ""
+
+msgid "Move: States folder"
+msgstr ""
+
+msgid "Move: Themes folder"
+msgstr ""
+
+msgid "Move: Texture Packs folder"
+msgstr ""
+
+msgid "Move: Videos folder"
+msgstr ""
+
+msgid "Moving RetroDECK Data directory"
+msgstr ""
+
+msgid "Home Directory"
+msgstr ""
+
+msgid "Internal Storage"
+msgstr ""
+
+msgid "SD Card"
+msgstr ""
+
+msgid "Custom Location"
+msgstr ""
+
+msgid "Remove All"
+msgstr ""
+
+msgid "Remove Selected"
+msgstr ""
+
+msgid "Reset Selected"
+msgstr ""
+
+msgid "Reset All"
+msgstr ""
+
+msgid "Factory Reset"
+msgstr ""
+
+msgid "Operation complete. Restart RetroDECK to apply changes."
+msgstr ""
+
+msgid "Add RetroDECK to Steam"
+msgstr ""
+
+msgid "Automatic Steam Synchronization"
+msgstr ""
+
+msgid "Manual Steam Synchronization"
+msgstr ""
+
+msgid "Remove Synchronized Favorites"
+msgstr ""
+
+msgid "BIOS Checker"
+msgstr ""
+
+msgid "BIOS File Name"
+msgstr ""
+
+msgid "Systems"
+msgstr ""
+
+msgid "Found"
+msgstr ""
+
+msgid "Required"
+msgstr ""
+
+msgid "Hash Matches"
+msgstr ""
+
+msgid "Expected Path"
+msgstr ""
+
+msgid "Description"
+msgstr ""
+
+msgid "Install: Steam Controller Templates"
+msgstr ""
+
+msgid "M3U Multi-File Validator"
+msgstr ""
+
+msgid "Repair RetroDECK Paths"
+msgstr ""
+
+msgid "Games Compressor"
+msgstr ""
+
+msgid "Compression Tool"
+msgstr ""
+
+msgid "Compress Single Game"
+msgstr ""
+
+msgid "Compress Multiple Games: CHD"
+msgstr ""
+
+msgid "Compress Multiple Games: ZIP"
+msgstr ""
+
+msgid "Compress Multiple Games: RVZ"
+msgstr ""
+
+msgid "Compress Multiple Games: All Formats"
+msgstr ""
+
+msgid "Compress All Games"
+msgstr ""
+
+msgid "Compress Selected"
+msgstr ""
+
+msgid "Compress All"
+msgstr ""
+
+msgid "RetroDECK: Team Credits"
+msgstr ""
+
+msgid "RetroDECK Team Credits"
+msgstr ""
+
+msgid "RetroDECK: Version History"
+msgstr ""
+
+msgid "Version History"
+msgstr ""
+
+msgid "Full RetroDECK Changelog"
+msgstr ""
+
+msgid "NEXT PAGE"
+msgstr ""
+
+msgid "Enable Steam sync? Favorites will be added to Steam now and updated on exit. Restart Steam to see changes. Some special characters in titles can prevent syncing."
+msgstr ""
+
+msgid "Disable Steam sync and remove synced favorites on the next Steam restart?"
+msgstr ""
+
+msgid "Remove all RetroDECK shortcuts and synced favorites from Steam?"
+msgstr ""
+
+msgid "Steam synchronization could not be enabled, because your Steam install type could not be determined."
+msgstr ""
+
+msgid "Steam synchronization is Enabled."
+msgstr ""
+
+msgid "Creating a backup may take several minutes. Destination:"
+msgstr ""
+
+msgid "Core includes saves, states and game lists. Custom lets you choose folders. Complete includes games and media and may require a lot of space."
+msgstr ""
+
+msgid "Back up your game library before removing empty folders."
+msgstr ""
+
+msgid "Delete originals after compression? Back up your games first. Keeping both copies may cause duplicate entries."
+msgstr ""
+
+msgid "Select the parent directory for the new location."
+msgstr ""
+
+msgid "Reset selected components?"
+msgstr ""
+
+msgid "Exit without selecting a location?"
+msgstr ""
+
+msgid "Use this location?"
+msgstr ""
+
+msgid "Reset the framework and all components? Custom settings will be overwritten. Data locations will be kept."
+msgstr ""
+
+msgid "No writable drive found. Connect the drive and restart."
+msgstr ""
+
+msgid "Choose a persistent data directory or a mounted drive."
+msgstr ""
+
+msgid "Move destination conflicts with the source or has insufficient space."
+msgstr ""
+
+msgid "Copy or verification failed. The original folder is unchanged. Retry the move."
+msgstr ""
+
+msgid "The new path is active, but the original folder changed and was retained."
+msgstr ""
+
+msgid "Factory reset cannot safely restart setup on an existing library. Use Reset All instead."
+msgstr ""
+
+msgid "Steam data is not writable. No changes were made."
+msgstr ""
+
+msgid "BACKUP COMPLETE"
+msgstr ""
+
+msgid "No destination was chosen, so no files have been moved."
+msgstr ""
+
+msgid "The chosen destination is not writable."
+msgstr ""
+
+msgid "Cheevos"
+msgstr ""
+
+msgid "roms_path"
+msgstr ""
+
+msgid "saves_path"
+msgstr ""
+
+msgid "states_path"
+msgstr ""
+
+msgid "shaders_path"
+msgstr ""
+
+msgid "bios_path"
+msgstr ""
+
+msgid "borders_path"
+msgstr ""
+
+msgid "cheats_path"
+msgstr ""
+
+msgid "downloaded_media_path"
+msgstr ""
+
+msgid "mods_path"
+msgstr ""
+
+msgid "screenshots_path"
+msgstr ""
+
+msgid "storage_path"
+msgstr ""
+
+msgid "texture_packs_path"
+msgstr ""
+
+msgid "themes_path"
+msgstr ""
+
+msgid "videos_path"
+msgstr ""
+
+msgid "portmaster_path"
+msgstr ""
+
+msgid "ES-DE collections"
+msgstr ""
+
+msgid "ES-DE gamelists"
+msgstr ""
+
+msgid "ES-DE custom_systems"
+msgstr ""
+
+msgid "Developer Options"
+msgstr ""
+
+msgid "Browse the RetroDECK Wiki"
+msgstr ""
+
+msgid "Open Godot Configurator"
+msgstr ""
+
+msgid "Install: RetroDECK Starter Pack"
+msgstr ""
+
+msgid "RetroDECK: Install Specific Release"
+msgstr ""
+
+msgid "Change Multi-User Mode"
+msgstr ""
+
+msgid "Tool: USB Import"
+msgstr ""

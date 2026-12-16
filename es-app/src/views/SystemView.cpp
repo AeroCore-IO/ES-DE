@@ -856,12 +856,12 @@ void SystemView::populate()
                 name = Utils::String::toCapitalized(name);
         };
 
+        const std::string displayName {it->isCollection() && !it->isCustomCollection() ?
+                                           _p("theme", it->getFullName().c_str()) :
+                                           it->getFullName()};
         if (mCarousel != nullptr) {
             CarouselComponent<SystemData*>::Entry entry;
-            if (itemText == "")
-                entry.name = it->getFullName();
-            else
-                entry.name = itemText;
+            entry.name = itemText.empty() ? displayName : itemText;
             letterCaseFunc(entry.name);
             entry.object = it;
             entry.data.imagePath = imagePath;
@@ -870,10 +870,7 @@ void SystemView::populate()
         }
         else if (mGrid != nullptr) {
             GridComponent<SystemData*>::Entry entry;
-            if (itemText == "")
-                entry.name = it->getFullName();
-            else
-                entry.name = itemText;
+            entry.name = itemText.empty() ? displayName : itemText;
             letterCaseFunc(entry.name);
             entry.object = it;
             entry.data.imagePath = imagePath;
@@ -882,7 +879,7 @@ void SystemView::populate()
         }
         else if (mTextList != nullptr) {
             TextListComponent<SystemData*>::Entry entry;
-            entry.name = it->getFullName();
+            entry.name = displayName;
             letterCaseFunc(entry.name);
             entry.object = it;
             entry.data.entryType = TextListEntryType::PRIMARY;

@@ -29,6 +29,11 @@
 #include "SystemStatus.h"
 #include "guis/GuiDetectDevice.h"
 #include "guis/GuiLaunchScreen.h"
+#if defined(RETRODECK)
+#include "guis/GuiAeroCoreSetup.h"
+#include "guis/GuiConfigOverview.h"
+#include "UIModeController.h"
+#endif
 #include "utils/FileSystemUtil.h"
 #include "utils/LocalizationUtil.h"
 #include "utils/PlatformUtil.h"
@@ -78,6 +83,9 @@ namespace
 #endif
     bool forceInputConfig {false};
     bool createSystemDirectories {false};
+#if defined(RETRODECK)
+    bool setupMode {false};
+#endif
     bool settingsNeedSaving {false};
     bool portableMode {false};
 
@@ -390,6 +398,11 @@ bool parseArguments(const std::vector<std::string>& arguments)
         else if (arguments[i] == "--create-system-dirs") {
             createSystemDirectories = true;
         }
+#if defined(RETRODECK)
+        else if (arguments[i] == "--setup") {
+            setupMode = true;
+        }
+#endif
         else if (arguments[i] == "--debug") {
             Settings::getInstance()->setBool("Debug", true);
             Settings::getInstance()->setBool("DebugFlag", true);
@@ -677,6 +690,36 @@ int main(int argc, char* argv[])
 #if defined(FREEIMAGE_LIB)
     // Call this ONLY when linking with FreeImage as a static library.
     FreeImage_Initialise();
+#endif
+
+#if defined(RETRODECK)
+    if (setupMode) {
+        Log::init();
+        Log::open();
+        atexit(&onExit);
+        Settings::getInstance()->setString("ApplicationLanguage", "zh_CN");
+        Settings::getInstance()->setString("Theme", "aerocore-es-de");
+        Settings::getInstance()->setString("MenuColorScheme", "dark");
+        ViewController::setMenuColors();
+        Settings::getInstance()->setInt("ScreensaverTimer", 0);
+        Utils::Localization::setLocale();
+        window = Window::getInstance();
+        renderer = Renderer::getInstance();
+        if (!window->init())
+            return 1;
+        int result {2};
+        {
+            GuiAeroCoreSetup setup;
+            window->pushGui(&setup);
+            lastTime = SDL_GetTicks();
+            applicationLoop();
+            if (setup.completed())
+                result = 0;
+        }
+        window->deinit();
+        TextureResource::setExit();
+        return result;
+    }
 #endif
 
     // If the application data directory doesn't exist and can't be created, then exit.
@@ -1203,6 +1246,14 @@ int main(int argc, char* argv[])
 
         if (!loadSystemsStatus)
             ViewController::getInstance()->goToStart(true);
+
+#if defined(RETRODECK)
+        if (std::getenv("AEROCORE_OPEN_CONFIG") && loadSystemsStatus != INVALID_FILE &&
+            UIModeController::getInstance()->isUIModeFull()) {
+            unsetenv("AEROCORE_OPEN_CONFIG");
+            openConfigCenter();
+        }
+#endif
 
         // Check if any of the enabled systems have an invalid alternative emulator entry,
         // which means that a label is present in the gamelist.xml file which is not matching
