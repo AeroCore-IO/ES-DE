@@ -31,6 +31,7 @@
 #include "guis/GuiLaunchScreen.h"
 #if defined(RETRODECK)
 #include "guis/GuiAeroCoreSetup.h"
+#include "guis/GuiConfigDialog.h"
 #include "guis/GuiConfigOverview.h"
 #include "UIModeController.h"
 #endif
@@ -711,9 +712,18 @@ int main(int argc, char* argv[])
         {
             GuiAeroCoreSetup setup;
             window->pushGui(&setup);
+            const char* warning {std::getenv("AEROCORE_DIALOG")};
+            if (warning) {
+                openStartupWarning(warning, [&result](bool ok) {
+                    result = ok ? 0 : 1;
+                    SDL_Event event {};
+                    event.type = SDL_QUIT;
+                    SDL_PushEvent(&event);
+                });
+            }
             lastTime = SDL_GetTicks();
             applicationLoop();
-            if (setup.completed())
+            if (!warning && setup.completed())
                 result = 0;
         }
         window->deinit();

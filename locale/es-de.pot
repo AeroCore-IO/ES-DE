@@ -3231,10 +3231,40 @@ msgstr ""
 msgid "Welcome to AeroCore Emu"
 msgstr ""
 
-msgid ""
-"Setup will create game and save folders and apply emulator and controller "
-"defaults.\n"
-"Storage: Internal"
+msgid "Choose where to create the retrodeck folder for games, saves, BIOS and media."
+msgstr ""
+
+msgid "Install Steam Input controller templates and add the application to Steam?"
+msgstr ""
+
+msgid "Some features may not work in Desktop Mode. Game Mode is recommended. Continue?"
+msgstr ""
+
+msgid "The main drive is over 90% full. Free space or move folders to prevent data loss."
+msgstr ""
+
+msgid "An internet connection is required. Please try again when online."
+msgstr ""
+
+msgid "The firmware will download and the emulator will start. Close it after installation."
+msgstr ""
+
+msgid "Add favorites to Steam? Restart Steam to see changes."
+msgstr ""
+
+msgid "Download and install firmware? Internet required. Close the emulator after installation."
+msgstr ""
+
+msgid "Setup will now install the required files. Keep the application open."
+msgstr ""
+
+msgid "Setup complete. Continue to the library or cancel to exit."
+msgstr ""
+
+msgid "No external drives detected. Select the SD card location manually."
+msgstr ""
+
+msgid "Cannot write to the SD card. Check the drive and its permissions."
 msgstr ""
 
 msgid "Start setup"

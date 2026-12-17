@@ -162,17 +162,9 @@ namespace
     class FirmwareSettings : public GuiSettings
     {
     public:
-        explicit FirmwareSettings(bool firstRun)
-            : GuiSettings(firstRun ? _("OPTIONAL FIRMWARE") : _("BIOS AND FIRMWARE"))
+        FirmwareSettings()
+            : GuiSettings(_("BIOS AND FIRMWARE"))
         {
-            if (firstRun) {
-                ComponentListRow skip;
-                skip.addElement(std::make_shared<TextComponent>(
-                    _("CONTINUE TO GAME LIBRARY"), Font::get(FONT_SIZE_MEDIUM), mMenuColorPrimary), true);
-                skip.addElement(getMenu().makeArrow(), false);
-                skip.makeAcceptInputHandler([this] { delete this; });
-                addRow(skip, true);
-            }
             addBackend("rpcs3", "PlayStation 3 / RPCS3");
             addBackend("vita3k", "PS Vita / Vita3K");
         }
@@ -197,9 +189,9 @@ namespace
     };
 } // namespace
 
-void openFirmwareSettings(bool firstRun)
+void openFirmwareSettings()
 {
-    Window::getInstance()->pushGui(new FirmwareSettings(firstRun));
+    Window::getInstance()->pushGui(new FirmwareSettings());
 }
 
 std::string firmwareOverview()

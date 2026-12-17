@@ -7,5 +7,5 @@
 class FileData;
 
 bool promptForFirmware(const std::string& command, FileData* game);
-void openFirmwareSettings(bool firstRun = false);
+void openFirmwareSettings();
 std::string firmwareOverview();

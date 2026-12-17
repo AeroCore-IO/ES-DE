@@ -10,6 +10,8 @@
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
 
+#include <cstdio>
+#include <cstring>
 #include <fstream>
 #include <regex>
 #include <spawn.h>
@@ -44,6 +46,49 @@ namespace
     std::string message(const std::string& text)
     {
         const auto starts = [&text](const std::string& prefix) { return text.rfind(prefix, 0) == 0; };
+        if (starts("Welcome to RetroDECKs first-time setup!"))
+            return _("Choose where to create the retrodeck folder for games, saves, BIOS and media.");
+        if (starts("Would you like to install the RetroDECK Steam Controller Templates"))
+            return _("Install Steam Input controller templates and add the application to Steam?");
+        if (starts("Warning: You do not appear to currently have Internet access"))
+            return _("An internet connection is required. Please try again when online.");
+        if (starts("This tool will download the firmware required by"))
+            return _("The firmware will download and the emulator will start. Close it after installation.");
+        if (starts("Enable Steam synchronization?"))
+            return _("Add favorites to Steam? Restart Steam to see changes.");
+        if (starts("Would you like to install the RPCS3 firmware") ||
+            starts("Would you like to install the Vita3K firmware"))
+            return std::string {starts("Would you like to install the RPCS3") ? "RPCS3" : "Vita3K"} +
+                   "\n" + _("Download and install firmware? Internet required. Close the emulator after installation.");
+        if (starts("RetroDECK is now going to install the required files."))
+            return _("Setup will now install the required files. Keep the application open.");
+        if (starts("RetroDECK initial setup is Complete!")) {
+            static const std::regex paths {R"(\n(/[^\n]+/roms)\n[\s\S]*\n(/[^\n]+/bios)\n)"};
+            std::smatch match;
+            if (std::regex_search(text, match, paths)) {
+                const auto hostPath = [](const std::string& path) {
+                    const char* home = std::getenv("HOME");
+                    const char* app = std::getenv("FLATPAK_ID");
+                    if (home && app && path.rfind(std::string(home) + "/retrodeck/", 0) == 0)
+                        return std::string(home) + "/.var/app/" + app + path.substr(std::strlen(home));
+                    return path;
+                };
+                return _("Setup complete. Continue to the library or cancel to exit.") + "\n" +
+                       hostPath(match[1].str()) + "\n" + hostPath(match[2].str());
+            }
+        }
+        if (starts("Your RetroDECK main data folder location will be:\n"))
+            return _("Use this location?") + "\n" +
+                   Utils::String::trim(text.substr(text.find('\n'), text.rfind('\n') - text.find('\n')));
+        if (starts("Choose a location for the retrodeck data folder.") ||
+            starts("One or more external storage devices have been detected."))
+            return _("Select the parent directory for the new location.");
+        if (starts("No external drives were detected."))
+            return _("No external drives detected. Select the SD card location manually.");
+        if (starts("SD card detected, but it cannot be written to."))
+            return _("Cannot write to the SD card. Check the drive and its permissions.");
+        if (starts("No location was selected.") || starts("Do you want to quit?"))
+            return _("Exit without selecting a location?");
         if (starts("Steam synchronization is Currently: Disabled"))
             return _("Enable Steam sync? Favorites will be added to Steam now and updated on exit. Restart Steam to see changes. Some special characters in titles can prevent syncing.");
         if (starts("Steam syncronization is Currently: Enabled"))
@@ -399,8 +444,10 @@ namespace
 
     void show(const Request& req, const std::string& section, Reply reply)
     {
-        const std::string title {translated(Utils::String::replace(req.title,
-            "RetroDECK Configurator - ", ""))};
+        const std::string title {req.title == "RetroDECK Configurator - Moving RetroDECK data directory" ||
+                                 req.title == "RetroDECK Configurator - USB Migration Tool" ?
+                                 _("SELECT DIRECTORY") : translated(Utils::String::replace(req.title,
+                                 "RetroDECK Configurator - ", ""))};
         if (req.type == "question" || ((req.type == "info" || req.type == "warning" ||
                                        req.type == "error") && req.extras.empty())) {
             prompt(message(req.text), req.type == "question", reply);
@@ -437,11 +484,12 @@ namespace
     class Session : public GuiMsgBox
     {
     public:
-        Session(const std::string& title, int socket, pid_t child)
+        Session(const std::string& title, int socket, pid_t child, std::function<void(int)> onExit)
             : GuiMsgBox(title, _("PROCESSING"))
             , mTitle {title}
             , mSocket {socket}
             , mChild {child}
+            , mOnExit {std::move(onExit)}
         {
         }
 
@@ -454,9 +502,12 @@ namespace
             int status {};
             const auto pid = waitpid(mChild, &status, WNOHANG);
             if (pid == mChild || (pid < 0 && errno != EINTR)) {
-                const bool failed {mFailed || pid < 0 || !WIFEXITED(status) || WEXITSTATUS(status) != 0};
+                const int result {mFailed || pid < 0 || !WIFEXITED(status) ? -1 : WEXITSTATUS(status)};
+                auto onExit = std::move(mOnExit);
                 delete this;
-                if (failed)
+                if (onExit)
+                    onExit(result);
+                else if (result != 0)
                     Window::getInstance()->pushGui(new GuiMsgBox(_("ACTION FAILED. CHECK THE RETRODECK LOG.")));
                 return;
             }
@@ -508,12 +559,44 @@ namespace
         std::string mTitle, mBuffer, mResponse;
         int mSocket;
         pid_t mChild;
+        std::function<void(int)> mOnExit;
         int mElapsed {0}, mDots {0};
         bool mFailed {false};
     };
 } // namespace
 
-void openConfigDialog(const std::string& section, const std::string& title)
+void openStartupWarning(const std::string& request, std::function<void(bool)> done)
+{
+    Request warning;
+    if (!warning.parse(request) || warning.type != "info" || warning.extras.empty()) {
+        LOG(LogError) << "Invalid startup warning";
+        done(false);
+        return;
+    }
+    const bool desktop {warning.title == "RetroDECK - Warning: Desktop Mode"};
+    const auto proceed = [done] { done(true); };
+    const auto extra = [done](const std::string& value) {
+        if (dprintf(3, "%s\n", value.c_str()) < 0) {
+            LOG(LogError) << "Could not return startup warning choice";
+        }
+        done(false);
+    };
+    const auto dismiss = [extra, warning] { extra(warning.extras.back()); };
+    if (desktop) {
+        const auto cancel = [extra, warning] { extra(warning.extras.front()); };
+        Window::getInstance()->pushGui(new GuiMsgBox(
+            _("Some features may not work in Desktop Mode. Game Mode is recommended. Continue?"),
+            _("YES"), proceed, _("NO"), cancel, _("NEVER SHOW AGAIN"), dismiss, "", nullptr, cancel));
+    }
+    else {
+        Window::getInstance()->pushGui(new GuiMsgBox(
+            _("The main drive is over 90% full. Free space or move folders to prevent data loss."),
+            _("OK"), proceed, _("NEVER SHOW AGAIN"), dismiss, "", nullptr, "", nullptr, proceed));
+    }
+}
+
+void openConfigDialog(const std::string& section, const std::string& title,
+                      std::function<void(int)> onExit)
 {
     int sockets[2];
     if (socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0, sockets) == 0) {
@@ -522,15 +605,16 @@ void openConfigDialog(const std::string& section, const std::string& title)
         if (!error) {
             error = posix_spawn_file_actions_adddup2(&actions, sockets[1], 7);
             pid_t child {};
-            char worker[] = "/app/bin/aerocore-classic";
+            std::string worker {section == "--confirmed" ? "/app/bin/aerocore-setup" :
+                                                         "/app/bin/aerocore-classic"};
             std::string argument {section};
-            char* argv[] = {worker, argument.data(), nullptr};
+            char* argv[] = {worker.data(), argument.data(), nullptr};
             if (!error)
-                error = posix_spawn(&child, worker, &actions, nullptr, argv, environ);
+                error = posix_spawn(&child, worker.c_str(), &actions, nullptr, argv, environ);
             posix_spawn_file_actions_destroy(&actions);
             if (!error) {
                 close(sockets[1]);
-                Window::getInstance()->pushGui(new Session(title, sockets[0], child));
+                Window::getInstance()->pushGui(new Session(title, sockets[0], child, std::move(onExit)));
                 return;
             }
         }
@@ -538,5 +622,9 @@ void openConfigDialog(const std::string& section, const std::string& title)
         close(sockets[1]);
     }
     LOG(LogError) << "Could not start Configurator dialog session";
+    if (onExit) {
+        onExit(-1);
+        return;
+    }
     Window::getInstance()->pushGui(new GuiMsgBox(_("ACTION FAILED. CHECK THE RETRODECK LOG.")));
 }

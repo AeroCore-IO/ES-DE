@@ -3305,8 +3305,41 @@ msgstr "错误：无法渲染PDF文件"
 msgid "Welcome to AeroCore Emu"
 msgstr "欢迎使用汽核模拟器"
 
-msgid "Setup will create game and save folders and apply emulator and controller defaults.\nStorage: Internal"
-msgstr "将创建游戏库和存档目录，并应用模拟器与手柄默认设置。\n数据存储位置：内部存储"
+msgid "Choose where to create the retrodeck folder for games, saves, BIOS and media."
+msgstr "请选择创建 retrodeck 文件夹的位置，用于存放游戏、存档、BIOS 和媒体文件。"
+
+msgid "Install Steam Input controller templates and add the application to Steam?"
+msgstr "是否安装 Steam Input 手柄模板并将汽核模拟器添加到 Steam？"
+
+msgid "Some features may not work in Desktop Mode. Game Mode is recommended. Continue?"
+msgstr "桌面模式下部分功能可能无法正常工作，建议使用游戏模式。是否继续？"
+
+msgid "The main drive is over 90% full. Free space or move folders to prevent data loss."
+msgstr "主硬盘已使用 90% 以上。请释放空间或将文件夹移至其他存储设备，避免数据丢失。"
+
+msgid "An internet connection is required. Please try again when online."
+msgstr "此操作需要联网，请在网络恢复后重试。"
+
+msgid "The firmware will download and the emulator will start. Close it after installation."
+msgstr "将下载固件并启动模拟器。安装完成后请手动关闭模拟器窗口。"
+
+msgid "Add favorites to Steam? Restart Steam to see changes."
+msgstr "是否将收藏的游戏同步到 Steam？重启 Steam 后生效。"
+
+msgid "Download and install firmware? Internet required. Close the emulator after installation."
+msgstr "是否联网下载并安装固件？此过程可能需要几分钟。安装完成后请关闭自动打开的模拟器窗口。"
+
+msgid "Setup will now install the required files. Keep the application open."
+msgstr "即将安装所需文件，可能需要几分钟。完成前请勿关闭应用。"
+
+msgid "Setup complete. Continue to the library or cancel to exit."
+msgstr "初始化完成。选择「继续」进入游戏库，或选择「取消」退出。游戏和 BIOS 目录如下："
+
+msgid "No external drives detected. Select the SD card location manually."
+msgstr "未检测到外置存储设备。请手动选择 SD 卡位置。"
+
+msgid "Cannot write to the SD card. Check the drive and its permissions."
+msgstr "无法写入 SD 卡，请检查存储设备及其写入权限。"
 
 msgid "Start setup"
 msgstr "开始初始化"
