@@ -229,87 +229,150 @@
     </variant>
     <variant name="textlist">
         <view name="gamelist">
-            <text name="platform">
-                <pos>0.025 0.125</pos>
-                <size>0.32 0.045</size>
-                <text>${system.fullName}</text>
-                <fontSize>0.032</fontSize>
+            <image name="listRow1">
+                <pos>0.0125 0.1875</pos>
+                <size>0.3 0.09</size>
+                <path>./list-row.svg</path>
+                <color>${paper}</color>
+                <zIndex>28</zIndex>
+            </image>
+            <image name="listRow2">
+                <pos>0.0125 0.2775</pos>
+                <size>0.3 0.09</size>
+                <path>./list-row.svg</path>
+                <color>${paper}</color>
+                <zIndex>28</zIndex>
+            </image>
+            <image name="listRow3">
+                <pos>0.0125 0.3675</pos>
+                <size>0.3 0.09</size>
+                <path>./list-row.svg</path>
+                <color>${paper}</color>
+                <zIndex>28</zIndex>
+            </image>
+            <image name="listRow4">
+                <pos>0.0125 0.4575</pos>
+                <size>0.3 0.09</size>
+                <path>./list-row-selected.svg</path>
                 <color>${accent}</color>
-            </text>
+                <zIndex>28</zIndex>
+            </image>
+            <image name="listRow5">
+                <pos>0.0125 0.5475</pos>
+                <size>0.3 0.09</size>
+                <path>./list-row.svg</path>
+                <color>${paper}</color>
+                <zIndex>28</zIndex>
+            </image>
+            <image name="listRow6">
+                <pos>0.0125 0.6375</pos>
+                <size>0.3 0.09</size>
+                <path>./list-row.svg</path>
+                <color>${paper}</color>
+                <zIndex>28</zIndex>
+            </image>
+            <image name="listRow7">
+                <pos>0.0125 0.7275</pos>
+                <size>0.3 0.09</size>
+                <path>./list-row.svg</path>
+                <color>${paper}</color>
+                <zIndex>28</zIndex>
+            </image>
+            <image name="scrollUp">
+                <pos>0.1625 0.14</pos>
+                <origin>0.5 0</origin>
+                <size>0.06 0.04</size>
+                <path>./chevron.svg</path>
+                <rotation>180</rotation>
+                <color>${accent}</color>
+                <zIndex>29</zIndex>
+            </image>
+            <image name="scrollDown">
+                <pos>0.1625 0.82</pos>
+                <origin>0.5 0</origin>
+                <size>0.06 0.04</size>
+                <path>./chevron.svg</path>
+                <color>${accent}</color>
+                <zIndex>29</zIndex>
+            </image>
             <carousel name="games">
-                <pos>0.025 0.18</pos>
-                <size>0.31 0.68</size>
-                <origin>0 0</origin>
+                <pos>0.01175 0.19</pos>
+                <size>0.3 0.6275</size>
                 <type>vertical</type>
                 <imageType>none</imageType>
                 <color>00000000</color>
-                <itemSize>0.29 0.075</itemSize>
+                <itemSize>0.29 0.07</itemSize>
                 <itemScale>1</itemScale>
                 <maxItemCount>7</maxItemCount>
                 <itemTransitions>instant</itemTransitions>
                 <unfocusedItemOpacity>1</unfocusedItemOpacity>
-                <textColor>${paper}</textColor>
+                <textColor>${muted}</textColor>
                 <textSelectedColor>${ink}</textSelectedColor>
                 <textBackgroundColor>00000000</textBackgroundColor>
-                <textSelectedBackgroundColor>${accent}</textSelectedBackgroundColor>
-                <textBackgroundCornerRadius>0.008</textBackgroundCornerRadius>
-                <textRelativeScale>0.8</textRelativeScale>
-                <textHorizontalScrolling>true</textHorizontalScrolling>
-                <fontSize>0.036</fontSize>
-                <lineSpacing>1.0</lineSpacing>
-                <letterCase>none</letterCase>
+                <textSelectedBackgroundColor>00000000</textSelectedBackgroundColor>
+                <fontSize>0.03</fontSize>
+                <lineSpacing>0.7</lineSpacing>
+                <letterCase>uppercase</letterCase>
                 <systemNameSuffix>false</systemNameSuffix>
                 <itemHorizontalAlignment>left</itemHorizontalAlignment>
-                <zIndex>20</zIndex>
+                <zIndex>29</zIndex>
             </carousel>
-            <text name="title">
-                <pos>0.37 0.155</pos>
-                <size>0.58 0.105</size>
-                <metadata>name</metadata>
-                <fontSize>0.05</fontSize>
-                <lineSpacing>0.92</lineSpacing>
-                <systemNameSuffix>false</systemNameSuffix>
-                <verticalAlignment>top</verticalAlignment>
-                <color>${paper}</color>
-            </text>
-            <datetime name="year">
-                <pos>0.37 0.275</pos>
-                <size>0.09 0.045</size>
-                <metadata>releasedate</metadata>
-                <defaultValue>:space:</defaultValue>
-                <format>(%Y)</format>
-                <fontSize>0.029</fontSize>
-                <color>${muted}</color>
-            </datetime>
             <text name="genre">
-                <pos>0.46 0.275</pos>
-                <size>0.22 0.045</size>
+                <pos>0.795 0.125</pos>
+                <size>0.3 0.05</size>
+                <origin>0.5 0</origin>
                 <metadata>genre</metadata>
                 <defaultValue>:space:</defaultValue>
-                <fontSize>0.029</fontSize>
-                <color>${paper}</color>
+                <fontSize>0.0225</fontSize>
+                <horizontalAlignment>center</horizontalAlignment>
+                <color>${muted}</color>
+                <zIndex>52</zIndex>
             </text>
-            <rating name="rating">
-                <pos>0.70 0.276</pos>
-                <size>0.12 0.032</size>
-                <interpolation>nearest</interpolation>
-                <color>${accent}</color>
-            </rating>
+            <datetime name="year">
+                <pos>0.45 0.125</pos>
+                <size>0.1 0.05</size>
+                <origin>0.5 0</origin>
+                <metadata>releasedate</metadata>
+                <defaultValue>:space:</defaultValue>
+                <format>%Y</format>
+                <fontSize>0.0225</fontSize>
+                <horizontalAlignment>center</horizontalAlignment>
+                <color>${muted}</color>
+                <zIndex>52</zIndex>
+            </datetime>
             <text name="description">
-                <pos>0.37 0.325</pos>
-                <size>0.27 0.27</size>
+                <pos>0.6225 0.59</pos>
+                <size>0.6 0.25</size>
+                <origin>0.5 0</origin>
                 <metadata>description</metadata>
                 <container>true</container>
-                <fontSize>0.029</fontSize>
-                <lineSpacing>1.22</lineSpacing>
+                <fontSize>0.025</fontSize>
+                <lineSpacing>0.9</lineSpacing>
                 <systemNameSuffix>false</systemNameSuffix>
+                <verticalAlignment>center</verticalAlignment>
+                <horizontalAlignment>center</horizontalAlignment>
+                <letterCase>capitalize</letterCase>
                 <color>${muted}</color>
+                <zIndex>50</zIndex>
             </text>
-            <badges name="all">
-                <pos>0.82 0.12</pos>
+            <video name="scene">
+                <pos>0.6225 0.375</pos>
                 <origin>0.5 0.5</origin>
-                <size>0.33 0.035</size>
-                <direction>row</direction>
+                <maxSize>0.55 0.4</maxSize>
+                <imageType>marquee, screenshot, miximage</imageType>
+                <defaultImage>./game-default.svg</defaultImage>
+                <interpolation>linear</interpolation>
+                <pillarboxes>false</pillarboxes>
+                <pillarboxThreshold>0.85 0.90</pillarboxThreshold>
+                <delay>1.7</delay>
+                <scrollFadeIn>true</scrollFadeIn>
+                <zIndex>29</zIndex>
+            </video>
+            <badges name="all">
+                <pos>0.954 0.475</pos>
+                <origin>0.5 0.5</origin>
+                <size>0.08 0.6</size>
+                <direction>column</direction>
                 <lines>1</lines>
                 <itemsPerLine>6</itemsPerLine>
                 <itemMargin>0.001 0.001</itemMargin>
@@ -322,38 +385,43 @@
                 <folderLinkIconColor>${ink}</folderLinkIconColor>
                 <badgeIconColor>${accent}</badgeIconColor>
                 <controllerIconColor>${accent}</controllerIconColor>
-                <zIndex>30</zIndex>
+                <zIndex>51</zIndex>
             </badges>
-            <video name="scene">
-                <pos>0.82 0.46</pos>
+            <image name="ratingStar">
+                <pos>0.9565 0.82</pos>
                 <origin>0.5 0.5</origin>
-                <maxSize>0.32 0.27</maxSize>
-                <imageType>marquee, screenshot</imageType>
-                <defaultImage>./game-default.svg</defaultImage>
-                <interpolation>linear</interpolation>
-                <pillarboxes>false</pillarboxes>
-                <pillarboxThreshold>0.85 0.90</pillarboxThreshold>
-                <delay>1.7</delay>
-                <scrollFadeIn>true</scrollFadeIn>
-                <imageCornerRadius>0.012</imageCornerRadius>
-                <videoCornerRadius>0.012</videoCornerRadius>
-                <zIndex>10</zIndex>
-            </video>
+                <size>0.06 0.1</size>
+                <path>./rating-star.svg</path>
+                <color>${accent}</color>
+                <zIndex>50</zIndex>
+            </image>
+            <text name="ratingValue">
+                <pos>0.9525 0.815</pos>
+                <origin>0.5 0.5</origin>
+                <size>0.04 0.06</size>
+                <metadata>rating</metadata>
+                <fontSize>0.04</fontSize>
+                <horizontalAlignment>center</horizontalAlignment>
+                <verticalAlignment>center</verticalAlignment>
+                <color>${ink}</color>
+                <zIndex>51</zIndex>
+            </text>
             <text name="emulator">
-                <pos>0.37 0.89</pos>
+                <pos>0.6 0.8765</pos>
                 <origin>0 0</origin>
-                <size>0.28 0.035</size>
+                <size>0.21 0.05</size>
                 <metadata>emulator</metadata>
                 <defaultValue>:space:</defaultValue>
-                <fontSize>0.027</fontSize>
+                <fontSize>0.0225</fontSize>
+                <horizontalAlignment>center</horizontalAlignment>
                 <color>${muted}</color>
             </text>
             <gamelistinfo name="info">
-                <pos>0.947 0.905</pos>
+                <pos>0.95 0.905</pos>
                 <origin>1 0.5</origin>
-                <size>0.14 0.025</size>
+                <size>0.13 0.025</size>
                 <horizontalAlignment>right</horizontalAlignment>
-                <fontSize>0.028</fontSize>
+                <fontSize>0.03</fontSize>
                 <color>${muted}</color>
             </gamelistinfo>
         </view>
