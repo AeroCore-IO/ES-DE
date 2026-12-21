@@ -61,23 +61,21 @@
             <color>${accent}</color>
         </text>
         <carousel name="platforms">
-            <pos>0.5 0.51</pos>
-            <size>1 0.46</size>
+            <pos>0.5 0.68</pos>
+            <size>1 0.42</size>
             <origin>0.5 0.5</origin>
             <type>horizontal</type>
             <staticImage>./banners/${system.theme}.png</staticImage>
             <defaultImage>./banners/_default.png</defaultImage>
-            <imageFit>fill</imageFit>
-            <imageCornerRadius>0.014</imageCornerRadius>
+            <imageFit>contain</imageFit>
+            <imageCornerRadius>0.012</imageCornerRadius>
             <imageInterpolation>linear</imageInterpolation>
             <color>00000000</color>
-            <itemSize>0.25 0.235</itemSize>
-            <itemScale>1.28</itemScale>
-            <selectedItemMargins>0.02 0.02</selectedItemMargins>
-            <maxItemCount>3.7</maxItemCount>
-            <unfocusedItemOpacity>0.52</unfocusedItemOpacity>
-            <unfocusedItemSaturation>0.82</unfocusedItemSaturation>
-            <fastScrolling>true</fastScrolling>
+            <itemSize>0.16 0.30</itemSize>
+            <itemScale>1.3</itemScale>
+            <selectedItemMargins>0.035 0.0375</selectedItemMargins>
+            <maxItemCount>6.1</maxItemCount>
+            <unfocusedItemOpacity>0.5</unfocusedItemOpacity>
             <text>${system.fullName}</text>
             <textColor>${paper}</textColor>
             <fontSize>0.04</fontSize>
@@ -87,57 +85,124 @@
     </view>
     <view name="gamelist">
         <text name="platform">
-            <pos>0.052 0.13</pos>
-            <size>0.48 0.06</size>
+            <pos>0.052 0.115</pos>
+            <size>0.48 0.05</size>
             <text>${system.fullName}</text>
-            <fontSize>0.04</fontSize>
+            <fontSize>0.034</fontSize>
             <color>${accent}</color>
         </text>
         <text name="title">
-            <pos>0.052 0.18</pos>
-            <size>0.48 0.13</size>
+            <pos>0.052 0.155</pos>
+            <size>0.48 0.105</size>
             <metadata>name</metadata>
-            <fontSize>0.058</fontSize>
-            <lineSpacing>1.0</lineSpacing>
+            <fontSize>0.05</fontSize>
+            <lineSpacing>0.92</lineSpacing>
+            <systemNameSuffix>false</systemNameSuffix>
             <verticalAlignment>top</verticalAlignment>
             <color>${paper}</color>
         </text>
+        <datetime name="year">
+            <pos>0.052 0.265</pos>
+            <size>0.09 0.045</size>
+            <metadata>releasedate</metadata>
+            <defaultValue>:space:</defaultValue>
+            <format>(%Y)</format>
+            <fontSize>0.029</fontSize>
+            <color>${muted}</color>
+        </datetime>
+        <text name="genre">
+            <pos>0.142 0.265</pos>
+            <size>0.22 0.045</size>
+            <metadata>genre</metadata>
+            <defaultValue>:space:</defaultValue>
+            <fontSize>0.029</fontSize>
+            <color>${paper}</color>
+        </text>
+        <rating name="rating">
+            <pos>0.375 0.266</pos>
+            <size>0.12 0.032</size>
+            <interpolation>nearest</interpolation>
+            <color>${accent}</color>
+        </rating>
         <text name="description">
-            <pos>0.052 0.31</pos>
-            <size>0.42 0.16</size>
+            <pos>0.052 0.315</pos>
+            <size>0.42 0.15</size>
             <metadata>description</metadata>
             <container>true</container>
-            <fontSize>0.033</fontSize>
-            <lineSpacing>1.25</lineSpacing>
+            <fontSize>0.03</fontSize>
+            <lineSpacing>1.22</lineSpacing>
+            <systemNameSuffix>false</systemNameSuffix>
             <color>${muted}</color>
         </text>
-        <image name="scene">
+        <badges name="all">
+            <pos>0.755 0.125</pos>
+            <origin>0.5 0.5</origin>
+            <size>0.389 0.04</size>
+            <direction>row</direction>
+            <lines>1</lines>
+            <itemsPerLine>6</itemsPerLine>
+            <itemMargin>0.001 0.001</itemMargin>
+            <horizontalAlignment>center</horizontalAlignment>
+            <slots>controller, completed, favorite, altemulator, kidgame, manual</slots>
+            <controllerPos>0.5 0.43</controllerPos>
+            <controllerSize>0.85</controllerSize>
+            <folderLinkSize>0.5 0.3</folderLinkSize>
+            <folderLinkPos>0.5 0.44</folderLinkPos>
+            <folderLinkIconColor>${ink}</folderLinkIconColor>
+            <badgeIconColor>${accent}</badgeIconColor>
+            <controllerIconColor>${accent}</controllerIconColor>
+            <zIndex>30</zIndex>
+        </badges>
+        <video name="scene">
             <pos>0.755 0.30</pos>
             <origin>0.5 0.5</origin>
-            <maxSize>0.389 0.31</maxSize>
-            <imageType>screenshot, titlescreen, miximage</imageType>
-            <cornerRadius>0.012</cornerRadius>
+            <maxSize>0.389 0.28</maxSize>
+            <imageType>marquee, screenshot</imageType>
+            <defaultImage>./game-default.svg</defaultImage>
+            <interpolation>linear</interpolation>
+            <pillarboxes>false</pillarboxes>
+            <pillarboxThreshold>0.85 0.90</pillarboxThreshold>
+            <delay>1.7</delay>
+            <scrollFadeIn>true</scrollFadeIn>
+            <imageCornerRadius>0.012</imageCornerRadius>
+            <videoCornerRadius>0.012</videoCornerRadius>
             <zIndex>10</zIndex>
-        </image>
+        </video>
+        <text name="emulator">
+            <pos>0.947 0.45</pos>
+            <origin>1 0</origin>
+            <size>0.35 0.035</size>
+            <metadata>emulator</metadata>
+            <defaultValue>:space:</defaultValue>
+            <horizontalAlignment>right</horizontalAlignment>
+            <fontSize>0.027</fontSize>
+            <color>${muted}</color>
+        </text>
+        <gamelistinfo name="info">
+            <pos>0.947 0.905</pos>
+            <origin>1 0.5</origin>
+            <size>0.14 0.025</size>
+            <horizontalAlignment>right</horizontalAlignment>
+            <fontSize>0.028</fontSize>
+            <color>${muted}</color>
+        </gamelistinfo>
         <carousel name="games">
-            <pos>0.5 0.675</pos>
-            <size>1 0.43</size>
+            <pos>0.5 0.69</pos>
+            <size>1 0.39</size>
             <origin>0.5 0.5</origin>
             <type>horizontal</type>
             <imageType>cover, physicalmedia, screenshot</imageType>
             <defaultImage>./game-default.svg</defaultImage>
-            <defaultFolderImage>./game-default.svg</defaultFolderImage>
+            <defaultFolderImage>./folder-default.svg</defaultFolderImage>
             <imageFit>contain</imageFit>
             <imageCornerRadius>0.012</imageCornerRadius>
             <imageInterpolation>linear</imageInterpolation>
             <color>00000000</color>
-            <itemSize>0.155 0.285</itemSize>
-            <itemScale>1.28</itemScale>
-            <selectedItemMargins>0.025 0.025</selectedItemMargins>
-            <maxItemCount>5.9</maxItemCount>
-            <unfocusedItemOpacity>0.55</unfocusedItemOpacity>
-            <unfocusedItemSaturation>0.82</unfocusedItemSaturation>
-            <fastScrolling>true</fastScrolling>
+            <itemSize>0.16 0.30</itemSize>
+            <itemScale>1.3</itemScale>
+            <selectedItemMargins>0.035 0.0375</selectedItemMargins>
+            <maxItemCount>6.1</maxItemCount>
+            <unfocusedItemOpacity>0.5</unfocusedItemOpacity>
             <zIndex>20</zIndex>
         </carousel>
     </view>
