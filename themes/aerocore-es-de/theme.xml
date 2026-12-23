@@ -314,7 +314,7 @@
                 <lineSpacing>0.7</lineSpacing>
                 <letterCase>uppercase</letterCase>
                 <systemNameSuffix>false</systemNameSuffix>
-                <itemHorizontalAlignment>left</itemHorizontalAlignment>
+                <itemHorizontalAlignment>center</itemHorizontalAlignment>
                 <zIndex>29</zIndex>
             </carousel>
             <text name="genre">
