@@ -14,6 +14,7 @@
 #include <winsock2.h>
 #endif
 
+#include "AeroCoreStyle.h"
 #include "ApplicationVersion.h"
 #include "CollectionSystemsManager.h"
 #include "FileFilterIndex.h"
@@ -66,6 +67,8 @@ GuiMenu::GuiMenu()
     const bool isFullUI {UIModeController::getInstance()->isUIModeFull()};
 
 #if defined(RETRODECK)
+    mMenu.applyMainMenuStyle();
+
     if (isFullUI)
         addEntry(_("FRONTEND SETTINGS"), mMenuColorPrimary, true,
                  [this] { openESDEConfiguration(); });
@@ -119,8 +122,14 @@ GuiMenu::GuiMenu()
 #else
         if (Settings::getInstance()->getBool("ShowQuitMenu"))
             addEntry(_("QUIT"), mMenuColorPrimary, true, [this] { openQuitMenu(); });
+#if defined(RETRODECK)
+        else
+            addEntry(_("QUIT ES-DE"), mMenuColorPrimary, mMenu.hasMainMenuStyle(),
+                     [this] { openQuitMenu(); });
+#else
         else
             addEntry(_("QUIT ES-DE"), mMenuColorPrimary, false, [this] { openQuitMenu(); });
+#endif
 #endif
     }
 
@@ -129,6 +138,17 @@ GuiMenu::GuiMenu()
     setSize(mMenu.getSize());
     setPosition((mRenderer->getScreenWidth() - mSize.x) / 2.0f,
                 std::round(mRenderer->getScreenHeight() * 0.13f));
+#if defined(RETRODECK)
+    if (mMenu.hasMainMenuStyle()) {
+        const float h {mRenderer->getScreenHeight()};
+        const float top {std::min(h * AeroCoreStyle::mainMenuLayout().top,
+                                  std::max(h * 0.05f, h * 0.9f - mSize.y))};
+        setPosition(getPosition().x, std::round(top));
+        mVersion.setFont(Font::get(h * AeroCoreStyle::mainMenuFonts().version));
+        mVersion.setText(Utils::String::replace(mVersion.getValue(), "  ", " "));
+        onSizeChanged();
+    }
+#endif
 }
 
 GuiMenu::~GuiMenu()
@@ -2754,6 +2774,12 @@ void GuiMenu::onSizeChanged()
 {
     mVersion.setSize(mSize.x, 0.0f);
     mVersion.setPosition(0.0f, mSize.y - mVersion.getSize().y);
+#if defined(RETRODECK)
+    if (mMenu.hasMainMenuStyle()) {
+        mVersion.setSize(mSize.x, mMenu.getFooterHeight());
+        mVersion.setPosition(0.0f, mSize.y - mVersion.getSize().y);
+    }
+#endif
 }
 
 void GuiMenu::addEntry(const std::string& name,
@@ -2762,6 +2788,10 @@ void GuiMenu::addEntry(const std::string& name,
                        const std::function<void()>& func)
 {
     std::shared_ptr<Font> font {Font::get(FONT_SIZE_MEDIUM)};
+#if defined(RETRODECK)
+    if (mMenu.hasMainMenuStyle())
+        font = Font::get(mRenderer->getScreenHeight() * AeroCoreStyle::mainMenuFonts().row);
+#endif
 
     // Populate the list.
     ComponentListRow row;

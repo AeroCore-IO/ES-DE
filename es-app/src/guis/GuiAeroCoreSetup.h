@@ -15,6 +15,7 @@ public:
     bool completed() const { return mCompleted; }
 
 private:
+    ImageComponent mBackground {false, false};
     ImageComponent mLogo {false, false};
     TextComponent mTitle;
     TextComponent mDescription;

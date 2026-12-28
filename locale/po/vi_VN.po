@@ -3153,3 +3153,9 @@ msgstr "Đang tạo thư mục hệ thống..."
 
 msgid "ERROR: COULDN'T RENDER PDF FILE"
 msgstr "LỖI: KHÔNG THỂ HIỂN THỊ TỆP PDF"
+
+msgid "Favorite"
+msgstr ""
+
+msgid "Folder"
+msgstr ""

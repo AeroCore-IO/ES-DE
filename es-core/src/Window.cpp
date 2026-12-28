@@ -9,6 +9,7 @@
 
 #include "Window.h"
 
+#include "AeroCoreStyle.h"
 #include "InputManager.h"
 #include "Log.h"
 #include "Scripting.h"
@@ -599,6 +600,16 @@ void Window::render()
                         backgroundParameters.dimming = 0.60f;
                     else
                         backgroundParameters.dimming = 0.80f;
+
+#if defined(RETRODECK)
+                    if (AeroCoreStyle::menuActive()) {
+                        const AeroCoreStyle::MenuBackground& style {
+                            AeroCoreStyle::menuBackground()};
+                        backgroundParameters.blurPasses = style.blurPasses;
+                        backgroundParameters.blurStrength = style.blurStrength;
+                        backgroundParameters.dimming = style.dimming;
+                    }
+#endif
 
                     mRenderer->shaderPostprocessing(Renderer::Shader::CORE |
                                                         Renderer::Shader::BLUR_HORIZONTAL |

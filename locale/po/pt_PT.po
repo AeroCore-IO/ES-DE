@@ -3203,3 +3203,9 @@ msgstr "A criar diretórios de sistema..."
 
 msgid "ERROR: COULDN'T RENDER PDF FILE"
 msgstr "ERRO: INCAPAZ DE GERAR FICHEIRO PDF"
+
+msgid "Favorite"
+msgstr ""
+
+msgid "Folder"
+msgstr ""

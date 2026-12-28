@@ -3208,3 +3208,9 @@ msgstr "Создание папок систем..."
 
 msgid "ERROR: COULDN'T RENDER PDF FILE"
 msgstr "ОШИБКА: НЕ УДАЛОСЬ ОТОБРАЗИТЬ PDF-ФАЙЛ"
+
+msgid "Favorite"
+msgstr ""
+
+msgid "Folder"
+msgstr ""

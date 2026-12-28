@@ -3083,3 +3083,9 @@ msgstr "正在建立平台目錄……"
 
 msgid "ERROR: COULDN'T RENDER PDF FILE"
 msgstr "錯誤：無法渲染PDF檔案"
+
+msgid "Favorite"
+msgstr ""
+
+msgid "Folder"
+msgstr ""

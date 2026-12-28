@@ -12,6 +12,9 @@
 
 #include "FlexboxComponent.h"
 #include "GuiComponent.h"
+#if defined(RETRODECK)
+#include "components/TextComponent.h"
+#endif
 
 struct GameControllers {
     std::string shortName;
@@ -33,6 +36,9 @@ public:
     static void populateGameControllers();
     const std::vector<std::string>& getBadgeTypes() const { return mBadgeTypes; }
     void setBadges(const std::vector<BadgeInfo>& badges);
+#if defined(RETRODECK)
+    void setShowInactiveFavorite(bool state) { mShowInactiveFavorite = state; }
+#endif
     static const std::vector<GameControllers>& getGameControllers()
     {
         if (sGameControllers.empty())
@@ -64,6 +70,20 @@ private:
     std::map<std::string, std::string> mBadgeIcons;
 
     bool mLinearInterpolation;
+
+#if defined(RETRODECK)
+    void renderLabeled(const glm::mat4& parentTrans);
+    bool isCustomBadge(const std::string& slot) const;
+
+    bool mShowLabels {false};
+    bool mShowInactiveFavorite {false};
+    float mLabelSpacing {0.0f};
+    float mBadgeIconScale {0.6f};
+    unsigned int mBadgeBackgroundColor {0xFFFFFF1A};
+    std::unique_ptr<TextComponent> mFavoriteLabel;
+    std::vector<std::string> mCustomBadges;
+    std::unique_ptr<ImageComponent> mInactiveFavorite;
+#endif
 };
 
 #endif // ES_CORE_COMPONENTS_BADGE_COMPONENT_H

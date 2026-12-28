@@ -3848,3 +3848,9 @@ msgstr "切换多用户模式"
 
 msgid "Tool: USB Import"
 msgstr "从 USB 导入"
+
+msgid "Favorite"
+msgstr "收藏"
+
+msgid "Folder"
+msgstr "文件夹"

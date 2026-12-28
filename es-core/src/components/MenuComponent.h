@@ -66,6 +66,14 @@ public:
 
     std::shared_ptr<ImageComponent> makeArrow();
 
+    float getFooterHeight() const { return getButtonGridHeight(); }
+    void render(const glm::mat4& parentTrans) override;
+#if defined(RETRODECK)
+    // Applies the AeroCore main menu layout when that theme is active.
+    void applyMainMenuStyle();
+    bool hasMainMenuStyle() const { return mMainMenuStyle; }
+#endif
+
     void setTitle(std::string title, const std::shared_ptr<Font>& font);
     std::shared_ptr<ComponentList> getList() { return mList; }
 
@@ -89,6 +97,7 @@ private:
     void updateSize();
     void updateGrid();
     float getButtonGridHeight() const;
+    float getTitleHeight() const;
 
     Renderer* mRenderer;
     BackgroundComponent mBackground;
@@ -104,6 +113,18 @@ private:
     std::vector<std::function<void()>> mSaveFuncs;
 
     bool mNeedsSaving;
+    // Optional layout overrides in pixels. Zero keeps the default value.
+    struct Layout {
+        float width {0.0f};
+        float titleHeight {0.0f};
+        float footerHeight {0.0f};
+        float headerHeight {0.0f};
+        unsigned int headerColor {0};
+    };
+    Layout mLayout;
+#if defined(RETRODECK)
+    bool mMainMenuStyle {false};
+#endif
 };
 
 #endif // ES_CORE_COMPONENTS_MENU_COMPONENT_H

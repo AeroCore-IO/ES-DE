@@ -3213,3 +3213,9 @@ msgstr "Creazione delle directory di sistema..."
 
 msgid "ERROR: COULDN'T RENDER PDF FILE"
 msgstr "ERRORE: IMPOSSIBILE RENDERIZZARE IL FILE PDF"
+
+msgid "Favorite"
+msgstr ""
+
+msgid "Folder"
+msgstr ""

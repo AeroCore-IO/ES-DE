@@ -12,6 +12,7 @@
 
 #include "views/ViewController.h"
 
+#include "AeroCoreStyle.h"
 #include "ApplicationUpdater.h"
 #include "AudioManager.h"
 #include "CollectionSystemsManager.h"
@@ -186,19 +187,19 @@ void ViewController::setMenuColors()
         mMenuColorDetectDeviceHeld = 0x99999900;
     }
 #if defined(RETRODECK)
-    if (Settings::getInstance()->getString("MenuColorScheme") == "dark" &&
-        Settings::getInstance()->getString("Theme") == "aerocore-es-de") {
-        mMenuColorFrame = 0x0B202CFF;
-        mMenuColorTitle = 0x62F5DDFF;
-        mMenuColorPrimary = 0xF3FDFFFF;
-        mMenuColorSecondary = 0xBED8DFFF;
-        mMenuColorTertiary = 0x9FBDBEFF;
-        mMenuColorSelector = 0x0C6D81FF;
-        mMenuColorSeparators = 0x20404BFF;
-        mMenuColorScrollIndicators = 0x62F5DDFF;
-        mMenuColorButtonFocused = 0x0C6D81FF;
-        mMenuColorButtonTextFocused = 0xF3FDFFFF;
-        mMenuColorButtonTextUnfocused = 0xBED8DFFF;
+    if (AeroCoreStyle::menuActive()) {
+        const AeroCoreStyle::MenuColors& colors {AeroCoreStyle::menuColors()};
+        mMenuColorFrame = colors.frame;
+        mMenuColorTitle = colors.title;
+        mMenuColorPrimary = colors.primary;
+        mMenuColorSecondary = colors.secondary;
+        mMenuColorTertiary = colors.tertiary;
+        mMenuColorSelector = colors.selector;
+        mMenuColorSeparators = colors.separators;
+        mMenuColorScrollIndicators = colors.scroll;
+        mMenuColorButtonFocused = colors.buttonFocused;
+        mMenuColorButtonTextFocused = colors.buttonTextFocused;
+        mMenuColorButtonTextUnfocused = colors.buttonTextUnfocused;
     }
 #endif
 }

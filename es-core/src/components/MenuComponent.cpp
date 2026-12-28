@@ -8,6 +8,7 @@
 
 #include "components/MenuComponent.h"
 
+#include "AeroCoreStyle.h"
 #include "Settings.h"
 #include "components/ButtonComponent.h"
 
@@ -38,9 +39,11 @@ MenuComponent::MenuComponent(std::string title, const std::shared_ptr<Font>& tit
     // Set up list which will never change (externally, anyway).
     mList = std::make_shared<ComponentList>();
 #if defined(RETRODECK)
-    if (Settings::getInstance()->getString("Theme") == "aerocore-es-de") {
-        mList->setRowHeight(std::round(mList->getRowHeight() * 1.24f));
-        mList->setHorizontalPadding(std::round(mRenderer->getScreenHeight() * 0.065f));
+    if (AeroCoreStyle::menuActive()) {
+        const AeroCoreStyle::MenuMetrics& metrics {AeroCoreStyle::menuMetrics()};
+        mList->setRowHeight(std::round(mList->getRowHeight() * metrics.rowHeightScale));
+        mList->setHorizontalPadding(
+            std::round(mRenderer->getScreenHeight() * metrics.horizontalPadding));
     }
 #endif
     mGrid.setEntry(mList, glm::ivec2 {0, 2}, true, true, glm::ivec2 {2, 1});
@@ -92,8 +95,59 @@ void MenuComponent::setTitle(std::string title, const std::shared_ptr<Font>& fon
     mTitle->setFont(font);
 }
 
+#if defined(RETRODECK)
+void MenuComponent::applyMainMenuStyle()
+{
+    if (!AeroCoreStyle::menuActive())
+        return;
+
+    mMainMenuStyle = true;
+    const float h {mRenderer->getScreenHeight()};
+    const AeroCoreStyle::MainMenuLayout& style {AeroCoreStyle::mainMenuLayout()};
+    mTitle->setFont(Font::get(h * AeroCoreStyle::mainMenuFonts().title));
+    mList->setRowHeight(std::round(h * style.rowHeight));
+    mList->setHorizontalPadding(std::round(h * style.horizontalPadding));
+    mList->setSeparatorInset(std::round(h * style.separatorInset), true);
+    mLayout.width = h * style.width;
+    mLayout.titleHeight = std::round(h * style.titleHeight);
+    mLayout.footerHeight = std::round(h * style.footerHeight);
+    mLayout.headerHeight = std::round(h * style.headerHeight);
+    mLayout.headerColor = style.headerColor;
+    updateSize();
+    onSizeChanged();
+}
+#endif
+
+void MenuComponent::render(const glm::mat4& parentTrans)
+{
+    if (mLayout.headerHeight <= 0.0f || !isVisible()) {
+        GuiComponent::render(parentTrans);
+        return;
+    }
+
+    glm::mat4 trans {parentTrans * getTransform()};
+    mBackground.render(trans);
+    mRenderer->setMatrix(trans);
+    const float radius {30.0f * mRenderer->getScreenResolutionModifier()};
+    mRenderer->drawRect(0.0f, 0.0f, mSize.x, mLayout.headerHeight, mLayout.headerColor,
+                        mLayout.headerColor, false, mOpacity, 1.0f,
+                        Renderer::BlendFactor::SRC_ALPHA,
+                        Renderer::BlendFactor::ONE_MINUS_SRC_ALPHA, radius);
+    // Square off the bottom corners of the header.
+    mRenderer->drawRect(0.0f, mLayout.headerHeight - radius, mSize.x, radius, mLayout.headerColor,
+                        mLayout.headerColor, false, mOpacity);
+    mGrid.render(trans);
+}
+
+float MenuComponent::getTitleHeight() const
+{
+    return mLayout.titleHeight > 0.0f ? mLayout.titleHeight : TITLE_HEIGHT;
+}
+
 float MenuComponent::getButtonGridHeight() const
 {
+    if (!mButtonGrid && mLayout.footerHeight > 0.0f)
+        return mLayout.footerHeight;
     return (mButtonGrid ? mButtonGrid->getSize().y :
                           Font::get(FONT_SIZE_MEDIUM)->getSize() * 1.5f + BUTTON_GRID_VERT_PADDING);
 }
@@ -102,10 +156,10 @@ void MenuComponent::updateSize()
 {
     const float maxHeight {mRenderer->getScreenHeight() *
                            (mRenderer->getIsVerticalOrientation() ? 0.70f : 0.80f)};
-    float height {TITLE_HEIGHT + mList->getTotalRowHeight() + getButtonGridHeight() +
+    float height {getTitleHeight() + mList->getTotalRowHeight() + getButtonGridHeight() +
                   (2.0f * mRenderer->getScreenResolutionModifier())};
     if (height > maxHeight) {
-        height = TITLE_HEIGHT + getButtonGridHeight();
+        height = getTitleHeight() + getButtonGridHeight();
         int i {0};
         while (i < mList->size()) {
             // Add the separator height to the row height so that it also gets properly rendered.
@@ -118,7 +172,8 @@ void MenuComponent::updateSize()
         }
     }
 
-    float width {std::min(mRenderer->getScreenHeight() * 1.05f,
+    float width {std::min(mLayout.width > 0.0f ? mLayout.width :
+                                                 mRenderer->getScreenHeight() * 1.05f,
                           mRenderer->getScreenWidth() *
                               (mRenderer->getIsVerticalOrientation() ? 0.94f : 0.90f))};
 
@@ -130,8 +185,8 @@ void MenuComponent::onSizeChanged()
     mBackground.fitTo(mSize);
 
     // Update grid row/column sizes.
-    mGrid.setRowHeightPerc(0, TITLE_HEIGHT / mSize.y / 2.0f);
-    mGrid.setRowHeightPerc(1, TITLE_HEIGHT / mSize.y / 2.0f);
+    mGrid.setRowHeightPerc(0, getTitleHeight() / mSize.y / 2.0f);
+    mGrid.setRowHeightPerc(1, getTitleHeight() / mSize.y / 2.0f);
     mGrid.setRowHeightPerc(3, getButtonGridHeight() / mSize.y);
 
     mGrid.setColWidthPerc(1, 0.055f);
@@ -146,6 +201,8 @@ void MenuComponent::onSizeChanged()
 
     glm::vec3 titlePos {mTitle->getPosition()};
     mTitle->setPosition(titlePos.x + indicatorsSize / 2.0f, titlePos.y, titlePos.z);
+    if (mLayout.headerHeight > 0.0f)
+        mTitle->setSize(mTitle->getSize().x, mLayout.headerHeight);
 }
 
 void MenuComponent::addButton(const std::string& name,
@@ -202,5 +259,12 @@ std::shared_ptr<ImageComponent> MenuComponent::makeArrow()
     bracket->setResize(0, Font::get(FONT_SIZE_MEDIUM)->getLetterHeight());
     bracket->setImage(":/graphics/arrow.svg");
     bracket->setColorShift(mMenuColorPrimary);
+#if defined(RETRODECK)
+    if (mMainMenuStyle) {
+        const AeroCoreStyle::MainMenuLayout& style {AeroCoreStyle::mainMenuLayout()};
+        bracket->setResize(0, mRenderer->getScreenHeight() * style.arrowHeight);
+        bracket->setColorShift(style.arrowColor);
+    }
+#endif
     return bracket;
 }

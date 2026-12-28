@@ -9,6 +9,7 @@
 project(core)
 
 set(CORE_HEADERS
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/AeroCoreStyle.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/ApplicationVersion.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/AsyncHandle.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/AudioManager.h
@@ -32,6 +33,7 @@ set(CORE_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/animations/MoveCameraAnimation.h
 
     # Primary GUI components
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/components/primary/CardCaption.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/primary/CarouselComponent.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/primary/GridComponent.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/primary/PrimaryComponent.h
@@ -99,6 +101,7 @@ set(CORE_HEADERS
 )
 
 set(CORE_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/AeroCoreStyle.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/AudioManager.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/GuiComponent.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/HttpReq.cpp

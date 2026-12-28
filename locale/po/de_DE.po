@@ -3221,3 +3221,9 @@ msgstr "Erzeuge System Verzeichnisse..."
 
 msgid "ERROR: COULDN'T RENDER PDF FILE"
 msgstr "FEHLER: PDF NICHT DARSTELLBAR"
+
+msgid "Favorite"
+msgstr ""
+
+msgid "Folder"
+msgstr ""

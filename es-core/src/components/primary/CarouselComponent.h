@@ -12,6 +12,7 @@
 #include "Sound.h"
 #include "animations/LambdaAnimation.h"
 #include "components/IList.h"
+#include "components/primary/CardCaption.h"
 #include "components/primary/PrimaryComponent.h"
 #include "resources/Font.h"
 
@@ -19,6 +20,9 @@ struct CarouselEntry {
     std::shared_ptr<GuiComponent> item;
     std::string imagePath;
     std::string defaultImagePath;
+#if defined(RETRODECK)
+    std::shared_ptr<CardCaption::Entry> caption;
+#endif
 };
 
 template <typename T>
@@ -218,6 +222,9 @@ private:
     bool mSystemNameSuffix;
     LetterCase mLetterCaseSystemNameSuffix;
     bool mFadeAbovePrimary;
+#if defined(RETRODECK)
+    CardCaption mCaption;
+#endif
 };
 
 template <typename T>
@@ -1263,6 +1270,12 @@ template <typename T> void CarouselComponent<T>::render(const glm::mat4& parentT
             comp->render(renderItem.trans);
         }
 
+#if defined(RETRODECK)
+        mCaption.render(renderItem.trans, mEntries.at(renderItem.index),
+                        renderItem.index == mCursor && std::abs(renderItem.distance) < 1.0f,
+                        renderItem.opacity * metadataOpacity);
+#endif
+
         if (mItemDiagonalOffset != 0.0f)
             comp->setPosition(origPos);
 
@@ -1902,6 +1915,13 @@ void CarouselComponent<T>::applyTheme(const std::shared_ptr<ThemeData>& theme,
 
     if (elem->has("fadeAbovePrimary"))
         mFadeAbovePrimary = elem->get<bool>("fadeAbovePrimary");
+
+#if defined(RETRODECK)
+    if (mGamelistView) {
+        const float captionScale {mItemScale >= 1.0f ? mItemScale : 1.0f};
+        mCaption.applyTheme(elem, mItemSize * captionScale, mFont, captionScale);
+    }
+#endif
 
     GuiComponent::applyTheme(theme, view, element, ALL);
 

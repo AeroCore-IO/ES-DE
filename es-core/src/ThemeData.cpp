@@ -227,6 +227,18 @@ std::map<std::string, std::map<std::string, ThemeData::ElementPropertyType>>
        {"lineSpacing", FLOAT},
        {"systemNameSuffix", BOOLEAN},
        {"letterCaseSystemNameSuffix", STRING},
+#if defined(RETRODECK)
+       {"caption", BOOLEAN},
+       {"captionOverlay", PATH},
+       {"captionDefaultBorder", PATH},
+       {"captionHeight", FLOAT},
+       {"captionPadding", FLOAT},
+       {"captionColor", COLOR},
+       {"captionSelectedColor", COLOR},
+       {"captionSubtitleColor", COLOR},
+       {"captionSubtitleSelectedColor", COLOR},
+       {"captionSubtitleFontSize", FLOAT},
+#endif
        {"fadeAbovePrimary", BOOLEAN},
        {"zIndex", FLOAT}}},
      {"grid",
@@ -292,6 +304,18 @@ std::map<std::string, std::map<std::string, ThemeData::ElementPropertyType>>
        {"lineSpacing", FLOAT},
        {"systemNameSuffix", BOOLEAN},
        {"letterCaseSystemNameSuffix", STRING},
+#if defined(RETRODECK)
+       {"caption", BOOLEAN},
+       {"captionOverlay", PATH},
+       {"captionDefaultBorder", PATH},
+       {"captionHeight", FLOAT},
+       {"captionPadding", FLOAT},
+       {"captionColor", COLOR},
+       {"captionSelectedColor", COLOR},
+       {"captionSubtitleColor", COLOR},
+       {"captionSubtitleSelectedColor", COLOR},
+       {"captionSubtitleFontSize", FLOAT},
+#endif
        {"fadeAbovePrimary", BOOLEAN},
        {"zIndex", FLOAT}}},
      {"textlist",
@@ -387,6 +411,9 @@ std::map<std::string, std::map<std::string, ThemeData::ElementPropertyType>>
        {"path", PATH},
        {"default", PATH},
        {"defaultImage", PATH},
+#if defined(RETRODECK)
+       {"defaultFolderImage", PATH},
+#endif
        {"imageType", STRING},
        {"metadataElement", BOOLEAN},
        {"gameselector", STRING},
@@ -465,6 +492,15 @@ std::map<std::string, std::map<std::string, ThemeData::ElementPropertyType>>
        {"folderLinkIconColor", COLOR},
        {"folderLinkIconColorEnd", COLOR},
        {"folderLinkIconGradientType", STRING},
+#if defined(RETRODECK)
+       {"showLabels", BOOLEAN},
+       {"labelFontSize", FLOAT},
+       {"labelColor", COLOR},
+       {"labelSpacing", FLOAT},
+       {"favoriteInactiveIcon", PATH},
+       {"badgeBackgroundColor", COLOR},
+       {"badgeIconScale", FLOAT},
+#endif
        {"interpolation", STRING},
        {"opacity", FLOAT},
        {"visible", BOOLEAN},
@@ -480,6 +516,9 @@ std::map<std::string, std::map<std::string, ThemeData::ElementPropertyType>>
        {"systemdata", STRING},
        {"metadata", STRING},
        {"defaultValue", STRING},
+#if defined(RETRODECK)
+       {"collapseWhenMissing", STRING},
+#endif
        {"systemNameSuffix", BOOLEAN},
        {"letterCaseSystemNameSuffix", STRING},
        {"metadataElement", BOOLEAN},

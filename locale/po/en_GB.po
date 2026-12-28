@@ -3160,3 +3160,9 @@ msgstr "Creating system directories..."
 
 msgid "ERROR: COULDN'T RENDER PDF FILE"
 msgstr "ERROR: COULDN'T RENDER PDF FILE"
+
+msgid "Favorite"
+msgstr ""
+
+msgid "Folder"
+msgstr ""

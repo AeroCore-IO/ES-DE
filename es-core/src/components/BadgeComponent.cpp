@@ -24,6 +24,9 @@
 #include "ThemeData.h"
 #include "resources/TextureResource.h"
 #include "utils/StringUtil.h"
+#if defined(RETRODECK)
+#include "utils/LocalizationUtil.h"
+#endif
 
 namespace
 {
@@ -192,6 +195,13 @@ void BadgeComponent::render(const glm::mat4& parentTrans)
 {
     if (!isVisible() || mFlexboxItems.empty() || mOpacity == 0.0f || mThemeOpacity == 0.0f)
         return;
+
+#if defined(RETRODECK)
+    if (mShowLabels) {
+        renderLabeled(parentTrans);
+        return;
+    }
+#endif
 
     if (mOpacity * mThemeOpacity == 1.0f) {
         mFlexboxComponent.render(parentTrans);
@@ -428,6 +438,9 @@ void BadgeComponent::applyTheme(const std::shared_ptr<ThemeData>& theme,
                     const std::string& path {elem->get<std::string>("badge_" + slot)};
                     if (Utils::FileSystem::exists(path) && !Utils::FileSystem::isDirectory(path)) {
                         mBadgeIcons[slot] = path;
+#if defined(RETRODECK)
+                        mCustomBadges.emplace_back(slot);
+#endif
                     }
                     else {
                         LOG(LogWarning)
@@ -539,5 +552,121 @@ void BadgeComponent::applyTheme(const std::shared_ptr<ThemeData>& theme,
         mFlexboxComponent.setVisible(mVisible);
         mFlexboxComponent.setDefaultZIndex(mDefaultZIndex);
         mFlexboxComponent.setZIndex(mZIndex);
+
+#if defined(RETRODECK)
+        mShowLabels = elem->has("showLabels") && elem->get<bool>("showLabels");
+        if (mShowLabels) {
+            const float screenHeight {Renderer::getScreenHeight()};
+            const float fontSize {elem->has("labelFontSize") ?
+                                      glm::clamp(elem->get<float>("labelFontSize"), 0.005f, 0.1f) :
+                                      0.015f};
+            const unsigned int labelColor {elem->has("labelColor") ?
+                                               elem->get<unsigned int>("labelColor") :
+                                               0xFFFFFFFF};
+            mLabelSpacing = (elem->has("labelSpacing") ?
+                                 glm::clamp(elem->get<float>("labelSpacing"), 0.0f, 0.1f) :
+                                 0.005f) *
+                            screenHeight;
+            if (elem->has("badgeBackgroundColor"))
+                mBadgeBackgroundColor = elem->get<unsigned int>("badgeBackgroundColor");
+            if (elem->has("badgeIconScale"))
+                mBadgeIconScale = glm::clamp(elem->get<float>("badgeIconScale"), 0.2f, 1.0f);
+
+            if (elem->has("favoriteInactiveIcon")) {
+                const std::string& path {elem->get<std::string>("favoriteInactiveIcon")};
+                if (Utils::FileSystem::exists(path)) {
+                    mInactiveFavorite = std::make_unique<ImageComponent>(false, false);
+                    mInactiveFavorite->setLinearInterpolation(true);
+                    mInactiveFavorite->setResize(mSize.x, mSize.x);
+                    mInactiveFavorite->setImage(path);
+                    mInactiveFavorite->setOrigin(0.5f, 0.5f);
+                }
+            }
+
+            mFavoriteLabel = std::make_unique<TextComponent>(
+                _("Favorite"), Font::get(fontSize * screenHeight), labelColor, ALIGN_CENTER);
+            mFavoriteLabel->setOrigin(0.5f, 0.0f);
+            for (auto& item : mFlexboxItems) {
+                const float iconSize {isCustomBadge(item.label) ? mSize.x :
+                                                                  mSize.x * mBadgeIconScale};
+                item.baseImage.setMaxSize(iconSize, iconSize);
+                item.baseImage.setOrigin(0.5f, 0.5f);
+                const float overlaySize {
+                    item.label == SLOT_FOLDER ? iconSize * item.overlaySize : iconSize};
+                item.overlayImage.setMaxSize(overlaySize, overlaySize);
+                item.overlayImage.setOrigin(0.5f, 0.5f);
+            }
+        }
+#endif
     }
 }
+
+#if defined(RETRODECK)
+bool BadgeComponent::isCustomBadge(const std::string& slot) const
+{
+    return std::find(mCustomBadges.cbegin(), mCustomBadges.cend(), slot) != mCustomBadges.cend();
+}
+
+void BadgeComponent::renderLabeled(const glm::mat4& parentTrans)
+{
+    Renderer* renderer {Renderer::getInstance()};
+    const glm::mat4 trans {parentTrans * getTransform()};
+    const float opacity {mOpacity * mThemeOpacity};
+    const float side {mSize.x};
+    const float gap {mFlexboxComponent.getItemMargin().y};
+    float y {0.0f};
+
+    auto drawImage = [&](ImageComponent& image) {
+        image.setPosition(side / 2.0f, y + side / 2.0f);
+        image.setOpacity(opacity);
+        image.render(trans);
+        image.setOpacity(1.0f);
+    };
+
+    for (auto& item : mFlexboxItems) {
+        const bool inactive {item.label == SLOT_FAVORITE && !item.visible &&
+                             mInactiveFavorite && mShowInactiveFavorite};
+        if (!item.visible && !inactive)
+            continue;
+
+        const bool labeled {item.label == SLOT_FAVORITE};
+        const float height {labeled ? side + mLabelSpacing + mFavoriteLabel->getSize().y : side};
+        if (y > 0.0f && y + height > mSize.y)
+            break;
+
+        if (inactive) {
+            drawImage(*mInactiveFavorite);
+        }
+        else if (isCustomBadge(item.label)) {
+            drawImage(item.baseImage);
+        }
+        else {
+            renderer->setMatrix(trans);
+            renderer->drawRect(0.0f, y, side, side, mBadgeBackgroundColor, mBadgeBackgroundColor,
+                               false, opacity, 1.0f, Renderer::BlendFactor::SRC_ALPHA,
+                               Renderer::BlendFactor::ONE_MINUS_SRC_ALPHA, side * 0.22f);
+            if (item.label == SLOT_CONTROLLER && item.overlayImage.getTexture() != nullptr)
+                drawImage(item.overlayImage);
+            else
+                drawImage(item.baseImage);
+        }
+
+        if (item.label == SLOT_FOLDER && item.overlayImage.getTexture() != nullptr) {
+            const glm::vec2 iconSize {item.baseImage.getSize()};
+            const glm::vec2 iconOrigin {(glm::vec2 {side, side} - iconSize) / 2.0f};
+            item.overlayImage.setPosition(iconOrigin.x + iconSize.x * item.overlayPosition.x,
+                                          y + iconOrigin.y + iconSize.y * item.overlayPosition.y);
+            item.overlayImage.setOpacity(opacity);
+            item.overlayImage.render(trans);
+            item.overlayImage.setOpacity(1.0f);
+        }
+
+        if (labeled) {
+            mFavoriteLabel->setPosition(side / 2.0f, y + side + mLabelSpacing);
+            mFavoriteLabel->setOpacity(opacity);
+            mFavoriteLabel->render(trans);
+        }
+        y += height + gap;
+    }
+}
+#endif

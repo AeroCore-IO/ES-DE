@@ -3217,3 +3217,9 @@ msgstr "Se creează dosarele sistemelor..."
 
 msgid "ERROR: COULDN'T RENDER PDF FILE"
 msgstr "EROARE: NU SE POATE AFIȘA FIȘIERUL PDF"
+
+msgid "Favorite"
+msgstr ""
+
+msgid "Folder"
+msgstr ""

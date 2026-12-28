@@ -3127,3 +3127,9 @@ msgstr "시스템 디렉터리 생성 중..."
 
 msgid "ERROR: COULDN'T RENDER PDF FILE"
 msgstr "오류: PDF 파일을 렌더링할 수 없습니다"
+
+msgid "Favorite"
+msgstr ""
+
+msgid "Folder"
+msgstr ""

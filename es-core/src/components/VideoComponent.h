@@ -44,6 +44,9 @@ public:
     void setImage(const std::string& path, bool tile = false) override;
     // Same as setImage() but does not set the default image if the path argument is empty.
     void setImageNoDefault(const std::string& path);
+#if defined(RETRODECK)
+    const std::string getDefaultFolderImage() const override { return mDefaultFolderImagePath; }
+#endif
     // Sets whether we're in media viewer mode.
     void setMediaViewerMode(bool isMediaViewer) { mMediaViewerMode = isMediaViewer; }
     // Sets whether we're in screensaver mode.
@@ -134,6 +137,9 @@ protected:
     std::shared_ptr<TextureResource> mTexture;
     std::string mStaticImagePath;
     std::string mDefaultImagePath;
+#if defined(RETRODECK)
+    std::string mDefaultFolderImagePath;
+#endif
 
     static inline std::vector<std::string> sSupportedImageTypes {
         "image",     "miximage", "marquee",       "screenshot", "titlescreen", "cover",

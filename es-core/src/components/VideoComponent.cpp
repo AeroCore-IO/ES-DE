@@ -310,6 +310,11 @@ void VideoComponent::applyTheme(const std::shared_ptr<ThemeData>& theme,
         mDefaultImagePath = elem->get<std::string>("defaultImage");
     }
 
+#if defined(RETRODECK)
+    if (elem->has("defaultFolderImage"))
+        mDefaultFolderImagePath = elem->get<std::string>("defaultFolderImage");
+#endif
+
     if (elem->has("path")) {
         const std::string& staticPath {elem->get<std::string>("path")};
         if (ResourceManager::getInstance().fileExists(staticPath)) {

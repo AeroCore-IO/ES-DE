@@ -92,6 +92,11 @@ public:
     const float getRowHeight() const { return mRowHeight; }
     void setRowHeight(float height) { mRowHeight = height; }
     void setHorizontalPadding(float padding) { mHorizontalPadding = padding; }
+    void setSeparatorInset(float inset, bool skipTop)
+    {
+        mSeparatorInset = inset;
+        mSkipTopSeparator = skipTop;
+    }
     const float getTotalRowHeight() const { return mRowHeight * mEntries.size(); }
 
     void resetSelectedRow()
@@ -147,6 +152,8 @@ private:
 
     float mRowHeight;
     float mHorizontalPadding;
+    float mSeparatorInset {0.0f};
+    bool mSkipTopSeparator {false};
     float mSelectorBarOffset;
     float mCameraOffset;
 

@@ -3174,3 +3174,9 @@ msgstr "Skapar systemkataloger..."
 
 msgid "ERROR: COULDN'T RENDER PDF FILE"
 msgstr "FEL: KUNDE INTE RENDERA PDF-FIL"
+
+msgid "Favorite"
+msgstr ""
+
+msgid "Folder"
+msgstr ""

@@ -10,12 +10,16 @@
 #define ES_CORE_COMPONENTS_PRIMARY_GRID_COMPONENT_H
 
 #include "components/IList.h"
+#include "components/primary/CardCaption.h"
 #include "components/primary/PrimaryComponent.h"
 
 struct GridEntry {
     std::shared_ptr<GuiComponent> item;
     std::string imagePath;
     std::string defaultImagePath;
+#if defined(RETRODECK)
+    std::shared_ptr<CardCaption::Entry> caption;
+#endif
 };
 
 template <typename T>
@@ -210,6 +214,9 @@ private:
     bool mSystemNameSuffix;
     LetterCase mLetterCaseSystemNameSuffix;
     bool mFadeAbovePrimary;
+#if defined(RETRODECK)
+    CardCaption mCaption;
+#endif
 };
 
 template <typename T>
@@ -947,6 +954,9 @@ template <typename T> void GridComponent<T>::render(const glm::mat4& parentTrans
         else {
             mEntries.at(*it).data.item->render(trans);
         }
+#if defined(RETRODECK)
+        mCaption.render(trans, mEntries.at(*it), cursorEntry, opacity);
+#endif
         mEntries.at(*it).data.item->setScale(1.0f);
         mEntries.at(*it).data.item->setOpacity(1.0f);
 
@@ -1522,6 +1532,11 @@ void GridComponent<T>::applyTheme(const std::shared_ptr<ThemeData>& theme,
 
     if (elem->has("fadeAbovePrimary"))
         mFadeAbovePrimary = elem->get<bool>("fadeAbovePrimary");
+
+#if defined(RETRODECK)
+    if (mGamelistView)
+        mCaption.applyTheme(elem, mItemSize * mImageRelativeScale, mFont, 1.0f);
+#endif
 
     mSize.x = glm::clamp(mSize.x, mRenderer->getScreenWidth() * 0.05f,
                          mRenderer->getScreenWidth() * 1.0f);

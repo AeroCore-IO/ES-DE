@@ -1,0 +1,20 @@
+# file	viewBox	tint	opaque_bg	allow_image	group
+sky.svg	0 0 1600 1000	no	yes	yes	theme
+game-default.svg	0 0 600 800	no	no	yes	theme
+folder-default.svg	0 0 600 800	no	no	yes	theme
+default-game-cover.svg	0 0 1002 562	no	no	yes	theme
+default-folder-cover.svg	0 0 1000 560	no	no	yes	theme
+logo.svg	0 0 400 400	no	yes	no	theme
+chevron.svg	0 0 46 20	yes	no	no	theme
+list-row-selected.svg	0 0 344 51	yes	yes	no	theme
+badge-favorite.svg	0 0 128 128	yes	no	no	theme
+badge-favorite-selected.svg	0 0 128 128	no	yes	no	theme
+rating-filled.svg	0 0 96 84	yes	no	no	theme
+rating-unfilled.svg	0 0 96 84	yes	no	no	theme
+carousel-caption.svg	0 0 353 480	no	no	no	theme
+carousel-border.svg	0 0 353 480	no	no	no	theme
+grid-caption.svg	0 0 360 369	no	no	no	theme
+grid-border.svg	0 0 360 369	no	no	no	theme
+grid-selector.svg	0 0 370 379	yes	no	no	theme
+scene-frame.svg	0 0 801 450	no	no	no	theme
+splash.svg	0 0 1280 720	no	no	no	graphics

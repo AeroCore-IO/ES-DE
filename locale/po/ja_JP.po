@@ -3190,3 +3190,9 @@ msgstr "システムディレクトリを作成中..."
 
 msgid "ERROR: COULDN'T RENDER PDF FILE"
 msgstr "エラー：PDFファイルをレンダリングできませんでした"
+
+msgid "Favorite"
+msgstr ""
+
+msgid "Folder"
+msgstr ""

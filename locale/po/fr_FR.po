@@ -3231,3 +3231,9 @@ msgstr "Création des dossiers système..."
 
 msgid "ERROR: COULDN'T RENDER PDF FILE"
 msgstr "ERREUR: IMPOSIBLE D'AFFICHER LE FICHIER PDF"
+
+msgid "Favorite"
+msgstr ""
+
+msgid "Folder"
+msgstr ""

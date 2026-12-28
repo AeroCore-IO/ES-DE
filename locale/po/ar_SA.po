@@ -3217,3 +3217,9 @@ msgstr "...إنشاء أدلة النظام"
 
 msgid "ERROR: COULDN'T RENDER PDF FILE"
 msgstr "خطأ لا يمكن تقديم ملف pdf"
+
+msgid "Favorite"
+msgstr ""
+
+msgid "Folder"
+msgstr ""

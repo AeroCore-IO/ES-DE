@@ -3176,3 +3176,9 @@ msgstr "Vytváření systémových adresářů..."
 
 msgid "ERROR: COULDN'T RENDER PDF FILE"
 msgstr "CHYBA: NELZE ZOBRAZIT SOUBOR PDF"
+
+msgid "Favorite"
+msgstr ""
+
+msgid "Folder"
+msgstr ""

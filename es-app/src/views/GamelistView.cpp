@@ -337,6 +337,14 @@ void GamelistView::onThemeChanged(const std::shared_ptr<ThemeData>& theme)
                         mTextComponents.back()->setScrollHide(true);
                     else if (mTextComponents.back()->getMetadataElement())
                         mTextComponents.back()->setScrollHide(true);
+#if defined(RETRODECK)
+                    if (element.second.has("collapseWhenMissing")) {
+                        TextComponent* text {mTextComponents.back().get()};
+                        mCollapsingTexts.push_back(
+                            {text, element.second.get<std::string>("collapseWhenMissing"),
+                             text->getPosition().x, text->getSize().x});
+                    }
+#endif
                     addChild(mTextComponents.back().get());
                 }
             }
@@ -960,6 +968,9 @@ void GamelistView::updateView(const CursorState& state)
                         badgeSlots.emplace_back(badgeInfo);
                 }
             }
+#if defined(RETRODECK)
+            badgeComponent->setShowInactiveFavorite(file->getType() == GAME);
+#endif
             badgeComponent->setBadges(badgeSlots);
         }
 
@@ -1193,6 +1204,24 @@ void GamelistView::updateView(const CursorState& state)
                 date->setValue("19700101T000000");
             }
         }
+
+#if defined(RETRODECK)
+        for (auto& collapsing : mCollapsingTexts) {
+            for (auto& date : mDateTimeComponents) {
+                if (date->getThemeMetadata() != collapsing.dateMetadata)
+                    continue;
+                const Utils::Time::DateTime value {file->metadata.get(collapsing.dateMetadata)};
+                const float x {value.getTime() == 0 ? date->getPosition().x : collapsing.x};
+                const float width {collapsing.width + collapsing.x - x};
+                TextComponent* text {collapsing.text};
+                if (text->getPosition().x != x) {
+                    text->setPosition(x, text->getPosition().y);
+                    text->setSize(width, text->getSize().y);
+                }
+                break;
+            }
+        }
+#endif
     }
 
     std::vector<GuiComponent*> comps;
@@ -1327,6 +1356,16 @@ void GamelistView::setGameImage(FileData* file, GuiComponent* comp)
             }
         }
     }
+#if defined(RETRODECK)
+    if (path == "" && file->getType() == FOLDER && comp->getThemeImageTypes().size() > 0) {
+        const std::string folderImage {comp->getDefaultFolderImage()};
+        if (folderImage != "") {
+            comp->setImage(folderImage);
+            return;
+        }
+    }
+#endif
+
     // This is needed so the default image is set if no game media was found.
     if (path == "" && (comp->getThemeImageTypes().size() > 0 || comp->getDefaultImage() != "")) {
         comp->setImage("");

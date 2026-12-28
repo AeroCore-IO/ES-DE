@@ -3217,3 +3217,9 @@ msgstr "Tworzenie katalogów systemowych..."
 
 msgid "ERROR: COULDN'T RENDER PDF FILE"
 msgstr "BŁĄD: NIE MOŻNA WYŚWIETLIĆ PLIKU PDF"
+
+msgid "Favorite"
+msgstr ""
+
+msgid "Folder"
+msgstr ""

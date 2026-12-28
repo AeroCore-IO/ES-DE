@@ -139,6 +139,16 @@ private:
     std::vector<std::unique_ptr<HelpComponent>> mHelpComponents;
     std::vector<std::unique_ptr<DateTimeComponent>> mClockComponents;
     std::vector<std::unique_ptr<SystemStatusComponent>> mSystemStatusComponents;
+#if defined(RETRODECK)
+    // Text that moves onto a datetime element's position when that date is missing.
+    struct CollapsingText {
+        TextComponent* text;
+        std::string dateMetadata;
+        float x;
+        float width;
+    };
+    std::vector<CollapsingText> mCollapsingTexts;
+#endif
 };
 
 #endif // ES_APP_VIEWS_GAMELIST_VIEW_H

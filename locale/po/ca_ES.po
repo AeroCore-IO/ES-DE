@@ -3186,3 +3186,9 @@ msgstr "Creant carpetes de sistema…"
 
 msgid "ERROR: COULDN'T RENDER PDF FILE"
 msgstr "ERROR: NO ES POT RENDERITZAR L'ARXIU PDF"
+
+msgid "Favorite"
+msgstr ""
+
+msgid "Folder"
+msgstr ""

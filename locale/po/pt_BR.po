@@ -3196,3 +3196,9 @@ msgstr "Criando as pastas de sistemas..."
 
 msgid "ERROR: COULDN'T RENDER PDF FILE"
 msgstr "ERRO: FALHA AO RENDERIZAR O ARQUIVO PDF"
+
+msgid "Favorite"
+msgstr ""
+
+msgid "Folder"
+msgstr ""

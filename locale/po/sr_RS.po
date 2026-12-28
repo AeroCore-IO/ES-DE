@@ -3211,3 +3211,9 @@ msgstr "Kreiranje sistemskih direktorijuma..."
 
 msgid "ERROR: COULDN'T RENDER PDF FILE"
 msgstr "GREŠKA: NIJE MOGUĆE DA VIDITE PDF DATOTEKU"
+
+msgid "Favorite"
+msgstr ""
+
+msgid "Folder"
+msgstr ""

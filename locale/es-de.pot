@@ -3795,3 +3795,9 @@ msgstr ""
 
 msgid "Tool: USB Import"
 msgstr ""
+
+msgid "Favorite"
+msgstr ""
+
+msgid "Folder"
+msgstr ""

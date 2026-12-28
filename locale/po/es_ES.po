@@ -3226,3 +3226,9 @@ msgstr "Creación de directorios del sistema..."
 
 msgid "ERROR: COULDN'T RENDER PDF FILE"
 msgstr "ERROR: NO SE HA PODIDO PROCESAR EL ARCHIVO PDF"
+
+msgid "Favorite"
+msgstr ""
+
+msgid "Folder"
+msgstr ""

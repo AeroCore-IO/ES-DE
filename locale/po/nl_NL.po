@@ -3195,3 +3195,9 @@ msgstr "Systeemmappen maken..."
 
 msgid "ERROR: COULDN'T RENDER PDF FILE"
 msgstr "FOUT: PDF-BESTAND KAN NIET WEERGEVEN"
+
+msgid "Favorite"
+msgstr ""
+
+msgid "Folder"
+msgstr ""

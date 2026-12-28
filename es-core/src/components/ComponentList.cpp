@@ -347,14 +347,15 @@ void ComponentList::render(const glm::mat4& parentTrans)
 
     // Draw separators.
     float offsetY {0.0f};
-    for (unsigned int i {0}; i < mEntries.size(); ++i) {
-        mRenderer->drawRect(0.0f, offsetY, mSize.x, 1.0f * mRenderer->getScreenResolutionModifier(),
-                            mMenuColorSeparators, mMenuColorSeparators, false, mOpacity, mDimming);
+    const float separatorWidth {mSize.x - mSeparatorInset * 2.0f};
+    const float separatorHeight {1.0f * mRenderer->getScreenResolutionModifier()};
+    for (unsigned int i {0}; i <= mEntries.size(); ++i) {
+        if (i > 0 || !mSkipTopSeparator)
+            mRenderer->drawRect(mSeparatorInset, offsetY, separatorWidth, separatorHeight,
+                                mMenuColorSeparators, mMenuColorSeparators, false, mOpacity,
+                                mDimming);
         offsetY += mRowHeight;
     }
-
-    mRenderer->drawRect(0.0f, offsetY, mSize.x, 1.0f * mRenderer->getScreenResolutionModifier(),
-                        mMenuColorSeparators, mMenuColorSeparators, false, mOpacity, mDimming);
     mRenderer->popClipRect();
 }
 
