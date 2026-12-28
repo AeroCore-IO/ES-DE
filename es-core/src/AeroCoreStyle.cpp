@@ -92,6 +92,12 @@ namespace AeroCoreStyle
                                          0x5BD4E9FF};
         return layout;
     }
+
+    const SplashLayout& splashLayout()
+    {
+        static const SplashLayout layout {0.42f, 0.54f};
+        return layout;
+    }
 } // namespace AeroCoreStyle
 
 #endif // RETRODECK

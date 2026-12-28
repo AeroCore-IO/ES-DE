@@ -160,6 +160,15 @@ bool Window::init(bool resized)
     if (resized)
         Font::updateFontSizes();
 
+#if defined(RETRODECK)
+    const float splashSize {mRenderer->getScreenHeight() * AeroCoreStyle::setupLayout().logoSize};
+    mSplash->setLinearInterpolation(true);
+    mSplash->setMaxSize(splashSize, splashSize);
+    mSplash->setImage(":/graphics/splash.svg");
+    mSplash->setPosition((mRenderer->getScreenWidth() - mSplash->getSize().x) / 2.0f,
+                         mRenderer->getScreenHeight() * AeroCoreStyle::splashLayout().logoY -
+                             mSplash->getSize().y / 2.0f);
+#else
     if (mRenderer->getIsVerticalOrientation())
         mSplash->setResize(mRenderer->getScreenWidth() * 0.8f, 0.0f);
     else
@@ -169,6 +178,7 @@ bool Window::init(bool resized)
     mSplash->setImage(":/graphics/splash.svg");
     mSplash->setPosition((mRenderer->getScreenWidth() - mSplash->getSize().x) / 2.0f,
                          (mRenderer->getScreenHeight() - mSplash->getSize().y) / 2.0f * 0.6f);
+#endif
 
     updateSplashScreenText();
 
@@ -807,8 +817,12 @@ void Window::updateSplashScreenText()
         (mRenderer->getScreenWidth() - mSplashTextPopulating->getSize().x) / 2.0f;
     mSplashTextPositions.w =
         (mRenderer->getScreenWidth() - mSplashTextReloading->getSize().x) / 2.0f;
+#if defined(RETRODECK)
+    mSplashTextPositions.y = mRenderer->getScreenHeight() * AeroCoreStyle::splashLayout().textY;
+#else
     mSplashTextPositions.y =
         mRenderer->getScreenHeight() * (mRenderer->getIsVerticalOrientation() ? 0.620f : 0.745f);
+#endif
 }
 
 void Window::renderSplashScreen(SplashScreenState state, float progress)

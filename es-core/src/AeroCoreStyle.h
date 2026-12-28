@@ -93,6 +93,14 @@ namespace AeroCoreStyle
         unsigned int buttonEndColor;
     };
     const SetupLayout& setupLayout();
+
+    // Splash screen positions as fractions of the screen height. The logo uses
+    // SetupLayout::logoSize.
+    struct SplashLayout {
+        float logoY; // Center of the logo.
+        float textY; // Top of the status text.
+    };
+    const SplashLayout& splashLayout();
 } // namespace AeroCoreStyle
 
 #endif // RETRODECK
