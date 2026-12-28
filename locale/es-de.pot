@@ -3228,6 +3228,9 @@ msgstr ""
 msgid "ERROR: COULDN'T RENDER PDF FILE"
 msgstr ""
 
+msgid "AeroCore Emu"
+msgstr ""
+
 msgid "Welcome to AeroCore Emu"
 msgstr ""
 

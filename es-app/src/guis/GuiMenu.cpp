@@ -2614,7 +2614,7 @@ void GuiMenu::addVersionInfo()
     mVersion.setColor(mMenuColorTertiary);
 
 #if defined(RETRODECK)
-    const std::string applicationName {"AeroCore Emu"};
+    const std::string applicationName {_("AeroCore Emu")};
 #else
     const std::string applicationName {"ES-DE"};
 #endif

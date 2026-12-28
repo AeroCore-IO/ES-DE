@@ -3302,6 +3302,9 @@ msgstr "正在创建平台目录……"
 msgid "ERROR: COULDN'T RENDER PDF FILE"
 msgstr "错误：无法渲染PDF文件"
 
+msgid "AeroCore Emu"
+msgstr "汽核模拟器"
+
 msgid "Welcome to AeroCore Emu"
 msgstr "欢迎使用汽核模拟器"
 
