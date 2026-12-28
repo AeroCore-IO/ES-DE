@@ -155,6 +155,13 @@ void DateTimeComponent::update(int deltaTime)
     }
 }
 
+#if defined(RETRODECK)
+bool DateTimeComponent::isClockVisible() const
+{
+    return mClockMode && Settings::getInstance()->getBool("DisplayClock") && mThemeOpacity > 0.0f;
+}
+#endif
+
 void DateTimeComponent::render(const glm::mat4& parentTrans)
 {
     if (mClockMode && !Settings::getInstance()->getBool("DisplayClock"))

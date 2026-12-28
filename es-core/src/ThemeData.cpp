@@ -658,6 +658,9 @@ std::map<std::string, std::map<std::string, ThemeData::ElementPropertyType>>
        {"backgroundCornerRadius", FLOAT},
        {"entries", STRING},
        {"entrySpacing", FLOAT},
+#if defined(RETRODECK)
+       {"clockSpacing", FLOAT},
+#endif
        {"customIcon", PATH},
        {"opacity", FLOAT}}},
      {"clock",

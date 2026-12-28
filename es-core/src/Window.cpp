@@ -750,6 +750,10 @@ void Window::render()
             startScreensaver(true);
     }
 
+#if defined(RETRODECK)
+    const DateTimeComponent* visibleClock {nullptr};
+#endif
+
     if (mClockComponents != nullptr) {
         for (auto& clockComponent : *mClockComponents) {
             if (clockComponent->getComponentScope() == ComponentScope::NONE)
@@ -759,6 +763,10 @@ void Window::render()
             if (!menuIsOpen && clockComponent->getComponentScope() == ComponentScope::MENU)
                 continue;
             clockComponent->render(trans);
+#if defined(RETRODECK)
+            if (clockComponent->isClockVisible())
+                visibleClock = clockComponent.get();
+#endif
         }
     }
 
@@ -770,7 +778,11 @@ void Window::render()
                 continue;
             if (!menuIsOpen && systemStatusComponent->getComponentScope() == ComponentScope::MENU)
                 continue;
+#if defined(RETRODECK)
+            systemStatusComponent->renderBesideClock(trans, visibleClock);
+#else
             systemStatusComponent->render(trans);
+#endif
         }
     }
 

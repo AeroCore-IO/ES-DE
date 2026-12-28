@@ -35,6 +35,10 @@ public:
     void setValue(const std::string& val) override;
     std::string getValue() const override;
 
+#if defined(RETRODECK)
+    bool isClockVisible() const;
+#endif
+
     void setFormat(const std::string& format);
     void setDisplayRelative(bool displayRelative);
 

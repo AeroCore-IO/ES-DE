@@ -135,6 +135,14 @@ public:
     virtual void setResize(const glm::vec2& size, bool rasterize = true) {}
     virtual void onSizeChanged() {}
 
+#if defined(RETRODECK)
+    // Horizontal position of a point on this component, where 0 is the left edge and 1 the right.
+    float getHorizontalEdge(float fraction) const
+    {
+        return mPosition.x + getSize().x * (fraction - mOrigin.x);
+    }
+#endif
+
     virtual glm::vec2 getRotationSize() const { return getSize(); }
     const float getRotation() const { return mRotation; }
     void setRotation(float rotation) { mRotation = rotation; }

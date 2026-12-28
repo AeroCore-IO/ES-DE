@@ -306,6 +306,13 @@ void SystemStatusComponent::applyTheme(const std::shared_ptr<ThemeData>& theme,
                                    mRenderer->getScreenWidth());
     }
 
+#if defined(RETRODECK)
+    if (elem->has("clockSpacing")) {
+        mClockSpacing = std::round(glm::clamp(elem->get<float>("clockSpacing"), 0.0f, 0.1f) *
+                                   mRenderer->getScreenWidth());
+    }
+#endif
+
     // Custom entry icons.
     // The names may look a bit strange when combined with the PREFIX string "icon_" but it's
     // because ThemeData adds this prefix to avoid name collisions when using XML attributes.
@@ -415,6 +422,21 @@ void SystemStatusComponent::update(int deltaTime)
         }
     }
 }
+
+#if defined(RETRODECK)
+void SystemStatusComponent::renderBesideClock(const glm::mat4& parentTrans,
+                                              const GuiComponent* clock)
+{
+    if (clock == nullptr || !mClockSpacing) {
+        render(parentTrans);
+        return;
+    }
+
+    const float offset {std::round(clock->getHorizontalEdge(0.0f) - *mClockSpacing -
+                                   getHorizontalEdge(1.0f))};
+    render(glm::translate(parentTrans, glm::vec3 {offset, 0.0f, 0.0f}));
+}
+#endif
 
 void SystemStatusComponent::render(const glm::mat4& parentTrans)
 {

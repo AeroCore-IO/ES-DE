@@ -16,6 +16,10 @@
 #include "renderers/Renderer.h"
 #include "resources/Font.h"
 
+#if defined(RETRODECK)
+#include <optional>
+#endif
+
 class SystemStatusComponent : public GuiComponent
 {
 public:
@@ -29,6 +33,11 @@ public:
 
     void update(int deltaTime) override;
     void render(const glm::mat4& parent) override;
+
+#if defined(RETRODECK)
+    // Renders to the left of the given clock when the theme defines clockSpacing.
+    void renderBesideClock(const glm::mat4& parent, const GuiComponent* clock);
+#endif
 
 private:
     Renderer* mRenderer;
@@ -64,6 +73,9 @@ private:
     float mBackgroundCornerRadius;
     bool mColorGradientHorizontal;
     float mEntrySpacing;
+#if defined(RETRODECK)
+    std::optional<float> mClockSpacing;
+#endif
 };
 
 #endif // ES_CORE_COMPONENTS_SYSTEM_STATUS_COMPONENT_H

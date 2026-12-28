@@ -36,10 +36,16 @@
             <stationary>always</stationary>
             <zIndex>8</zIndex>
         </text>
+        <clock name="clock">
+            <pos>0.96 0.0755</pos>
+            <origin>1 0.5</origin>
+            <format>%H:%M</format>
+        </clock>
         <systemstatus name="status">
             <pos>0.96 0.0755</pos>
             <origin>1 0.5</origin>
             <height>0.03</height>
+            <clockSpacing>0.012</clockSpacing>
             <scope>view</scope>
             <color>${paper}</color>
         </systemstatus>
