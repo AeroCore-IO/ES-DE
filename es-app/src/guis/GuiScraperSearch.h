@@ -32,6 +32,7 @@ class ImageComponent;
 class RatingComponent;
 class ScrollableContainer;
 class TextComponent;
+struct MenuStyle;
 
 class GuiScraperSearch : public GuiComponent
 {
@@ -100,6 +101,7 @@ public:
     void onFocusLost() override { mGrid.onFocusLost(); }
 
     std::shared_ptr<ComponentList> getResultList() { return mResultList; }
+    void setMenuStyle(const MenuStyle& style);
 
 private:
     void updateView();

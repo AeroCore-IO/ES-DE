@@ -77,8 +77,16 @@ GuiInputConfig::GuiInputConfig(InputConfig* target,
 
     mGrid.setEntry(mSubtitle2, glm::ivec2 {0, 3}, false, true);
 
+    mMenuStyle.inherit();
+    if (mMenuStyle) {
+        mMenuStyle->applyTitle(*mTitle, mBackground);
+        mMenuStyle->applyTexts(mGrid);
+    }
+
     // 4 is a spacer row.
     mList = std::make_shared<ComponentList>();
+    if (mMenuStyle)
+        mList->setMenuStyle(*mMenuStyle);
     mGrid.setEntry(mList, glm::ivec2 {0, 5}, true, true);
 
     for (int i {0}; i < inputCount; ++i) {
@@ -182,7 +190,7 @@ GuiInputConfig::GuiInputConfig(InputConfig* target,
     buttons.push_back(
         std::make_shared<ButtonComponent>(_("OK"), _("ok"), [okFunction] { okFunction(); }));
 
-    mButtonGrid = MenuComponent::makeButtonGrid(buttons);
+    mButtonGrid = MenuComponent::makeButtonGrid(buttons, mMenuStyle.get());
     mGrid.setEntry(mButtonGrid, glm::ivec2 {0, 6}, true, false);
 
     // Adjust the width relative to the aspect ratio of the screen to make the GUI look coherent
@@ -190,10 +198,15 @@ GuiInputConfig::GuiInputConfig(InputConfig* target,
     float aspectValue {1.778f / Renderer::getScreenAspectRatio()};
     float width {glm::clamp(0.60f * aspectValue, 0.50f, 0.80f) * Renderer::getScreenWidth()};
 
-    setSize(width, (Renderer::getIsVerticalOrientation() ? Renderer::getScreenWidth() * 0.75f :
-                                                           Renderer::getScreenHeight() * 0.75f));
+    float height {Renderer::getIsVerticalOrientation() ? Renderer::getScreenWidth() * 0.75f :
+                                                         Renderer::getScreenHeight() * 0.75f};
+    if (mMenuStyle)
+        height = mMenuStyle->titleHeight + mSubtitle1->getFont()->getHeight() +
+                 mSubtitle2->getFont()->getHeight() + mList->getRowHeight() * 5.0f + 2.0f +
+                 mMenuStyle->footer(mButtonGrid->getSize().y);
+    setSize(mMenuStyle.width(width), height);
     setPosition((Renderer::getScreenWidth() - mSize.x) / 2.0f,
-                (Renderer::getScreenHeight() - mSize.y) / 2.0f);
+                mMenuStyle.top((Renderer::getScreenHeight() - mSize.y) / 2.0f, mSize.y));
 }
 
 void GuiInputConfig::populateConfigList()
@@ -314,11 +327,13 @@ void GuiInputConfig::onSizeChanged()
     // Update grid.
     mGrid.setSize(mSize);
 
-    mGrid.setRowHeightPerc(1, mTitle->getFont()->getHeight() * 0.75f / mSize.y);
+    mGrid.setRowHeightPerc(1, mMenuStyle.titleHeight(mTitle->getFont()->getHeight() * 0.75f) /
+                                  mSize.y);
     mGrid.setRowHeightPerc(2, mSubtitle1->getFont()->getHeight() / mSize.y);
     mGrid.setRowHeightPerc(3, mSubtitle2->getFont()->getHeight() / mSize.y);
     mGrid.setRowHeightPerc(5, (mList->getRowHeight() * 5.0f + 2.0f) / mSize.y);
-    mGrid.setRowHeightPerc(6, mButtonGrid->getSize().y / mSize.y);
+    mGrid.setRowHeightPerc(6, mMenuStyle.footerHeight(mButtonGrid->getSize().y) / mSize.y);
+    mMenuStyle.alignTitle(*mTitle);
 }
 
 void GuiInputConfig::rowDone()

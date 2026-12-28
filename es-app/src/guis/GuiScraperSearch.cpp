@@ -190,6 +190,16 @@ GuiScraperSearch::~GuiScraperSearch()
     mWindow->setAllowTextScrolling(false);
 }
 
+void GuiScraperSearch::setMenuStyle(const MenuStyle& style)
+{
+    style.apply(*mResultName);
+    style.apply(*mResultDesc);
+    if (mAPIStatistics)
+        style.apply(*mAPIStatistics);
+    style.applyTexts(mBusyAnim);
+    mResultList->setMenuStyle(style);
+}
+
 void GuiScraperSearch::onSizeChanged()
 {
     mGrid.setSize(

@@ -10,6 +10,7 @@
 
 #include "guis/GuiSettings.h"
 
+#include "AeroCoreMenu.h"
 #include "CollectionSystemsManager.h"
 #include "FileFilterIndex.h"
 #include "Settings.h"
@@ -23,7 +24,7 @@
 
 #include <SDL2/SDL.h>
 
-GuiSettings::GuiSettings(std::string title)
+GuiSettings::GuiSettings(std::string title, bool useMenuStyle)
     : mRenderer {Renderer::getInstance()}
     , mMenu {title}
     , mGoToSystem {nullptr}
@@ -42,10 +43,12 @@ GuiSettings::GuiSettings(std::string title)
     , mInvalidateCachedBackground {false}
 {
     addChild(&mMenu);
+    if (useMenuStyle)
+        AeroCoreMenu::apply(mMenu);
     mMenu.addButton(_("BACK"), _("back"), [this] { delete this; });
 
     setSize(Renderer::getScreenWidth(), Renderer::getScreenHeight());
-    mMenu.setPosition((mSize.x - mMenu.getSize().x) / 2.0f, Renderer::getScreenHeight() * 0.13f);
+    mMenu.setPosition((mSize.x - mMenu.getSize().x) / 2.0f, mMenu.getTopPosition());
 }
 
 GuiSettings::~GuiSettings()
@@ -226,10 +229,7 @@ void GuiSettings::addEditableTextComponent(const std::string label,
     spacer->setSize(Renderer::getScreenWidth() * 0.005f, 0.0f);
     row.addElement(spacer, false);
 
-    auto bracket = std::make_shared<ImageComponent>();
-    bracket->setResize(glm::vec2 {0.0f, lbl->getFont()->getLetterHeight()});
-    bracket->setImage(":/graphics/arrow.svg");
-    bracket->setColorShift(mMenuColorPrimary);
+    auto bracket = mMenu.makeArrow();
     row.addElement(bracket, false);
 
     // OK callback (apply new value to ed).

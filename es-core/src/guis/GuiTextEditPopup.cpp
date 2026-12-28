@@ -53,6 +53,15 @@ GuiTextEditPopup::GuiTextEditPopup(const std::string& title,
     }
 
     mText = std::make_shared<TextEditComponent>(mMultiLine);
+    mMenuStyle.inherit();
+    if (mMenuStyle) {
+        mMenuStyle->applyTitle(*mTitle, mBackground);
+        mMenuStyle->apply(*mText);
+        if (mComplexMode) {
+            mMenuStyle->apply(*mInfoString);
+            mMenuStyle->apply(*mDefaultValue);
+        }
+    }
     mText->setText(initValue, false);
 
     std::vector<std::shared_ptr<ButtonComponent>> buttons;
@@ -76,7 +85,7 @@ GuiTextEditPopup::GuiTextEditPopup(const std::string& title,
     buttons.push_back(std::make_shared<ButtonComponent>(_("CANCEL"), _("discard changes"),
                                                         [this] { delete this; }));
 
-    mButtonGrid = MenuComponent::makeButtonGrid(buttons);
+    mButtonGrid = MenuComponent::makeButtonGrid(buttons, mMenuStyle.get());
 
     mGrid.setEntry(mTitle, glm::ivec2 {0, 0}, false, true);
 
@@ -140,6 +149,20 @@ GuiTextEditPopup::GuiTextEditPopup(const std::string& title,
 #endif
     }
 
+    if (mMenuStyle) {
+        const float width {std::max(mMenuStyle->panelWidth(),
+                                    mButtonGrid->getSize().x + mMenuStyle->horizontalPadding)};
+        const float infoHeight {mComplexMode ? mInfoString->getFont()->getHeight() * 2.0f : 0.0f};
+        if (mComplexMode)
+            mDefaultValue->setSize(width - mMenuStyle->horizontalPadding,
+                                   mDefaultValue->getFont()->getHeight());
+        setSize(width, mMenuStyle->titleHeight + infoHeight + textHeight +
+                           mMenuStyle->rowHeight / 2.0f +
+                           mMenuStyle->footer(mButtonGrid->getSize().y));
+        setPosition((Renderer::getScreenWidth() - mSize.x) / 2.0f,
+                    mMenuStyle->topPosition(mSize.y));
+    }
+
     if (!multiLine)
         mText->setCursor(initValue.size());
 
@@ -149,16 +172,19 @@ GuiTextEditPopup::GuiTextEditPopup(const std::string& title,
 void GuiTextEditPopup::onSizeChanged()
 {
     mBackground.fitTo(mSize);
-    mText->setSize(mSize.x - 40.0f * Renderer::getScreenHeightModifier(), mText->getSize().y);
+    const float padding {mMenuStyle ? mMenuStyle->horizontalPadding :
+                                      40.0f * Renderer::getScreenHeightModifier()};
+    mText->setSize(mSize.x - padding, mText->getSize().y);
 
     // Update grid.
-    mGrid.setRowHeightPerc(0, mTitle->getFont()->getHeight() / mSize.y);
+    mGrid.setRowHeightPerc(0, mMenuStyle.titleHeight(mTitle->getFont()->getHeight()) / mSize.y);
 
     if (mComplexMode)
         mGrid.setRowHeightPerc(1, 0.15f);
 
-    mGrid.setRowHeightPerc(2, mButtonGrid->getSize().y / mSize.y);
+    mGrid.setRowHeightPerc(2, mMenuStyle.footerHeight(mButtonGrid->getSize().y) / mSize.y);
     mGrid.setSize(mSize);
+    mMenuStyle.alignTitle(*mTitle);
 }
 
 bool GuiTextEditPopup::input(InputConfig* config, Input input)

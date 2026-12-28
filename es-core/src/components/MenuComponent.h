@@ -21,6 +21,11 @@
 
 #include <cmath>
 
+// Arrow shown at the end of a menu row that opens another screen.
+class MenuArrow : public ImageComponent
+{
+};
+
 class MenuComponent : public GuiComponent
 {
 public:
@@ -62,17 +67,16 @@ public:
                    const std::function<void()>& callback);
 
     static std::shared_ptr<ComponentGrid> makeButtonGrid(
-        const std::vector<std::shared_ptr<ButtonComponent>>& buttons);
+        const std::vector<std::shared_ptr<ButtonComponent>>& buttons,
+        const MenuStyle* style = nullptr);
 
     std::shared_ptr<ImageComponent> makeArrow();
 
     float getFooterHeight() const { return getButtonGridHeight(); }
-    void render(const glm::mat4& parentTrans) override;
-#if defined(RETRODECK)
-    // Applies the AeroCore main menu layout when that theme is active.
-    void applyMainMenuStyle();
-    bool hasMainMenuStyle() const { return mMainMenuStyle; }
-#endif
+    // Vertical position for placing this menu on the screen.
+    float getTopPosition() const;
+    void setMenuStyle(const MenuStyle& style);
+    const MenuStyle* getMenuStyle() const { return mMenuStyle.get(); }
 
     void setTitle(std::string title, const std::shared_ptr<Font>& font);
     std::shared_ptr<ComponentList> getList() { return mList; }
@@ -113,18 +117,7 @@ private:
     std::vector<std::function<void()>> mSaveFuncs;
 
     bool mNeedsSaving;
-    // Optional layout overrides in pixels. Zero keeps the default value.
-    struct Layout {
-        float width {0.0f};
-        float titleHeight {0.0f};
-        float footerHeight {0.0f};
-        float headerHeight {0.0f};
-        unsigned int headerColor {0};
-    };
-    Layout mLayout;
-#if defined(RETRODECK)
-    bool mMainMenuStyle {false};
-#endif
+    MenuStyleContext mMenuStyle;
 };
 
 #endif // ES_CORE_COMPONENTS_MENU_COMPONENT_H

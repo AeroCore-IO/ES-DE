@@ -53,6 +53,11 @@ TextEditComponent::TextEditComponent(bool multiLine)
     onFocusLost();
 }
 
+void TextEditComponent::setFontSize(float size)
+{
+    mEditText->setFont(Font::get(size, mEditText->getFont()->getPath()));
+}
+
 TextEditComponent::~TextEditComponent()
 {
     mEditText->setTextShaping(true);

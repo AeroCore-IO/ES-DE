@@ -121,6 +121,35 @@ void TextComponent::setFont(const std::shared_ptr<Font>& font)
     onTextChanged();
 }
 
+void TextComponent::scaleFont(float scale)
+{
+    if (mFontScaled)
+        return;
+    mFontScaled = true;
+
+    const std::shared_ptr<Font> font {Font::get(mFont->getSize() * scale, mFont->getPath())};
+    const float oldHeight {mFont->getHeight(mLineSpacing)};
+    const float newHeight {font->getHeight(mLineSpacing)};
+    const float textWidth {mTextCache ? mTextCache->metrics.size.x : 0.0f};
+
+    // Keep explicit column widths, but shrink widths that were fitted to the text.
+    const float width {mSize.x};
+    const bool fitted {textWidth > 0.0f && std::abs(mSize.x - textWidth) < 1.0f};
+    const float height {mSize.y <= oldHeight + 1.0f ? newHeight : mSize.y};
+
+    mFont = font;
+    mSize = glm::vec2 {width, height};
+    if (fitted) {
+        const glm::ivec2 extent {mAutoCalcExtent};
+        mAutoCalcExtent.x = 1;
+        mSize.x = 0.0f;
+        onTextChanged();
+        mAutoCalcExtent = extent;
+        mSize.x = std::ceil(mSize.x) + 1.0f;
+    }
+    onTextChanged();
+}
+
 void TextComponent::setUppercase(bool uppercase)
 {
     if (mUppercase == uppercase)

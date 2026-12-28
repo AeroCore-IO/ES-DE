@@ -19,7 +19,8 @@
 class GuiSettings : public GuiComponent
 {
 public:
-    GuiSettings(std::string title);
+    // Set useMenuStyle to false for settings opened outside the main menu.
+    GuiSettings(std::string title, bool useMenuStyle = true);
     virtual ~GuiSettings();
 
     void save();

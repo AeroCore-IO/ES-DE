@@ -47,6 +47,14 @@ public:
                   float maxLength = 0.0f);
 
     void setFont(const std::shared_ptr<Font>& font);
+    // Scales the font once, refitting widths that were sized to the text.
+    void scaleFont(float scale);
+    // Sets a font that scaleFont() leaves unchanged.
+    void setFixedFont(const std::shared_ptr<Font>& font)
+    {
+        mFontScaled = true;
+        setFont(font);
+    }
     void setUppercase(bool uppercase);
     void setLowercase(bool lowercase);
     void setCapitalize(bool capitalize);
@@ -202,6 +210,7 @@ private:
     bool mSelectable;
     bool mHorizontalScrolling;
     bool mDebugRendering;
+    bool mFontScaled {false};
     float mScrollSpeed;
     float mScrollSpeedMultiplier;
     float mScrollDelay;

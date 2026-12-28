@@ -54,22 +54,51 @@ GuiMsgBox::GuiMsgBox(const std::string& text,
         mButtons.push_back(std::make_shared<ButtonComponent>(
             name4, name4, std::bind(&GuiMsgBox::deleteMeAndCall, this, func4)));
 
+    mMenuStyle.inherit();
+    if (mMenuStyle)
+        mMsg->setFixedFont(mMenuStyle->font());
+
     // Put the buttons into a ComponentGrid.
-    mButtonGrid = MenuComponent::makeButtonGrid(mButtons);
+    mButtonGrid = MenuComponent::makeButtonGrid(mButtons, mMenuStyle.get());
     mGrid.setEntry(mButtonGrid, glm::ivec2 {0, 1}, true, false, glm::ivec2 {1, 1},
                    GridFlags::BORDER_TOP);
 
     calculateSize();
 
     setPosition((mRenderer->getScreenWidth() - mSize.x) / 2.0f,
-                (mRenderer->getScreenHeight() - mSize.y) / 2.0f);
+                mMenuStyle.top((mRenderer->getScreenHeight() - mSize.y) / 2.0f, mSize.y));
 
     addChild(&mBackground);
     addChild(&mGrid);
 }
 
+void GuiMsgBox::setMenuStyle(const MenuStyle& style)
+{
+    mMenuStyle.set(style);
+    mMsg->setAutoCalcExtent(glm::vec2 {1, 1});
+    mMsg->setFixedFont(style.font());
+    mGrid.removeEntry(mButtonGrid);
+    mButtonGrid = MenuComponent::makeButtonGrid(mButtons, mMenuStyle.get());
+    mGrid.setEntry(mButtonGrid, glm::ivec2 {0, 1}, true, false, glm::ivec2 {1, 1},
+                   GridFlags::BORDER_TOP);
+    calculateSize();
+    onSizeChanged();
+    setPosition((mRenderer->getScreenWidth() - mSize.x) / 2.0f, style.topPosition(mSize.y));
+}
+
 void GuiMsgBox::calculateSize()
 {
+    if (mMenuStyle) {
+        const float width {std::max(mMenuStyle->panelWidth(),
+                                    mButtonGrid->getSize().x + mMenuStyle->horizontalPadding)};
+        mMsg->setAutoCalcExtent(glm::vec2 {0, 1});
+        mMsg->setSize(width - mMenuStyle->horizontalPadding, 0.0f);
+        const float msgHeight {std::max(mMenuStyle->titleHeight,
+                                        mMsg->getSize().y + mMenuStyle->rowHeight / 2.0f)};
+        setSize(width, std::round(msgHeight + mMenuStyle->footer(mButtonGrid->getSize().y)));
+        return;
+    }
+
     // Adjust the width relative to the aspect ratio of the screen to make the GUI look coherent
     // regardless of screen type. The 1.778 aspect ratio value is the 16:9 reference.
     const float aspectValue {1.778f / mRenderer->getScreenAspectRatio()};
@@ -127,11 +156,12 @@ bool GuiMsgBox::input(InputConfig* config, Input input)
 void GuiMsgBox::onSizeChanged()
 {
     mGrid.setSize(mSize);
-    mGrid.setRowHeightPerc(1, mButtonGrid->getSize().y / mSize.y);
+    mGrid.setRowHeightPerc(1, mMenuStyle.footerHeight(mButtonGrid->getSize().y) / mSize.y);
 
-    mMsg->setSize(mSize.x -
-                      std::ceil(HORIZONTAL_PADDING_PX * 2.0f * Renderer::getScreenWidthModifier()),
-                  mGrid.getRowHeight(0));
+    const float padding {mMenuStyle ? mMenuStyle->horizontalPadding :
+                                      std::ceil(HORIZONTAL_PADDING_PX * 2.0f *
+                                                Renderer::getScreenWidthModifier())};
+    mMsg->setSize(mSize.x - padding, mGrid.getRowHeight(0));
     mGrid.onSizeChanged();
 
     mBackground.fitTo(mSize);

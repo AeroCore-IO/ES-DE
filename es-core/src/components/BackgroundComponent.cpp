@@ -36,8 +36,17 @@ void BackgroundComponent::render(const glm::mat4& parentTrans)
     glm::mat4 trans {parentTrans * getTransform()};
 
     mRenderer->setMatrix(trans);
+    const float radius {mCornerSize.x * mRenderer->getScreenResolutionModifier()};
     mRenderer->drawRect(0.0f, 0.0f, mSize.x, mSize.y, mFrameColor, mFrameColor, false, mOpacity,
                         1.0f, Renderer::BlendFactor::SRC_ALPHA,
-                        Renderer::BlendFactor::ONE_MINUS_SRC_ALPHA,
-                        mCornerSize.x * mRenderer->getScreenResolutionModifier());
+                        Renderer::BlendFactor::ONE_MINUS_SRC_ALPHA, radius);
+
+    if (mHeaderHeight > 0.0f) {
+        mRenderer->drawRect(0.0f, 0.0f, mSize.x, mHeaderHeight, mHeaderColor, mHeaderColor, false,
+                            mOpacity, 1.0f, Renderer::BlendFactor::SRC_ALPHA,
+                            Renderer::BlendFactor::ONE_MINUS_SRC_ALPHA, radius);
+        // Square off the bottom corners of the header.
+        mRenderer->drawRect(0.0f, mHeaderHeight - radius, mSize.x, radius, mHeaderColor,
+                            mHeaderColor, false, mOpacity);
+    }
 }

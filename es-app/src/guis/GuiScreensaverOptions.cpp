@@ -202,11 +202,7 @@ void GuiScreensaverOptions::openSlideshowScreensaverOptions()
     ComponentListRow rowCustomImageDir;
     auto ScreensaverSlideshowCustomDir = std::make_shared<TextComponent>(
         _("CUSTOM IMAGE DIRECTORY"), Font::get(FONT_SIZE_MEDIUM), mMenuColorPrimary);
-    auto bracketCustomImageDir = std::make_shared<ImageComponent>();
-    bracketCustomImageDir->setResize(
-        glm::vec2 {0.0f, Font::get(FONT_SIZE_MEDIUM)->getLetterHeight()});
-    bracketCustomImageDir->setImage(":/graphics/arrow.svg");
-    bracketCustomImageDir->setColorShift(mMenuColorPrimary);
+    auto bracketCustomImageDir = getMenu().makeArrow();
     rowCustomImageDir.addElement(ScreensaverSlideshowCustomDir, true);
     rowCustomImageDir.addElement(bracketCustomImageDir, false);
     const std::string titleCustomImageDir {_("CUSTOM IMAGE DIRECTORY")};

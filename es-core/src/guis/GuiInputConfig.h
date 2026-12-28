@@ -12,6 +12,7 @@
 #include "GuiComponent.h"
 #include "components/BackgroundComponent.h"
 #include "components/ComponentGrid.h"
+#include "components/MenuStyle.h"
 
 class ComponentList;
 class TextComponent;
@@ -47,6 +48,7 @@ private:
     void clearAssignment(int inputId);
 
     BackgroundComponent mBackground;
+    MenuStyleContext mMenuStyle;
     ComponentGrid mGrid;
 
     std::shared_ptr<TextComponent> mTitle;

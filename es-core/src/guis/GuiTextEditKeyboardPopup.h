@@ -14,6 +14,7 @@
 #include "components/BackgroundComponent.h"
 #include "components/ButtonComponent.h"
 #include "components/ComponentGrid.h"
+#include "components/MenuStyle.h"
 #include "components/TextComponent.h"
 #include "components/TextEditComponent.h"
 #include "utils/LocalizationUtil.h"
@@ -79,6 +80,7 @@ private:
 
     Renderer* mRenderer;
     BackgroundComponent mBackground;
+    MenuStyleContext mMenuStyle;
     ComponentGrid mGrid;
 
     std::shared_ptr<TextComponent> mTitle;

@@ -12,6 +12,7 @@
 #include "GuiComponent.h"
 #include "components/BackgroundComponent.h"
 #include "components/BusyComponent.h"
+#include "components/MenuStyle.h"
 #include "guis/GuiSettings.h"
 #include "views/ViewController.h"
 
@@ -40,6 +41,7 @@ private:
 
     Renderer* mRenderer;
     BackgroundComponent mBackground;
+    MenuStyleContext mMenuStyle;
     ComponentGrid mGrid;
     BusyComponent mBusyAnim;
     std::function<void()> mReloadCallback;

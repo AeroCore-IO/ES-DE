@@ -35,8 +35,26 @@ ComponentList::ComponentList()
         mHorizontalPadding *= 0.7f;
 }
 
+void ComponentList::setMenuStyle(const MenuStyle& style)
+{
+    mMenuStyle = style;
+    setRowHeight(style.rowHeight);
+    setHorizontalPadding(style.horizontalPadding);
+    setSeparatorInset(style.separatorInset, true);
+    for (auto& entry : mEntries) {
+        for (auto& element : entry.data.elements)
+            style.apply(*element.component);
+    }
+    onSizeChanged();
+}
+
 void ComponentList::addRow(const ComponentListRow& row, bool setCursorHere)
 {
+    if (mMenuStyle) {
+        for (auto& element : row.elements)
+            mMenuStyle->apply(*element.component);
+    }
+
     IList<ComponentListRow, void*>::Entry entry;
     entry.object = nullptr;
     entry.data = row;

@@ -181,7 +181,12 @@ GuiOfflineGenerator::GuiOfflineGenerator(const std::queue<FileData*>& gameQueue)
     });
 
     buttons.push_back(mCloseButton);
-    mButtonGrid = MenuComponent::makeButtonGrid(buttons);
+    mMenuStyle.inherit();
+    if (mMenuStyle) {
+        mMenuStyle->applyTitle(*mTitle, mBackground);
+        mMenuStyle->applyTexts(mGrid);
+    }
+    mButtonGrid = MenuComponent::makeButtonGrid(buttons, mMenuStyle.get());
 
     mGrid.setEntry(mButtonGrid, glm::ivec2 {0, 12}, true, false, glm::ivec2 {6, 1});
 
@@ -205,6 +210,13 @@ GuiOfflineGenerator::GuiOfflineGenerator(const std::queue<FileData*>& gameQueue)
 
     setPosition((mRenderer->getScreenWidth() - mSize.x) / 2.0f,
                 (mRenderer->getScreenHeight() - mSize.y) / 2.0f);
+    if (mMenuStyle) {
+        const float height {mMenuStyle->titleHeight + mMenuStyle->fontSize * 1.5f * multiplierY +
+                            mMenuStyle->footer(mButtonGrid->getSize().y)};
+        setSize(mMenuStyle->scaledWidth(width), std::min(height, mMenuStyle->maxHeight()));
+        setPosition((mRenderer->getScreenWidth() - mSize.x) / 2.0f,
+                    mMenuStyle->topPosition(mSize.y));
+    }
 }
 
 GuiOfflineGenerator::~GuiOfflineGenerator()
@@ -224,7 +236,9 @@ void GuiOfflineGenerator::onSizeChanged()
     mBackground.fitTo(mSize);
 
     // Set row heights.
-    mGrid.setRowHeightPerc(0, mTitle->getFont()->getLetterHeight() * 1.9725f / mSize.y, false);
+    mGrid.setRowHeightPerc(
+        0, mMenuStyle.titleHeight(mTitle->getFont()->getLetterHeight() * 1.9725f) / mSize.y,
+        false);
     mGrid.setRowHeightPerc(1, (mStatus->getFont()->getLetterHeight() + 2.0f) / mSize.y, false);
     mGrid.setRowHeightPerc(2, mGameCounter->getFont()->getHeight() * 1.75f / mSize.y, false);
     mGrid.setRowHeightPerc(3, (mStatus->getFont()->getLetterHeight() + 3.0f) / mSize.y, false);
@@ -235,7 +249,8 @@ void GuiOfflineGenerator::onSizeChanged()
     mGrid.setRowHeightPerc(8, 0.02f, false);
     mGrid.setRowHeightPerc(9, 0.07f, false);
     mGrid.setRowHeightPerc(10, 0.07f, false);
-    mGrid.setRowHeightPerc(12, mButtonGrid->getSize().y / mSize.y, false);
+    mGrid.setRowHeightPerc(12, mMenuStyle.footerHeight(mButtonGrid->getSize().y) / mSize.y,
+                           false);
 
     // Set column widths.
     mGrid.setColWidthPerc(0, 0.03f);
@@ -255,6 +270,7 @@ void GuiOfflineGenerator::onSizeChanged()
         mGrid.setColWidthPerc(3, 0.113f);
 
     mGrid.setSize(mSize);
+    mMenuStyle.alignTitle(*mTitle);
 }
 
 void GuiOfflineGenerator::update(int deltaTime)

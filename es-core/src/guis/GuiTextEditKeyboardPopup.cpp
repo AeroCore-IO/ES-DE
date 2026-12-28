@@ -132,6 +132,11 @@ GuiTextEditKeyboardPopup::GuiTextEditKeyboardPopup(
         glm::ivec2 {mHorizontalKeyCount, static_cast<int>(kbLayout.size()) / 3});
 
     mText = std::make_shared<TextEditComponent>(mMultiLine);
+    mMenuStyle.inherit();
+    if (mMenuStyle) {
+        mMenuStyle->applyTitle(*mTitle, mBackground);
+        mMenuStyle->apply(*mText);
+    }
     mText->setText(initValue, false);
 
     // Header.
@@ -147,6 +152,10 @@ GuiTextEditKeyboardPopup::GuiTextEditKeyboardPopup(
         mDefaultValue = std::make_shared<TextComponent>(defaultValue, Font::get(FONT_SIZE_SMALL),
                                                         mMenuColorTitle, ALIGN_CENTER);
         mGrid.setEntry(mDefaultValue, glm::ivec2 {0, yPos + 1}, false, true);
+        if (mMenuStyle) {
+            mMenuStyle->apply(*mInfoString);
+            mMenuStyle->apply(*mDefaultValue);
+        }
         yPos += 2;
     }
 
@@ -210,6 +219,8 @@ GuiTextEditKeyboardPopup::GuiTextEditKeyboardPopup(
                 button = makeButton(lower, upper, alted, altshifted);
             }
 
+            if (mMenuStyle)
+                button->setFontSize(mMenuStyle->fontSize);
             button->setPadding(
                 glm::vec4 {BUTTON_GRID_HORIZ_PADDING / 4.0f, BUTTON_GRID_HORIZ_PADDING / 4.0f,
                            BUTTON_GRID_HORIZ_PADDING / 4.0f, BUTTON_GRID_HORIZ_PADDING / 4.0f});
@@ -296,6 +307,13 @@ GuiTextEditKeyboardPopup::GuiTextEditKeyboardPopup(
             setPosition((mRenderer->getScreenWidth() - mSize.x) / 2.0f, mVerticalPosition);
     }
 
+    if (mMenuStyle) {
+        const float height {std::min(mSize.y, mMenuStyle->maxHeight())};
+        setSize(mMenuStyle->scaledWidth(width), height);
+        setPosition((mRenderer->getScreenWidth() - mSize.x) / 2.0f,
+                    mMenuStyle->topPosition(mSize.y));
+    }
+
     if (!multiLine)
         mText->setCursor(initValue.size());
 }
@@ -306,7 +324,7 @@ void GuiTextEditKeyboardPopup::onSizeChanged()
     mText->setSize(mSize.x - KEYBOARD_PADDINGX - KEYBOARD_PADDINGX, mText->getSize().y);
 
     // Update grid.
-    mGrid.setRowHeightPerc(0, mTitle->getFont()->getHeight() / mSize.y);
+    mGrid.setRowHeightPerc(0, mMenuStyle.titleHeight(mTitle->getFont()->getHeight()) / mSize.y);
 
     if (mInfoString && mDefaultValue) {
         mGrid.setRowHeightPerc(1, (mInfoString->getSize().y * 0.6f) / mSize.y);
@@ -318,6 +336,7 @@ void GuiTextEditKeyboardPopup::onSizeChanged()
     }
 
     mGrid.setSize(mSize);
+    mMenuStyle.alignTitle(*mTitle);
 
     auto pos = mKeyboardGrid->getPosition();
     auto sz = mKeyboardGrid->getSize();

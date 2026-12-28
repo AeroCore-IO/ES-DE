@@ -38,6 +38,7 @@ public:
 
     bool isEditing() const { return mEditing; }
     std::shared_ptr<Font> getFont() const override { return mEditText->getFont(); }
+    void setFontSize(float size);
 
     void setCursor(size_t pos);
     void setMaskInput(bool state) { mMaskInput = state; }

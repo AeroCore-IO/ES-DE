@@ -50,7 +50,8 @@ namespace AeroCoreStyle
     };
     const MenuBackground& menuBackground();
 
-    struct MainMenuLayout {
+    // Shared by the main menu and its submenus. Values are fractions of the screen height.
+    struct MenuLayout {
         float width;
         float top;
         float titleHeight;
@@ -63,14 +64,14 @@ namespace AeroCoreStyle
         unsigned int headerColor;
         unsigned int arrowColor;
     };
-    const MainMenuLayout& mainMenuLayout();
+    const MenuLayout& menuLayout();
 
-    struct MainMenuFonts {
+    struct MenuFonts {
         float title;
         float row;
         float version;
     };
-    const MainMenuFonts& mainMenuFonts();
+    const MenuFonts& menuFonts();
 
     struct SetupLabel {
         float y;

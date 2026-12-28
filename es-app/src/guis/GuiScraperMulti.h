@@ -16,6 +16,7 @@
 #include "MetaData.h"
 #include "components/BackgroundComponent.h"
 #include "components/ComponentGrid.h"
+#include "components/MenuStyle.h"
 #include "components/ScrollIndicatorComponent.h"
 #include "scrapers/Scraper.h"
 #include "views/ViewController.h"
@@ -44,6 +45,7 @@ private:
 
     Renderer* mRenderer;
     BackgroundComponent mBackground;
+    MenuStyleContext mMenuStyle;
     ComponentGrid mGrid;
 
     std::shared_ptr<TextComponent> mTitle;

@@ -14,6 +14,7 @@
 #include <winsock2.h>
 #endif
 
+#include "AeroCoreMenu.h"
 #include "AeroCoreStyle.h"
 #include "ApplicationVersion.h"
 #include "CollectionSystemsManager.h"
@@ -66,9 +67,8 @@ GuiMenu::GuiMenu()
 {
     const bool isFullUI {UIModeController::getInstance()->isUIModeFull()};
 
+    AeroCoreMenu::apply(mMenu);
 #if defined(RETRODECK)
-    mMenu.applyMainMenuStyle();
-
     if (isFullUI)
         addEntry(_("FRONTEND SETTINGS"), mMenuColorPrimary, true,
                  [this] { openESDEConfiguration(); });
@@ -124,7 +124,7 @@ GuiMenu::GuiMenu()
             addEntry(_("QUIT"), mMenuColorPrimary, true, [this] { openQuitMenu(); });
 #if defined(RETRODECK)
         else
-            addEntry(_("QUIT ES-DE"), mMenuColorPrimary, mMenu.hasMainMenuStyle(),
+            addEntry(_("QUIT ES-DE"), mMenuColorPrimary, mMenu.getMenuStyle(),
                      [this] { openQuitMenu(); });
 #else
         else
@@ -139,12 +139,10 @@ GuiMenu::GuiMenu()
     setPosition((mRenderer->getScreenWidth() - mSize.x) / 2.0f,
                 std::round(mRenderer->getScreenHeight() * 0.13f));
 #if defined(RETRODECK)
-    if (mMenu.hasMainMenuStyle()) {
+    if (mMenu.getMenuStyle()) {
         const float h {mRenderer->getScreenHeight()};
-        const float top {std::min(h * AeroCoreStyle::mainMenuLayout().top,
-                                  std::max(h * 0.05f, h * 0.9f - mSize.y))};
-        setPosition(getPosition().x, std::round(top));
-        mVersion.setFont(Font::get(h * AeroCoreStyle::mainMenuFonts().version));
+        setPosition(getPosition().x, mMenu.getTopPosition());
+        mVersion.setFont(Font::get(h * AeroCoreStyle::menuFonts().version));
         mVersion.setText(Utils::String::replace(mVersion.getValue(), "  ", " "));
         onSizeChanged();
     }
@@ -1725,11 +1723,7 @@ void GuiMenu::openOtherOptions()
     ComponentListRow rowMediaDir;
     auto mediaDirectory = std::make_shared<TextComponent>(
         _("GAME MEDIA DIRECTORY"), Font::get(FONT_SIZE_MEDIUM), mMenuColorPrimary);
-    auto bracketMediaDirectory = std::make_shared<ImageComponent>();
-    bracketMediaDirectory->setResize(
-        glm::vec2 {0.0f, Font::get(FONT_SIZE_MEDIUM)->getLetterHeight()});
-    bracketMediaDirectory->setImage(":/graphics/arrow.svg");
-    bracketMediaDirectory->setColorShift(mMenuColorPrimary);
+    auto bracketMediaDirectory = mMenu.makeArrow();
     rowMediaDir.addElement(mediaDirectory, true);
     rowMediaDir.addElement(bracketMediaDirectory, false);
     std::string titleMediaDir {_("ENTER GAME MEDIA DIRECTORY")};
@@ -2775,7 +2769,7 @@ void GuiMenu::onSizeChanged()
     mVersion.setSize(mSize.x, 0.0f);
     mVersion.setPosition(0.0f, mSize.y - mVersion.getSize().y);
 #if defined(RETRODECK)
-    if (mMenu.hasMainMenuStyle()) {
+    if (mMenu.getMenuStyle()) {
         mVersion.setSize(mSize.x, mMenu.getFooterHeight());
         mVersion.setPosition(0.0f, mSize.y - mVersion.getSize().y);
     }
@@ -2788,10 +2782,6 @@ void GuiMenu::addEntry(const std::string& name,
                        const std::function<void()>& func)
 {
     std::shared_ptr<Font> font {Font::get(FONT_SIZE_MEDIUM)};
-#if defined(RETRODECK)
-    if (mMenu.hasMainMenuStyle())
-        font = Font::get(mRenderer->getScreenHeight() * AeroCoreStyle::mainMenuFonts().row);
-#endif
 
     // Populate the list.
     ComponentListRow row;

@@ -103,6 +103,18 @@ GuiScraperMulti::GuiScraperMulti(
 
     mResultList = mSearchComp->getResultList();
 
+    mMenuStyle.inherit();
+    if (mMenuStyle) {
+        mMenuStyle->applyTitle(*mTitle, mBackground);
+        mMenuStyle->apply(*mSystem);
+        mMenuStyle->apply(*mSubtitle);
+        mSearchComp->setMenuStyle(*mMenuStyle);
+        const float available {mMenuStyle->maxHeight() - mMenuStyle->titleHeight -
+                               mMenuStyle->footerHeight - mSystem->getFont()->getLetterHeight() -
+                               mSubtitle->getFont()->getHeight() * 1.75f};
+        mResultList->setRowHeight(std::floor(std::min(mMenuStyle->rowHeight, available / 7.0f)));
+    }
+
     // Set up scroll indicators.
     mScrollUp = std::make_shared<ImageComponent>();
     mScrollDown = std::make_shared<ImageComponent>();
@@ -167,7 +179,7 @@ GuiScraperMulti::GuiScraperMulti(
     buttons.push_back(std::make_shared<ButtonComponent>(_("STOP"), _("stop"),
                                                         std::bind(&GuiScraperMulti::finish, this)));
 
-    mButtonGrid = MenuComponent::makeButtonGrid(buttons);
+    mButtonGrid = MenuComponent::makeButtonGrid(buttons, mMenuStyle.get());
     mGrid.setEntry(mButtonGrid, glm::ivec2 {0, 5}, true, false, glm::ivec2 {2, 1});
 
     // Limit the width of the GUI on ultrawide monitors. The 1.778 aspect ratio value is
@@ -187,9 +199,15 @@ GuiScraperMulti::GuiScraperMulti(
     // TODO: Temporary hack, see below.
     height -= 7.0f * mRenderer->getScreenResolutionModifier();
 
+    if (mMenuStyle) {
+        width = mMenuStyle->scaledWidth(width);
+        height = mMenuStyle->titleHeight + mSystem->getFont()->getLetterHeight() +
+                 mSubtitle->getFont()->getHeight() * 1.75f + mResultList->getRowHeight() * 7.0f +
+                 mMenuStyle->footer(mButtonGrid->getSize().y);
+    }
     setSize(width, height);
     setPosition((mRenderer->getScreenWidth() - mSize.x) / 2.0f,
-                (mRenderer->getScreenHeight() - mSize.y) / 2.0f);
+                mMenuStyle.top((mRenderer->getScreenHeight() - mSize.y) / 2.0f, mSize.y));
 
     doNextSearch();
 }
@@ -216,6 +234,11 @@ void GuiScraperMulti::onSizeChanged()
     mGrid.setRowHeightPerc(2, (mSystem->getFont()->getLetterHeight()) / mSize.y, false);
     mGrid.setRowHeightPerc(3, mSubtitle->getFont()->getHeight() * 1.75f / mSize.y, false);
     mGrid.setRowHeightPerc(4, ((Font::get(FONT_SIZE_MEDIUM)->getHeight() * 7.0f)) / mSize.y, false);
+    if (mMenuStyle) {
+        mGrid.setRowHeightPerc(0, mMenuStyle->titleHeight / mSize.y / 2.0f, false);
+        mGrid.setRowHeightPerc(1, mMenuStyle->titleHeight / mSize.y / 2.0f, false);
+        mGrid.setRowHeightPerc(4, (mResultList->getRowHeight() * 7.0f) / mSize.y, false);
+    }
 
     // TODO: Replace this temporary hack with a proper solution. There is some kind of rounding
     // issue somewhere that causes a small alignment error. This code partly compensates for this
@@ -226,6 +249,7 @@ void GuiScraperMulti::onSizeChanged()
     mGrid.setColWidthPerc(1, 0.04f);
 
     mGrid.setSize(mSize);
+    mMenuStyle.alignTitle(*mTitle);
     mBackground.fitTo(mSize);
 }
 

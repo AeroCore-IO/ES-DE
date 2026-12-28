@@ -168,11 +168,7 @@ GuiCollectionSystemsOptions::GuiCollectionSystemsOptions(std::string title)
         auto themeCollection =
             std::make_shared<TextComponent>(_("CREATE NEW CUSTOM COLLECTION FROM THEME"),
                                             Font::get(FONT_SIZE_MEDIUM), mMenuColorPrimary);
-        auto bracketThemeCollection = std::make_shared<ImageComponent>();
-        bracketThemeCollection->setResize(
-            glm::vec2 {0.0f, Font::get(FONT_SIZE_MEDIUM)->getLetterHeight()});
-        bracketThemeCollection->setImage(":/graphics/arrow.svg");
-        bracketThemeCollection->setColorShift(mMenuColorPrimary);
+        auto bracketThemeCollection = getMenu().makeArrow();
         row.addElement(themeCollection, true);
         row.addElement(bracketThemeCollection, false);
         row.makeAcceptInputHandler([this, unusedFolders] {
@@ -201,11 +197,7 @@ GuiCollectionSystemsOptions::GuiCollectionSystemsOptions(std::string title)
     ComponentListRow row;
     auto newCollection = std::make_shared<TextComponent>(
         _("CREATE NEW CUSTOM COLLECTION"), Font::get(FONT_SIZE_MEDIUM), mMenuColorPrimary);
-    auto bracketNewCollection = std::make_shared<ImageComponent>();
-    bracketNewCollection->setResize(
-        glm::vec2 {0.0f, Font::get(FONT_SIZE_MEDIUM)->getLetterHeight()});
-    bracketNewCollection->setImage(":/graphics/arrow.svg");
-    bracketNewCollection->setColorShift(mMenuColorPrimary);
+    auto bracketNewCollection = getMenu().makeArrow();
     row.addElement(newCollection, true);
     row.addElement(bracketNewCollection, false);
     auto createCollectionCall = [this](const std::string& newVal) {
@@ -240,11 +232,7 @@ GuiCollectionSystemsOptions::GuiCollectionSystemsOptions(std::string title)
     row.elements.clear();
     auto deleteCollection = std::make_shared<TextComponent>(
         _("DELETE CUSTOM COLLECTION"), Font::get(FONT_SIZE_MEDIUM), mMenuColorPrimary);
-    auto bracketDeleteCollection = std::make_shared<ImageComponent>();
-    bracketDeleteCollection->setResize(
-        glm::vec2 {0.0f, Font::get(FONT_SIZE_MEDIUM)->getLetterHeight()});
-    bracketDeleteCollection->setImage(":/graphics/arrow.svg");
-    bracketDeleteCollection->setColorShift(mMenuColorPrimary);
+    auto bracketDeleteCollection = getMenu().makeArrow();
     row.addElement(deleteCollection, true);
     row.addElement(bracketDeleteCollection, false);
     row.makeAcceptInputHandler([this, customSystems] {

@@ -260,7 +260,13 @@ GuiOrphanedDataCleanup::GuiOrphanedDataCleanup(std::function<void()> reloadCallb
     });
     buttons.push_back(mButton4);
 
-    mButtons = MenuComponent::makeButtonGrid(buttons);
+    mMenuStyle.inherit();
+    if (mMenuStyle) {
+        mMenuStyle->applyTitle(*mTitle, mBackground);
+        mMenuStyle->applyTexts(mGrid);
+        mMenuStyle->applyTexts(mBusyAnim);
+    }
+    mButtons = MenuComponent::makeButtonGrid(buttons, mMenuStyle.get());
     mGrid.setEntry(mButtons, glm::ivec2 {0, 10}, true, false, glm::ivec2 {4, 1},
                    GridFlags::BORDER_TOP);
 
@@ -287,6 +293,19 @@ GuiOrphanedDataCleanup::GuiOrphanedDataCleanup(std::function<void()> reloadCallb
 
     setPosition((mRenderer->getScreenWidth() - mSize.x) / 2.0f,
                 std::round(mRenderer->getScreenHeight() * 0.1f));
+    if (mMenuStyle) {
+        const float styledWidth {std::max(mMenuStyle->scaledWidth(width),
+                                          mButtons->getSize().x + mMenuStyle->horizontalPadding)};
+        setSize(styledWidth, mSize.y);
+        float contentHeight {0.0f};
+        for (int row {0}; row <= 10; ++row) {
+            if (row != 9)
+                contentHeight += mGrid.getRowHeight(row);
+        }
+        setSize(styledWidth, std::ceil(contentHeight) + 1.0f);
+        setPosition((mRenderer->getScreenWidth() - mSize.x) / 2.0f,
+                    mMenuStyle->topPosition(mSize.y));
+    }
 
     mBusyAnim.setSize(mSize);
     mBusyAnim.setText(_("PROCESSING"));
@@ -1173,13 +1192,19 @@ void GuiOrphanedDataCleanup::onSizeChanged()
                4.0f);
     mGrid.setRowHeightPerc(8, (mErrorHeader->getFont()->getLetterHeight() + screenSize * 0.2f) /
                                   mSize.y / 4.0f);
-    mGrid.setRowHeightPerc(10, mButtons->getSize().y / mSize.y);
+    mGrid.setRowHeightPerc(10, mMenuStyle.footerHeight(mButtons->getSize().y) / mSize.y);
 
-    mGrid.setColWidthPerc(0, 0.01f);
+    float margin {0.01f};
+    if (mMenuStyle) {
+        mGrid.setRowHeightPerc(0, mMenuStyle->titleHeight / mSize.y);
+        margin = mMenuStyle->horizontalPadding / 2.0f / mSize.x;
+    }
+    mGrid.setColWidthPerc(0, margin);
     mGrid.setColWidthPerc(1, col1Size);
-    mGrid.setColWidthPerc(3, 0.01f);
+    mGrid.setColWidthPerc(3, margin);
 
     mGrid.setSize(mSize);
+    mMenuStyle.alignTitle(*mTitle);
     mBackground.fitTo(mSize);
 }
 

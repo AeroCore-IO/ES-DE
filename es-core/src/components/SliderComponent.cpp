@@ -133,6 +133,11 @@ void SliderComponent::setValue(float value)
     onValueChanged();
 }
 
+void SliderComponent::setFontSize(float size)
+{
+    setSize(mSize.x, Font::get(size)->getLetterHeight());
+}
+
 void SliderComponent::onSizeChanged()
 {
     mSliderText->setFont(Font::get(mSize.y, FONT_PATH_LIGHT));

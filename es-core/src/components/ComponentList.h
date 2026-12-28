@@ -10,6 +10,7 @@
 #define ES_CORE_COMPONENTS_COMPONENT_LIST_H
 
 #include "IList.h"
+#include "components/MenuStyle.h"
 
 struct ComponentListElement {
     ComponentListElement(const std::shared_ptr<GuiComponent>& componentArg = nullptr,
@@ -71,6 +72,8 @@ public:
     };
 
     void addRow(const ComponentListRow& row, bool setCursorHere = false);
+    // Applies the row metrics of style and restyles rows as they are added.
+    void setMenuStyle(const MenuStyle& style);
 
     void textInput(const std::string& text, const bool pasting = false) override;
     bool input(InputConfig* config, Input input) override;
@@ -154,6 +157,7 @@ private:
     float mHorizontalPadding;
     float mSeparatorInset {0.0f};
     bool mSkipTopSeparator {false};
+    std::optional<MenuStyle> mMenuStyle;
     float mSelectorBarOffset;
     float mCameraOffset;
 

@@ -23,6 +23,12 @@ SwitchComponent::SwitchComponent(bool state)
     mSize = mImage.getSize();
 }
 
+void SwitchComponent::setFontSize(float size)
+{
+    mImage.setResize(0.0f, Font::get(size)->getLetterHeight());
+    mSize = mImage.getSize();
+}
+
 bool SwitchComponent::input(InputConfig* config, Input input)
 {
     if (config->isMappedTo("a", input) && input.value) {

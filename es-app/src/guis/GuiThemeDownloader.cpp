@@ -120,6 +120,17 @@ GuiThemeDownloader::GuiThemeDownloader(std::function<void()> updateCallback)
 
     mGrid.setEntry(mCenterGrid, glm::ivec2 {0, 2}, true, false, glm::ivec2 {2, 1});
 
+    mMenuStyle.inherit();
+    if (mMenuStyle) {
+        mMenuStyle->applyTitle(*mTitle, mBackground);
+        mMenuStyle->applyTexts(mGrid);
+        mMenuStyle->applyTexts(mBusyAnim);
+        mList->setMenuStyle(*mMenuStyle);
+        const float available {mMenuStyle->maxHeight() - mMenuStyle->titleHeight -
+                               mMenuStyle->footerHeight};
+        mList->setRowHeight(std::floor(std::min(mMenuStyle->rowHeight, available / 9.0f)));
+    }
+
     // Set up scroll indicators.
     mScrollUp = std::make_shared<ImageComponent>();
     mScrollDown = std::make_shared<ImageComponent>();
@@ -138,7 +149,7 @@ GuiThemeDownloader::GuiThemeDownloader(std::function<void()> updateCallback)
     std::vector<std::shared_ptr<ButtonComponent>> buttons;
     buttons.push_back(
         std::make_shared<ButtonComponent>(_("CLOSE"), _("close"), [&] { delete this; }));
-    mButtons = MenuComponent::makeButtonGrid(buttons);
+    mButtons = MenuComponent::makeButtonGrid(buttons, mMenuStyle.get());
     mGrid.setEntry(mButtons, glm::ivec2 {0, 3}, true, false, glm::ivec2 {2, 1},
                    GridFlags::BORDER_TOP);
 
@@ -151,6 +162,13 @@ GuiThemeDownloader::GuiThemeDownloader(std::function<void()> updateCallback)
 
     setPosition((mRenderer->getScreenWidth() - mSize.x) / 2.0f,
                 (mRenderer->getScreenHeight() - mSize.y) / 2.0f);
+    if (mMenuStyle) {
+        setSize(mMenuStyle->scaledWidth(width),
+                mMenuStyle->titleHeight + mList->getRowHeight() * 9.0f +
+                    mMenuStyle->footer(mButtons->getSize().y));
+        setPosition((mRenderer->getScreenWidth() - mSize.x) / 2.0f,
+                    mMenuStyle->topPosition(mSize.y));
+    }
 
     mBusyAnim.setSize(mSize);
     mBusyAnim.setText(_("DOWNLOADING THEMES LIST 100%"));
@@ -1305,6 +1323,10 @@ void GuiThemeDownloader::onSizeChanged()
                                   4.0f);
     mGrid.setRowHeightPerc(1, (mTitle->getFont()->getLetterHeight() + screenSize * 0.2f) / mSize.y /
                                   4.0f);
+    if (mMenuStyle) {
+        mGrid.setRowHeightPerc(0, mMenuStyle->titleHeight / mSize.y / 2.0f);
+        mGrid.setRowHeightPerc(1, mMenuStyle->titleHeight / mSize.y / 2.0f);
+    }
     mGrid.setRowHeightPerc(2, (mList->getRowHeight() * 9.0f) / mSize.y);
 
     mCenterGrid->setRowHeightPerc(
@@ -1326,6 +1348,7 @@ void GuiThemeDownloader::onSizeChanged()
     mCenterGrid->setColWidthPerc(7, 0.04f);
 
     mGrid.setSize(mSize);
+    mMenuStyle.alignTitle(*mTitle);
 
     mCenterGrid->setSize(
         glm::vec2 {std::round(mSize.x), (mList->getRowHeight() * 9.0f) +

@@ -26,6 +26,7 @@ public:
     void onFocusGained() override;
     void onFocusLost() override;
 
+    void setFontSize(float size);
     void setText(const std::string& text,
                  const std::string& helpText,
                  bool upperCase = true,
@@ -57,6 +58,7 @@ public:
 private:
     unsigned int getCurTextColor() const;
     void updateImage();
+    void updateMinWidth();
 
     Renderer* mRenderer;
     NinePatchComponent mBox;

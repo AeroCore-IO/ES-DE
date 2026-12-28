@@ -9,6 +9,7 @@
 
 #include "guis/GuiAlternativeEmulators.h"
 
+#include "AeroCoreMenu.h"
 #include "GamelistFileParser.h"
 #include "SystemData.h"
 #include "utils/LocalizationUtil.h"
@@ -19,6 +20,7 @@ GuiAlternativeEmulators::GuiAlternativeEmulators()
     , mHasSystems {false}
 {
     addChild(&mMenu);
+    AeroCoreMenu::apply(mMenu);
     mMenu.addButton(_("BACK"), _("back"), [this] { delete this; });
 
     // Horizontal sizes for the system and label entries.
@@ -90,9 +92,10 @@ GuiAlternativeEmulators::GuiAlternativeEmulators()
             labelText->setColor(mMenuColorRed);
 
         mCommandRows[name] = labelText;
-        labelText->setSize(mMenu.getSize().x - systemSizeX -
-                               20.0f * Renderer::getScreenHeightModifier(),
-                           systemText->getSize().y);
+        float padding {20.0f * Renderer::getScreenHeightModifier()};
+        if (const MenuStyle* style {mMenu.getMenuStyle()})
+            padding = style->horizontalPadding;
+        labelText->setSize(mMenu.getSize().x - systemSizeX - padding, systemText->getSize().y);
 
         row.addElement(labelText, false);
 
@@ -122,7 +125,7 @@ GuiAlternativeEmulators::GuiAlternativeEmulators()
     }
 
     setSize(mMenu.getSize());
-    setPosition((Renderer::getScreenWidth() - mSize.x) / 2.0f, Renderer::getScreenHeight() * 0.13f);
+    setPosition((Renderer::getScreenWidth() - mSize.x) / 2.0f, mMenu.getTopPosition());
 }
 
 void GuiAlternativeEmulators::updateMenu(const std::string& systemName,
@@ -130,13 +133,14 @@ void GuiAlternativeEmulators::updateMenu(const std::string& systemName,
                                          bool defaultEmulator)
 {
     // If another label was selected, then update the menu accordingly.
+    const float fontSize {mCommandRows[systemName]->getFont()->getSize()};
     if (defaultEmulator) {
-        mCommandRows[systemName].get()->setFont(Font::get(FONT_SIZE_MEDIUM, FONT_PATH_LIGHT));
+        mCommandRows[systemName].get()->setFont(Font::get(fontSize, FONT_PATH_LIGHT));
         mCommandRows[systemName].get()->setValue(label);
     }
     else {
         // Mark any non-default value with bold and add a gear symbol as well.
-        mCommandRows[systemName].get()->setFont(Font::get(FONT_SIZE_MEDIUM, FONT_PATH_BOLD));
+        mCommandRows[systemName].get()->setFont(Font::get(fontSize, FONT_PATH_BOLD));
         mCommandRows[systemName].get()->setValue(label + " " + ViewController::GEAR_CHAR);
     }
 
@@ -216,9 +220,11 @@ void GuiAlternativeEmulators::selectorWindow(SystemData* system)
     // Set the width of the selector window to the menu width, unless the system full name is
     // too large to fit. If so, allow the size to be exceeded up to the maximum size calculated
     // above.
+    std::shared_ptr<Font> titleFont {Font::get(FONT_SIZE_LARGE)};
+    if (const MenuStyle* style {mMenu.getMenuStyle()})
+        titleFont = style->titleFont();
     float systemTextWidth {
-        Font::get(FONT_SIZE_LARGE)->sizeText(Utils::String::toUpper(system->getFullName())).x *
-        1.15f};
+        titleFont->sizeText(Utils::String::toUpper(system->getFullName())).x * 1.15f};
 
     float width {0.0f};
     float menuWidth {mMenu.getSize().x};

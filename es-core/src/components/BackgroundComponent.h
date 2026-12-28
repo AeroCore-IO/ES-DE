@@ -22,6 +22,11 @@ public:
                glm::vec3 position = {0.0f, 0.0f, 0.0f},
                glm::vec2 padding = {0.0f, 0.0f});
     void setFrameColor(unsigned int frameColor) { mFrameColor = frameColor; }
+    void setHeader(float height, unsigned int color)
+    {
+        mHeaderHeight = height;
+        mHeaderColor = color;
+    }
 
     void render(const glm::mat4& parentTrans) override;
 
@@ -29,6 +34,8 @@ private:
     Renderer* mRenderer;
     glm::vec2 mCornerSize;
     unsigned int mFrameColor;
+    float mHeaderHeight {0.0f};
+    unsigned int mHeaderColor {0};
 };
 
 #endif // ES_CORE_COMPONENTS_BACKGROUND_COMPONENT_H

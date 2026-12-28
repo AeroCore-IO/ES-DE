@@ -9,6 +9,7 @@
 project(core)
 
 set(CORE_HEADERS
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/AeroCoreMenu.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/AeroCoreStyle.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/ApplicationVersion.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/AsyncHandle.h
@@ -57,6 +58,7 @@ set(CORE_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/ImageComponent.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/LottieAnimComponent.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/MenuComponent.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/components/MenuStyle.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/NinePatchComponent.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/OptionListComponent.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/RatingComponent.h
@@ -101,6 +103,7 @@ set(CORE_HEADERS
 )
 
 set(CORE_SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/AeroCoreMenu.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/AeroCoreStyle.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/AudioManager.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/GuiComponent.cpp
@@ -136,6 +139,7 @@ set(CORE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/ImageComponent.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/LottieAnimComponent.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/MenuComponent.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/components/MenuStyle.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/NinePatchComponent.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/RatingComponent.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/ScrollableContainer.cpp

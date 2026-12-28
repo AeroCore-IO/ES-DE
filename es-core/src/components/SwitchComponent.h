@@ -22,6 +22,7 @@ public:
     void onSizeChanged() override { mImage.setSize(mSize); }
 
     bool getState() const { return mState; }
+    void setFontSize(float size);
     void setState(bool state);
     std::string getValue() const override;
     void setValue(const std::string& statestring) override;

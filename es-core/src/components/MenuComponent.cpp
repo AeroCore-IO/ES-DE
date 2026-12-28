@@ -95,67 +95,40 @@ void MenuComponent::setTitle(std::string title, const std::shared_ptr<Font>& fon
     mTitle->setFont(font);
 }
 
-#if defined(RETRODECK)
-void MenuComponent::applyMainMenuStyle()
+void MenuComponent::setMenuStyle(const MenuStyle& style)
 {
-    if (!AeroCoreStyle::menuActive())
-        return;
-
-    mMainMenuStyle = true;
-    const float h {mRenderer->getScreenHeight()};
-    const AeroCoreStyle::MainMenuLayout& style {AeroCoreStyle::mainMenuLayout()};
-    mTitle->setFont(Font::get(h * AeroCoreStyle::mainMenuFonts().title));
-    mList->setRowHeight(std::round(h * style.rowHeight));
-    mList->setHorizontalPadding(std::round(h * style.horizontalPadding));
-    mList->setSeparatorInset(std::round(h * style.separatorInset), true);
-    mLayout.width = h * style.width;
-    mLayout.titleHeight = std::round(h * style.titleHeight);
-    mLayout.footerHeight = std::round(h * style.footerHeight);
-    mLayout.headerHeight = std::round(h * style.headerHeight);
-    mLayout.headerColor = style.headerColor;
+    mMenuStyle.set(style);
+    style.applyTitle(*mTitle, mBackground);
+    mList->setMenuStyle(style);
+    updateGrid();
     updateSize();
     onSizeChanged();
 }
-#endif
 
-void MenuComponent::render(const glm::mat4& parentTrans)
+float MenuComponent::getTopPosition() const
 {
-    if (mLayout.headerHeight <= 0.0f || !isVisible()) {
-        GuiComponent::render(parentTrans);
-        return;
-    }
-
-    glm::mat4 trans {parentTrans * getTransform()};
-    mBackground.render(trans);
-    mRenderer->setMatrix(trans);
-    const float radius {30.0f * mRenderer->getScreenResolutionModifier()};
-    mRenderer->drawRect(0.0f, 0.0f, mSize.x, mLayout.headerHeight, mLayout.headerColor,
-                        mLayout.headerColor, false, mOpacity, 1.0f,
-                        Renderer::BlendFactor::SRC_ALPHA,
-                        Renderer::BlendFactor::ONE_MINUS_SRC_ALPHA, radius);
-    // Square off the bottom corners of the header.
-    mRenderer->drawRect(0.0f, mLayout.headerHeight - radius, mSize.x, radius, mLayout.headerColor,
-                        mLayout.headerColor, false, mOpacity);
-    mGrid.render(trans);
+    return mMenuStyle.top(mRenderer->getScreenHeight() * 0.13f, mSize.y);
 }
 
 float MenuComponent::getTitleHeight() const
 {
-    return mLayout.titleHeight > 0.0f ? mLayout.titleHeight : TITLE_HEIGHT;
+    return mMenuStyle.titleHeight(TITLE_HEIGHT);
 }
 
 float MenuComponent::getButtonGridHeight() const
 {
-    if (!mButtonGrid && mLayout.footerHeight > 0.0f)
-        return mLayout.footerHeight;
+    if (mMenuStyle)
+        return mMenuStyle->footer(mButtonGrid ? mButtonGrid->getSize().y : 0.0f);
     return (mButtonGrid ? mButtonGrid->getSize().y :
                           Font::get(FONT_SIZE_MEDIUM)->getSize() * 1.5f + BUTTON_GRID_VERT_PADDING);
 }
 
 void MenuComponent::updateSize()
 {
-    const float maxHeight {mRenderer->getScreenHeight() *
-                           (mRenderer->getIsVerticalOrientation() ? 0.70f : 0.80f)};
+    const float maxHeight {mMenuStyle ? mMenuStyle->maxHeight() :
+                                        mRenderer->getScreenHeight() *
+                                            (mRenderer->getIsVerticalOrientation() ? 0.70f :
+                                                                                     0.80f)};
     float height {getTitleHeight() + mList->getTotalRowHeight() + getButtonGridHeight() +
                   (2.0f * mRenderer->getScreenResolutionModifier())};
     if (height > maxHeight) {
@@ -172,10 +145,10 @@ void MenuComponent::updateSize()
         }
     }
 
-    float width {std::min(mLayout.width > 0.0f ? mLayout.width :
-                                                 mRenderer->getScreenHeight() * 1.05f,
-                          mRenderer->getScreenWidth() *
-                              (mRenderer->getIsVerticalOrientation() ? 0.94f : 0.90f))};
+    float width {mMenuStyle.width(
+        std::min(mRenderer->getScreenHeight() * 1.05f,
+                 mRenderer->getScreenWidth() *
+                     (mRenderer->getIsVerticalOrientation() ? 0.94f : 0.90f)))};
 
     setSize(width, height);
 }
@@ -201,8 +174,13 @@ void MenuComponent::onSizeChanged()
 
     glm::vec3 titlePos {mTitle->getPosition()};
     mTitle->setPosition(titlePos.x + indicatorsSize / 2.0f, titlePos.y, titlePos.z);
-    if (mLayout.headerHeight > 0.0f)
-        mTitle->setSize(mTitle->getSize().x, mLayout.headerHeight);
+    if (mMenuStyle) {
+        mTitle->setSize(mTitle->getSize().x, mMenuStyle->headerHeight);
+        const float offset {(getTitleHeight() - mMenuStyle->headerHeight) / 2.0f};
+        mScrollUp->setPosition(mScrollUp->getPosition().x, mScrollUp->getPosition().y - offset);
+        mScrollDown->setPosition(mScrollDown->getPosition().x,
+                                 mScrollDown->getPosition().y - offset);
+    }
 }
 
 void MenuComponent::addButton(const std::string& name,
@@ -222,14 +200,17 @@ void MenuComponent::updateGrid()
     mButtonGrid.reset();
 
     if (mButtons.size()) {
-        mButtonGrid = makeButtonGrid(mButtons);
+        mButtonGrid = makeButtonGrid(mButtons, mMenuStyle.get());
         mGrid.setEntry(mButtonGrid, glm::ivec2 {0, 3}, true, false, glm::ivec2 {2, 1});
     }
 }
 
 std::shared_ptr<ComponentGrid> MenuComponent::makeButtonGrid(
-    const std::vector<std::shared_ptr<ButtonComponent>>& buttons)
+    const std::vector<std::shared_ptr<ButtonComponent>>& buttons, const MenuStyle* style)
 {
+    if (style)
+        style->apply(buttons);
+
     std::shared_ptr<ComponentGrid> buttonGrid {
         std::make_shared<ComponentGrid>(glm::ivec2 {static_cast<int>(buttons.size()), 2})};
 
@@ -254,17 +235,10 @@ std::shared_ptr<ComponentGrid> MenuComponent::makeButtonGrid(
 
 std::shared_ptr<ImageComponent> MenuComponent::makeArrow()
 {
-    auto bracket = std::make_shared<ImageComponent>();
+    auto bracket = std::make_shared<MenuArrow>();
     bracket->setLinearInterpolation(true);
     bracket->setResize(0, Font::get(FONT_SIZE_MEDIUM)->getLetterHeight());
     bracket->setImage(":/graphics/arrow.svg");
     bracket->setColorShift(mMenuColorPrimary);
-#if defined(RETRODECK)
-    if (mMainMenuStyle) {
-        const AeroCoreStyle::MainMenuLayout& style {AeroCoreStyle::mainMenuLayout()};
-        bracket->setResize(0, mRenderer->getScreenHeight() * style.arrowHeight);
-        bracket->setColorShift(style.arrowColor);
-    }
-#endif
     return bracket;
 }

@@ -86,6 +86,12 @@ GuiDetectDevice::GuiDetectDevice(bool firstRun,
         std::make_shared<TextComponent>("", Font::get(FONT_SIZE_MEDIUM), 0xFFFFFFFF, ALIGN_CENTER);
     mGrid.setEntry(mDeviceHeld, glm::ivec2 {0, 4}, false, true);
 
+    mMenuStyle.inherit();
+    if (mMenuStyle) {
+        mMenuStyle->applyTitle(*mTitle, mBackground);
+        mMenuStyle->applyTexts(mGrid);
+    }
+
     // Adjust the width relative to the aspect ratio of the screen to make the GUI look coherent
     // regardless of screen type. The 1.778 aspect ratio value is the 16:9 reference.
     const float aspectValue {1.778f / mRenderer->getScreenAspectRatio()};
@@ -93,9 +99,9 @@ GuiDetectDevice::GuiDetectDevice(bool firstRun,
                                   (mRenderer->getIsVerticalOrientation() ? 0.85f : 0.80f)) *
                        mRenderer->getScreenWidth()};
 
-    setSize(width, mRenderer->getScreenHeight() * 0.5f);
+    setSize(mMenuStyle.width(width), mRenderer->getScreenHeight() * 0.5f * mMenuStyle.fontScale());
     setPosition((mRenderer->getScreenWidth() - mSize.x) / 2.0f,
-                (mRenderer->getScreenHeight() - mSize.y) / 2.0f);
+                mMenuStyle.top((mRenderer->getScreenHeight() - mSize.y) / 2.0f, mSize.y));
 }
 
 void GuiDetectDevice::onSizeChanged()
@@ -103,9 +109,10 @@ void GuiDetectDevice::onSizeChanged()
     mBackground.fitTo(mSize);
 
     mGrid.setSize(mSize);
-    mGrid.setRowHeightPerc(0, mTitle->getFont()->getHeight() / mSize.y);
+    mGrid.setRowHeightPerc(0, mMenuStyle.titleHeight(mTitle->getFont()->getHeight()) / mSize.y);
     mGrid.setRowHeightPerc(2, mMsg1->getFont()->getHeight() / mSize.y);
     mGrid.setRowHeightPerc(3, mMsg2->getFont()->getHeight() / mSize.y);
+    mMenuStyle.alignTitle(*mTitle);
 }
 
 bool GuiDetectDevice::input(InputConfig* config, Input input)

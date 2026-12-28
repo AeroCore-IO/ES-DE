@@ -13,6 +13,7 @@
 #include "GuiComponent.h"
 #include "components/BackgroundComponent.h"
 #include "components/ComponentGrid.h"
+#include "components/MenuStyle.h"
 #include "utils/LocalizationUtil.h"
 
 class ButtonComponent;
@@ -36,6 +37,7 @@ public:
               const float maxWidthMultiplier = 0.0f);
 
     void calculateSize();
+    void setMenuStyle(const MenuStyle& style);
 
     void changeText(const std::string& newText);
 
@@ -58,6 +60,7 @@ private:
     bool mDisableBackButton;
     bool mDeleteOnButtonPress;
     float mMaxWidthMultiplier;
+    MenuStyleContext mMenuStyle;
 };
 
 #endif // ES_CORE_GUIS_GUI_MSG_BOX_H

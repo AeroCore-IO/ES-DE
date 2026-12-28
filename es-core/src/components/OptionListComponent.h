@@ -19,12 +19,13 @@
 #include "GuiComponent.h"
 #include "Log.h"
 #include "Window.h"
+#include "components/MenuStyle.h"
 
 #include <algorithm>
 
 // Used to display a list of options.
 // Can select one or multiple options.
-template <typename T> class OptionListComponent : public GuiComponent
+template <typename T> class OptionListComponent : public GuiComponent, public MenuStyleTarget
 {
 public:
     OptionListComponent(const std::string& name,
@@ -70,15 +71,35 @@ public:
         setSize(mLeftArrow.getSize().x + mRightArrow.getSize().x, font->getHeight());
     }
 
+    void setMenuStyle(const MenuStyle& style) override
+    {
+        mMenuStyle = style;
+        mText.setFont(Font::get(style.fontSize, FONT_PATH_LIGHT));
+        mText.setSize(0.0f, mText.getFont()->getHeight());
+        mLeftArrow.setResize(0, mText.getFont()->getLetterHeight());
+        mRightArrow.setResize(0, mText.getFont()->getLetterHeight());
+        if (mMultiSelect)
+            style.applyArrow(mRightArrow);
+        mArrowSpacing = arrowSpacing(style.fontSize);
+        setSize(mLeftArrow.getSize().x + mRightArrow.getSize().x, mText.getFont()->getHeight());
+        const auto callback {mSelectedChangedCallback};
+        mSelectedChangedCallback = nullptr;
+        onSelectedChanged();
+        mSelectedChangedCallback = callback;
+    }
+
     // Handles positioning/resizing of text and arrows.
     void onSizeChanged() override
     {
         if (mText.getFont()->getLetterHeight() != mLeftArrow.getSize().y ||
             mLeftArrow.getTexture()->getPendingRasterization())
             mLeftArrow.setResize(0, mText.getFont()->getLetterHeight());
-        if (mText.getFont()->getLetterHeight() != mRightArrow.getSize().y ||
+        const float rightArrowHeight {mMultiSelect && mMenuStyle ?
+                                          mMenuStyle->arrowHeight :
+                                          mText.getFont()->getLetterHeight()};
+        if (rightArrowHeight != mRightArrow.getSize().y ||
             mRightArrow.getTexture()->getPendingRasterization())
-            mRightArrow.setResize(0, mText.getFont()->getLetterHeight());
+            mRightArrow.setResize(0, rightArrowHeight);
 
         if (mSize.x < (mLeftArrow.getSize().x + mRightArrow.getSize().x)) {
             LOG(LogWarning) << "OptionListComponent too narrow";
@@ -305,6 +326,14 @@ private:
 
     std::function<void(const T& object)> mSelectedChangedCallback;
 
+    static float arrowSpacing(float fontSize)
+    {
+        return Font::get(fontSize)->getLetterHeight() * 0.68f;
+    }
+
+    float mArrowSpacing {arrowSpacing(FONT_SIZE_MEDIUM)};
+    std::optional<MenuStyle> mMenuStyle;
+
     void open()
     {
         // Open the list popup.
@@ -340,8 +369,7 @@ private:
             mText.setSize(0, mText.getSize().y);
             setSize(
                 (mText.getTextCache() == nullptr ? 0.0f : mText.getTextCache()->metrics.size.x) +
-                    mRightArrow.getSize().x +
-                    Font::get(FONT_SIZE_MEDIUM)->getLetterHeight() * 0.68f,
+                    mRightArrow.getSize().x + mArrowSpacing,
                 mText.getSize().y);
             if (mParent)
                 mParent->onSizeChanged();
@@ -363,8 +391,7 @@ private:
                     setSize((mText.getTextCache() == nullptr ?
                                  0.0f :
                                  mText.getTextCache()->metrics.size.x) +
-                                mLeftArrow.getSize().x + mRightArrow.getSize().x +
-                                Font::get(FONT_SIZE_MEDIUM)->getLetterHeight() * 0.68f,
+                                mLeftArrow.getSize().x + mRightArrow.getSize().x + mArrowSpacing,
                             mText.getSize().y);
                     if (mParent)
                         mParent->onSizeChanged();
@@ -416,6 +443,9 @@ private:
             : mMenu(title.c_str())
             , mParent(parent)
         {
+            if (mParent->mMenuStyle)
+                mMenu.setMenuStyle(*mParent->mMenuStyle);
+
             auto font = Font::get(FONT_SIZE_MEDIUM);
             ComponentListRow row;
 
@@ -549,7 +579,7 @@ private:
             }
 
             mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x) / 2.0f,
-                              Renderer::getScreenHeight() * 0.13f);
+                              mMenu.getTopPosition());
             addChild(&mMenu);
         }
 

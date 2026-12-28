@@ -12,6 +12,7 @@
 #include "GuiComponent.h"
 #include "components/BackgroundComponent.h"
 #include "components/ComponentGrid.h"
+#include "components/MenuStyle.h"
 
 class TextComponent;
 
@@ -32,6 +33,7 @@ private:
 
     Renderer* mRenderer;
     BackgroundComponent mBackground;
+    MenuStyleContext mMenuStyle;
     ComponentGrid mGrid;
 
     std::shared_ptr<TextComponent> mTitle;

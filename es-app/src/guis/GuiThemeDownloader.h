@@ -16,6 +16,7 @@
 #include "components/ComponentGrid.h"
 #include "components/ComponentList.h"
 #include "components/ImageComponent.h"
+#include "components/MenuStyle.h"
 #include "components/ScrollIndicatorComponent.h"
 #include "components/TextComponent.h"
 #include "renderers/Renderer.h"
@@ -111,6 +112,7 @@ private:
 
     Renderer* mRenderer;
     BackgroundComponent mBackground;
+    MenuStyleContext mMenuStyle;
     ComponentGrid mGrid;
     std::shared_ptr<ComponentGrid> mCenterGrid;
     std::shared_ptr<ComponentList> mList;

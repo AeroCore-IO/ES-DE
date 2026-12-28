@@ -2,6 +2,7 @@
 
 #include "guis/GuiConfigDialog.h"
 
+#include "AeroCoreMenu.h"
 #include "Log.h"
 #include "Window.h"
 #include "guis/GuiMsgBox.h"
@@ -491,6 +492,7 @@ namespace
             , mChild {child}
             , mOnExit {std::move(onExit)}
         {
+            AeroCoreMenu::apply(*this);
         }
 
         ~Session() override { close(mSocket); }

@@ -10,6 +10,7 @@
 
 #include "guis/GuiScraperMenu.h"
 
+#include "AeroCoreMenu.h"
 #include "FileData.h"
 #include "FileSorts.h"
 #include "SystemData.h"
@@ -24,6 +25,8 @@ GuiScraperMenu::GuiScraperMenu(std::string title)
     : mRenderer {Renderer::getInstance()}
     , mMenu {title}
 {
+    AeroCoreMenu::apply(mMenu);
+
     // Scraper service.
     mScraper = std::make_shared<OptionListComponent<std::string>>(_("SCRAPE FROM"), false);
     const std::string selectedScraper {Settings::getInstance()->getString("Scraper")};
@@ -143,8 +146,7 @@ GuiScraperMenu::GuiScraperMenu(std::string title)
 
     setSize(mMenu.getSize());
 
-    setPosition((mRenderer->getScreenWidth() - mSize.x) / 2.0f,
-                mRenderer->getScreenHeight() * 0.13f);
+    setPosition((mRenderer->getScreenWidth() - mSize.x) / 2.0f, mMenu.getTopPosition());
 
     // Make sure that the hash searching max file size is within the allowed range.
     if (Settings::getInstance()->getInt("ScraperSearchFileHashMaxSize") < 32)

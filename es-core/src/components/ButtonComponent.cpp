@@ -35,12 +35,9 @@ ButtonComponent::ButtonComponent(const std::string& text,
                                                       ALIGN_CENTER);
     }
     else {
-        mButtonText = std::make_unique<TextComponent>("DELETE", Font::get(FONT_SIZE_MEDIUM),
-                                                      0xFFFFFFFF, ALIGN_CENTER);
-        const glm::vec2 textCacheSize {mButtonText->getTextCache() == nullptr ?
-                                           glm::vec2 {0.0f, 0.0f} :
-                                           mButtonText->getTextCache()->metrics.size};
-        mMinWidth = textCacheSize.x + (12.0f * mRenderer->getScreenResolutionModifier());
+        mButtonText = std::make_unique<TextComponent>("", Font::get(FONT_SIZE_MEDIUM), 0xFFFFFFFF,
+                                                      ALIGN_CENTER);
+        updateMinWidth();
     }
 
     mBox.setSharpCorners(true);
@@ -49,6 +46,23 @@ ButtonComponent::ButtonComponent(const std::string& text,
 
     if (!mFlatStyle)
         updateImage();
+}
+
+void ButtonComponent::updateMinWidth()
+{
+    mButtonText->setText("DELETE");
+    const glm::vec2 textCacheSize {mButtonText->getTextCache() == nullptr ?
+                                       glm::vec2 {0.0f, 0.0f} :
+                                       mButtonText->getTextCache()->metrics.size};
+    mMinWidth = textCacheSize.x + (12.0f * mRenderer->getScreenResolutionModifier());
+}
+
+void ButtonComponent::setFontSize(float size)
+{
+    mButtonText->setFont(Font::get(size, mButtonText->getFont()->getPath()));
+    if (!mFlatStyle)
+        updateMinWidth();
+    setText(mText, mHelpText, false);
 }
 
 void ButtonComponent::onSizeChanged()

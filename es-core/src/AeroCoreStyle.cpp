@@ -63,17 +63,17 @@ namespace AeroCoreStyle
         return background;
     }
 
-    const MainMenuLayout& mainMenuLayout()
+    const MenuLayout& menuLayout()
     {
-        static const MainMenuLayout layout {0.92f,      0.16f,      0.118f, 0.106f,
+        static const MenuLayout layout {0.92f,      0.16f,      0.118f, 0.106f,
                                             0.082f,     0.108f,     0.032f, 0.102f,
                                             0.022f,     0x0D2936FF, 0xB4D5DBFF};
         return layout;
     }
 
-    const MainMenuFonts& mainMenuFonts()
+    const MenuFonts& menuFonts()
     {
-        static const MainMenuFonts fonts {0.046f, 0.035f, 0.024f};
+        static const MenuFonts fonts {0.046f, 0.035f, 0.024f};
         return fonts;
     }
 

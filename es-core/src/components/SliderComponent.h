@@ -36,6 +36,7 @@ public:
     void render(const glm::mat4& parentTrans) override;
 
     void onSizeChanged() override;
+    void setFontSize(float size);
     void setOpacity(float opacity) override
     {
         mOpacity = opacity;

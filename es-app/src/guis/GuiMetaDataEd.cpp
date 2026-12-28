@@ -241,7 +241,7 @@ GuiMetaDataEd::GuiMetaDataEd(MetaDataList* md,
                 };
 
                 row.makeAcceptInputHandler([this, title, ed, updateVal] {
-                    GuiSettings* s {new GuiSettings(title)};
+                    GuiSettings* s {new GuiSettings(title, false)};
 
                     for (auto controller : mControllerBadges) {
                         std::string selectedLabel {ed->getValue()};
@@ -358,9 +358,9 @@ GuiMetaDataEd::GuiMetaDataEd(MetaDataList* md,
                         GuiSettings* s {nullptr};
 
                         if (mInvalidEmulatorEntry && singleEntry)
-                            s = new GuiSettings(_("CLEAR INVALID ENTRY"));
+                            s = new GuiSettings(_("CLEAR INVALID ENTRY"), false);
                         else
-                            s = new GuiSettings(title);
+                            s = new GuiSettings(title, false);
 
                         std::vector<std::pair<std::string, std::string>> launchCommands {
                             scraperParams.system->getSystemEnvData()->mLaunchCommands};
@@ -478,7 +478,7 @@ GuiMetaDataEd::GuiMetaDataEd(MetaDataList* md,
                 };
 
                 row.makeAcceptInputHandler([this, title, ed, updateVal] {
-                    GuiSettings* s {new GuiSettings(title)};
+                    GuiSettings* s {new GuiSettings(title, false)};
 
                     for (auto entry : mScreenEntries) {
                         std::string selectedLabel {ed->getValue()};
@@ -577,7 +577,7 @@ GuiMetaDataEd::GuiMetaDataEd(MetaDataList* md,
                 };
 
                 row.makeAcceptInputHandler([this, children, title, ed, updateVal, scraperParams] {
-                    GuiSettings* s {new GuiSettings(title)};
+                    GuiSettings* s {new GuiSettings(title, false)};
 
                     for (auto child : children) {
                         std::string selectedLabel {ed->getValue()};
